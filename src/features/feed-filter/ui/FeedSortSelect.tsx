@@ -12,7 +12,7 @@ export const FeedSortSelect = () => {
       <Label className="px-0.5 text-[13px] font-medium text-zinc-muted">{t("sort")}</Label>
 
       <Select value={sort} onValueChange={(value) => setFilter({ sort: value })}>
-        <SelectTrigger variant="neutral">
+        <SelectTrigger variant="neutral" onClear={sort ? () => setFilter({ sort: "" }) : undefined}>
           <SelectValue placeholder={t("sortPlaceholder")} />
         </SelectTrigger>
 

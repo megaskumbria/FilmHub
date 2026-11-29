@@ -17,7 +17,10 @@ export const FeedGenreSelect = () => {
       <Label className="px-0.5 text-[13px] font-medium text-zinc-muted">{t("genre")}</Label>
 
       <Select value={genreId} onValueChange={(value) => setFilter({ genreId: value })}>
-        <SelectTrigger variant="neutral">
+        <SelectTrigger
+          variant="neutral"
+          onClear={genreId ? () => setFilter({ genreId: "" }) : undefined}
+        >
           <SelectValue placeholder={t("genrePlaceholder")}>
             {selectedGenre ? capitalize(selectedGenre.genre) : null}
           </SelectValue>

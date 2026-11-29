@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import { IconX } from "@tabler/icons-react";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { Select as SelectPrimitive } from "radix-ui";
 
@@ -37,7 +38,7 @@ const selectItemVariants = cva("", {
     variant: {
       default: "focus:bg-success focus:text-accent-foreground hover:bg-success",
       neutral:
-        "rounded-lg py-2 pr-3 pl-3 text-foreground hover:bg-white/6 hover:text-foreground focus:bg-white/6 focus:text-foreground data-[highlighted]:bg-white/6 data-[state=checked]:bg-accent/12 data-[state=checked]:text-accent data-[state=checked]:hover:bg-accent/16 data-[state=checked]:focus:bg-accent/16",
+        "rounded-lg py-2 pr-3 pl-3 text-foreground hover:bg-white/6 hover:text-foreground focus:bg-white/6 focus:text-foreground data-[highlighted]:bg-white/6 data-[state=checked]:text-accent data-[state=checked]:font-medium data-[state=checked]:hover:bg-white/6 data-[state=checked]:focus:bg-white/6",
     },
   },
   defaultVariants: {
@@ -62,10 +63,12 @@ function SelectTrigger({
   variant = "default",
   size = "default",
   children,
+  onClear,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger>
   & VariantProps<typeof selectTriggerVariants> & {
     size?: "sm" | "default";
+    onClear?: () => void;
   }) {
   return (
     <SelectPrimitive.Trigger
@@ -73,16 +76,34 @@ function SelectTrigger({
       data-size={size}
       data-variant={variant}
       className={cn(
-        "cursor-pointer group border-border border data-placeholder:text-muted [&_svg:not([class*='text-'])]:text-muted focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 dark:hover:bg-input/50 flex w-fit items-center justify-between gap-2 rounded-md bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "cursor-pointer group border-border border data-placeholder:text-muted [&_svg:not([class*='text-'])]:text-muted focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 dark:hover:bg-input/50 flex w-fit items-center justify-between gap-2 rounded-md bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:flex-1 *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         selectTriggerVariants({ variant }),
         className,
       )}
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon asChild>
-        <ChevronDownIcon className="size-4 opacity-50 transition-transform duration-200 group-data-[state=open]:rotate-180" />
-      </SelectPrimitive.Icon>
+      <span className="flex shrink-0 items-center gap-1">
+        {onClear && (
+          <span
+            data-slot="select-clear"
+            onPointerDown={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+            }}
+            onClick={(event) => {
+              event.stopPropagation();
+              onClear();
+            }}
+            className="flex size-5 cursor-pointer items-center justify-center text-zinc-muted/70 transition-colors hover:text-foreground"
+          >
+            <IconX stroke={2} className="size-3.5" />
+          </span>
+        )}
+        <SelectPrimitive.Icon asChild>
+          <ChevronDownIcon className="size-4 opacity-50 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+        </SelectPrimitive.Icon>
+      </span>
     </SelectPrimitive.Trigger>
   );
 }

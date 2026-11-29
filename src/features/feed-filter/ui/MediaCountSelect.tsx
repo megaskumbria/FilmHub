@@ -12,7 +12,10 @@ export const MediaCountSelect = () => {
       <Label className="px-0.5 text-[13px] font-medium text-zinc-muted">{t("size")}</Label>
 
       <Select value={quantity} onValueChange={(value) => setFilter({ quantity: value })}>
-        <SelectTrigger variant="neutral">
+        <SelectTrigger
+          variant="neutral"
+          onClear={quantity ? () => setFilter({ quantity: "" }) : undefined}
+        >
           <SelectValue placeholder={t("sizePlaceholder")} />
         </SelectTrigger>
 
