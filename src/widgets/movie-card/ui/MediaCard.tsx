@@ -15,6 +15,7 @@ import { useRef, useState } from "react";
 import type { BlockOptions, Layout } from "@/shared/stores/movie-card-layout";
 import { type Media } from "@/shared/stores/movie-catalog";
 import { renderBlocks } from "../lib/render-blocks";
+import { PosterPlaceholder } from "./PosterPlaceholder";
 import { AddMovieCollectionMenu, SetMediaFlags } from "@/features";
 import { cn } from "@/shared/lib/utils";
 import { useRequireAuth } from "@/features/auth";
@@ -62,6 +63,7 @@ export const MediaCard = ({
   const [isAddActionOpen, setIsAddActionOpen] = useState(false);
   const [hoverHeight, setHoverHeight] = useState(0);
   const [loadedPosterUrl, setLoadedPosterUrl] = useState<string | null>(null);
+  const [failedPosterUrl, setFailedPosterUrl] = useState<string | null>(null);
 
   const hoverContentRef = useRef<HTMLDivElement | null>(null);
   const linkRef = useRef<HTMLAnchorElement>(null);
@@ -74,7 +76,9 @@ export const MediaCard = ({
 
   const { poster, body, hover } = layout;
 
-  const isPosterLoaded = loadedPosterUrl === posterUrl;
+  const posterFailed = Boolean(posterUrl) && failedPosterUrl === posterUrl;
+  const showPoster = Boolean(posterUrl) && !posterFailed;
+  const isPosterLoaded = showPoster && loadedPosterUrl === posterUrl;
 
   const { localized } = getMediaTitles(media);
   const titleToDisplay = localized || t("untitled");
@@ -152,11 +156,11 @@ export const MediaCard = ({
           }}
           onMouseLeave={() => setHoverHeight(0)}
         >
-          {posterUrl && !isPosterLoaded && (
+          {showPoster && !isPosterLoaded && (
             <CardShirt className="absolute inset-0 h-full rounded-none border-0" />
           )}
 
-          {posterUrl && (
+          {posterUrl && showPoster && (
             <Image
               src={posterUrl}
               alt={titleToDisplay}
@@ -168,11 +172,20 @@ export const MediaCard = ({
                   .catch(() => {})
                   .finally(() => setLoadedPosterUrl(posterUrl));
               }}
-              onError={() => setLoadedPosterUrl(posterUrl)}
+              onError={() => setFailedPosterUrl(posterUrl)}
               className={cn(
                 "relative h-full w-full object-cover transition-[scale,opacity] duration-300 ease-out group-hover:scale-110",
                 isPosterLoaded ? "opacity-100" : "opacity-0",
               )}
+            />
+          )}
+
+          {!showPoster && (
+            <PosterPlaceholder
+              title={titleToDisplay}
+              year={yearOfRelease}
+              showTitle={!poster.includes("title")}
+              hideOnHover={hover.includes("title")}
             />
           )}
 
