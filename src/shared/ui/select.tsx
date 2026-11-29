@@ -95,9 +95,12 @@ function SelectTrigger({
               event.stopPropagation();
               onClear();
             }}
-            className="flex size-5 cursor-pointer items-center justify-center text-zinc-muted/70 transition-colors hover:text-foreground"
+            className="group/clear flex size-5 cursor-pointer items-center justify-center"
           >
-            <IconX stroke={2} className="size-3.5" />
+            <IconX
+              stroke={2}
+              className="size-3.5 text-zinc-muted/70 transition-colors group-hover/clear:text-foreground"
+            />
           </span>
         )}
         <SelectPrimitive.Icon asChild>

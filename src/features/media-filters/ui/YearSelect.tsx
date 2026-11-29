@@ -14,7 +14,10 @@ export const YearSelect = () => {
       <Label className="px-0.5 text-[13px] font-medium text-zinc-muted">{t("year")}</Label>
 
       <Select value={selectedYear} onValueChange={setSelectedYear}>
-        <SelectTrigger variant="neutral">
+        <SelectTrigger
+          variant="neutral"
+          onClear={selectedYear ? () => setSelectedYear("") : undefined}
+        >
           <SelectValue placeholder={t("yearPlaceholder")} />
         </SelectTrigger>
 

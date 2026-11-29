@@ -61,7 +61,9 @@ export const CountrySelect = () => {
         )}
         <Combobox
           value={selectedCountry.iso31661 ? selectedCountry : null}
-          onValueChange={(country) => country && setSelectedCountry(country)}
+          onValueChange={(country) =>
+            setSelectedCountry(country ?? { iso31661: "", englishName: "", nativeName: "" })
+          }
           items={dataCountries}
           itemToStringLabel={(country) => country.nativeName}
           itemToStringValue={(country) => country.iso31661}
@@ -71,6 +73,7 @@ export const CountrySelect = () => {
             placeholder={t("countryPlaceholder")}
             className="h-11 w-full rounded-xl border-border/60 bg-background shadow-none transition-colors hover:border-accent/40 has-[[data-slot=input-group-control]:focus-visible]:border-accent has-[[data-slot=input-group-control]:focus-visible]:ring-0"
             disabled={isFrozenFilterCountry}
+            showClear={!!selectedCountry.iso31661 && !isFrozenFilterCountry}
           />
 
           <ComboboxContent

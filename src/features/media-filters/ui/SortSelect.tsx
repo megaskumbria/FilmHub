@@ -14,7 +14,10 @@ export const SortSelect = () => {
       <Label className="px-0.5 text-[13px] font-medium text-zinc-muted">{t("sort")}</Label>
 
       <Select value={selectedSort} onValueChange={setSelectedSort}>
-        <SelectTrigger variant="neutral">
+        <SelectTrigger
+          variant="neutral"
+          onClear={selectedSort ? () => setSelectedSort("") : undefined}
+        >
           <SelectValue placeholder={t("sortPlaceholder")} />
         </SelectTrigger>
 
