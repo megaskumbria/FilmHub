@@ -1,5 +1,6 @@
 "use client";
 
+import { type MouseEvent } from "react";
 import { useTranslations } from "next-intl";
 import { COLOR_PRESETS } from "@/widgets/create-folder-modal/model/color-presets";
 import { ICONS } from "@/widgets/create-folder-modal/model/icons";
@@ -19,6 +20,15 @@ interface Props {
   onSuccess: () => void;
   initialData?: Collection;
 }
+
+const pickerButtonFrom = (target: EventTarget | null) => {
+  if (!(target instanceof Element)) return null;
+
+  const button = target.closest("button");
+  if (!button || button.type === "submit" || button.closest("footer")) return null;
+
+  return button;
+};
 
 export const CreateCollection = ({ onSuccess, initialData }: Props) => {
   const t = useTranslations("collections.create");
@@ -53,9 +63,27 @@ export const CreateCollection = ({ onSuccess, initialData }: Props) => {
   const isLoading = isPending || isUpdating;
   const isEditing = Boolean(initialData);
 
+  const handlePickerMouseDown = (e: MouseEvent<HTMLFormElement>) => {
+    if (e.button !== 0 || !pickerButtonFrom(e.target)) return;
+    e.preventDefault();
+  };
+
+  const handlePickerClick = (e: MouseEvent<HTMLFormElement>) => {
+    if (e.detail === 0 || !pickerButtonFrom(e.target)) return;
+
+    const active = document.activeElement;
+    if (active instanceof HTMLInputElement && active.name === "collectionName") return;
+
+    form.setFocus("collectionName");
+  };
+
   return (
     <Form {...form}>
-      <form onSubmit={(e) => void form.handleSubmit(handleSubmitForm)(e)}>
+      <form
+        onSubmit={(e) => void form.handleSubmit(handleSubmitForm)(e)}
+        onMouseDown={handlePickerMouseDown}
+        onClick={handlePickerClick}
+      >
         <CollectionPreview
           form={form}
           Icon={selectedIcon}

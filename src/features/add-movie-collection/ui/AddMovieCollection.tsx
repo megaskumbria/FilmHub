@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Input } from "@/shared/ui";
+import { Button, Input, SearchClearButton } from "@/shared/ui";
 import { IconLoader2, IconPlus, IconSearch } from "@tabler/icons-react";
 import { CreateCollectionModal } from "@/widgets";
 import { useEffect, useState } from "react";
@@ -92,6 +92,12 @@ export const AddMovieCollection = ({ mediaId, mediaType }: Props) => {
               value={collectionSearch}
               onChange={(e) => setCollectionSearch(e.target.value)}
             />
+
+            <SearchClearButton
+              show={collectionSearch.length > 0}
+              onClear={() => setCollectionSearch("")}
+              size={5}
+            />
           </div>
         </search>
       )}
@@ -108,7 +114,12 @@ export const AddMovieCollection = ({ mediaId, mediaType }: Props) => {
             <p className="text-sm text-zinc-muted">{t("noCollections")}</p>
 
             <CreateCollectionModal isEditing={false}>
-              <Button type="button" variant="accent" size="sm" className="rounded-lg text-white">
+              <Button
+                type="button"
+                variant="accent"
+                size="sm"
+                className="rounded-lg text-white outline-none"
+              >
                 <IconPlus className="size-4" />
                 {t("new")}
               </Button>
@@ -133,7 +144,7 @@ export const AddMovieCollection = ({ mediaId, mediaType }: Props) => {
           <CreateCollectionModal isEditing={false}>
             <Button
               size="sm"
-              className="min-w-0 overflow-hidden text-sm text-zinc-muted transition-colors hover:text-foreground"
+              className="min-w-0 overflow-hidden text-sm text-zinc-muted outline-none transition-colors hover:text-foreground"
             >
               <IconPlus className="size-4 shrink-0" />
               <span className="truncate">{t("new")}</span>
