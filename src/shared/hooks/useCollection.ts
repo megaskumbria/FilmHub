@@ -95,7 +95,7 @@ export const useCreateCollection = () => {
     onSuccess: (newCollection) => {
       queryClient.setQueriesData<Collection[]>(
         { queryKey: ["collection", newCollection.userId] },
-        (old) => [...(old ?? []), newCollection],
+        (old) => [{ ...newCollection, hasMedia: false }, ...(old ?? [])],
       );
       void queryClient.invalidateQueries({ queryKey: ["profile"] });
     },
