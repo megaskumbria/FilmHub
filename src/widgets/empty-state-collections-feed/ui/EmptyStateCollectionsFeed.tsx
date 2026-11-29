@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import { Button } from "@/shared/ui";
-import { cn } from "@/shared/lib/utils";
 
 interface Props {
   query: string;
@@ -66,10 +65,7 @@ export const EmptyStateCollectionsFeed = ({ query, onClear }: Props) => {
         type="button"
         variant="subtle"
         onClick={onClear}
-        className={cn(
-          "mt-6 h-9 rounded-full px-4 text-sm",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-        )}
+        className="mt-6 h-9 rounded-full px-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {t("clear")}
       </Button>

@@ -18,6 +18,7 @@ import { SidebarBody } from "./SidebarBody";
 
 export const FlagScalesSidebar = memo(() => {
   const t = useTranslations("flags");
+
   const scaleName = useCreationFlagStore((state) => state.flag.scale.name);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortBy>("default");
