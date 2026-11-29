@@ -1,4 +1,4 @@
-import { infiniteQueryOptions, queryOptions, useQuery } from "@tanstack/react-query";
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { API_URL } from "../api/config";
 import { apiClient } from "../api/api-client";
 
@@ -96,22 +96,3 @@ export const infiniteCollectionsFeedQuery = ({
     refetchOnWindowFocus: false,
     staleTime: 1000 * 60 * 60,
   });
-
-interface FeedGenresResponse {
-  genre: string;
-  quantity: number;
-  id: string;
-}
-
-export const useFeedGenres = () => {
-  return useQuery({
-    queryKey: ["feed-genres"],
-    queryFn: async () => {
-      const { data } = await apiClient.get<FeedGenresResponse[]>(
-        `${API_URL}/collections-feed/genres`,
-      );
-      return data;
-    },
-    staleTime: 1000 * 60 * 60,
-  });
-};

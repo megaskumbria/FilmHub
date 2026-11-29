@@ -57,7 +57,6 @@ export { useSetMediaFlags } from "./useMediaFlags";
 export {
   collectionsFeedQuery,
   infiniteCollectionsFeedQuery,
-  useFeedGenres,
   type CollectionFeedItem,
 } from "./useCollectionsFeed";
 export {

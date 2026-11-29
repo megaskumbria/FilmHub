@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui";
-import { useFeedGenres } from "@/shared/hooks";
+import { useFeedGenres } from "../lib/useFilterFeed";
 import { capitalize } from "@/shared/lib";
 import { cn } from "@/shared/lib/utils";
 import { useCollectionsFeedStore } from "../model/collectionsFeed.store";
