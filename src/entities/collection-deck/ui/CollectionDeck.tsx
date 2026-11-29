@@ -1,11 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 
 import { motion } from "framer-motion";
 import { StackPoster } from "@/widgets";
 import { CollectionFeedItem } from "@/shared/hooks/useCollectionsFeed";
+import {
+  activateLinkOnEnter,
+  openModifiedClickInNewTab,
+  useLinkMiddleClickAutoscroll,
+} from "@/shared/lib/useLinkMiddleClickAutoscroll";
 import { CollectionDeckFooter } from "./CollectionDeckFooter";
 
 const CARD_W = 220;
@@ -36,6 +41,8 @@ interface Props {
 
 export const CollectionDeck = ({ collection, priority = false, eager = false }: Props) => {
   const [hovered, setHovered] = useState(false);
+  const linkRef = useRef<HTMLAnchorElement>(null);
+  useLinkMiddleClickAutoscroll(linkRef);
 
   const { rating, previewPosters, moviesCount, id } = collection;
 
@@ -46,8 +53,18 @@ export const CollectionDeck = ({ collection, priority = false, eager = false }: 
   const stageWidth = CARD_W + STACK_RESERVE_X * 2;
   const stageHeight = CARD_H + STACK_RESERVE_Y;
 
+  const collectionHref = `/collections/${userId}?collectionId=${id}`;
+
   return (
-    <Link href={`/collections/${userId}?collectionId=${id}`} className="block">
+    <Link
+      ref={linkRef}
+      href={collectionHref}
+      className="block"
+      role="link"
+      tabIndex={0}
+      onClick={(event) => openModifiedClickInNewTab(event, collectionHref)}
+      onKeyDown={activateLinkOnEnter}
+    >
       <article
         className="group cursor-pointer select-none"
         style={{ width: stageWidth }}

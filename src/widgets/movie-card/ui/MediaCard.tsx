@@ -19,6 +19,11 @@ import { AddMovieCollectionMenu, SetMediaFlags } from "@/features";
 import { cn } from "@/shared/lib/utils";
 import { useRequireAuth } from "@/features/auth";
 import { getMediaTitles, getReleaseYears } from "@/shared/lib";
+import {
+  activateLinkOnEnter,
+  openModifiedClickInNewTab,
+  useLinkMiddleClickAutoscroll,
+} from "@/shared/lib/useLinkMiddleClickAutoscroll";
 
 export const POPOVER_MODE = {
   ADD_FLAG: "add-flag",
@@ -59,6 +64,8 @@ export const MediaCard = ({
   const [loadedPosterUrl, setLoadedPosterUrl] = useState<string | null>(null);
 
   const hoverContentRef = useRef<HTMLDivElement | null>(null);
+  const linkRef = useRef<HTMLAnchorElement>(null);
+  useLinkMiddleClickAutoscroll(linkRef);
 
   const locale = useLocale();
   const t = useTranslations("movie.card");
@@ -92,6 +99,7 @@ export const MediaCard = ({
   const shouldShowCollectionPopover = shouldShowAddAction && mode === POPOVER_MODE.ADD_COLLECTION;
 
   const hasRoute = disableNavigation || isEditMode;
+  const mediaHref = hasRoute ? "" : `/${locale}/catalog/${id}?mediaType=${mediaType}`;
 
   const bodyBlocks = renderBlocks({
     keys: body,
@@ -124,8 +132,13 @@ export const MediaCard = ({
       )}
 
       <Link
+        ref={linkRef}
         className={cn(fillHeight && "flex-1 min-h-0")}
-        href={hasRoute ? "" : `/${locale}/catalog/${id}?mediaType=${mediaType}`}
+        href={mediaHref}
+        role="link"
+        tabIndex={0}
+        onClick={(event) => openModifiedClickInNewTab(event, mediaHref)}
+        onKeyDown={mediaHref ? activateLinkOnEnter : undefined}
       >
         <div
           className={cn(
