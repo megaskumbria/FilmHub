@@ -19,7 +19,8 @@ export const HomeClient = () => {
 
   const debouncedSearchQuery = useDebounce(searchQuery, 500);
 
-  const { genreId, sort, quantity } = useCollectionsFeedStore();
+  const { genreId, sort, quantity, resetFilter } = useCollectionsFeedStore();
+  const hasActiveFilters = Boolean(genreId || sort || quantity);
 
   const { data, isLoading, isFetchingNextPage, fetchNextPage, hasNextPage } = useInfiniteQuery(
     infiniteCollectionsFeedQuery({
@@ -41,7 +42,8 @@ export const HomeClient = () => {
   const collections = data?.pages.flatMap((page) => page.items) ?? [];
   const collectionsCount = data?.pages[0]?.total ?? 0;
 
-  const showEmptySearch = !isLoading && debouncedSearchQuery.length > 0 && collections.length === 0;
+  const showEmptySearch =
+    !isLoading && collections.length === 0 && (debouncedSearchQuery.length > 0 || hasActiveFilters);
 
   return (
     <div className="w-full min-w-0 overflow-clip">
@@ -106,6 +108,7 @@ export const HomeClient = () => {
               query={debouncedSearchQuery}
               onClear={() => {
                 setSearchQuery("");
+                resetFilter();
                 inputRef.current?.focus();
               }}
             />

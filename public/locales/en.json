@@ -423,7 +423,9 @@
     "emptySearch": {
       "title": "Nothing found",
       "text": "No collections match “{query}”",
-      "clear": "Clear search"
+      "filters": "No collections match these filters",
+      "clear": "Clear search",
+      "clearFilters": "Reset filters"
     }
   },
   "flags": {

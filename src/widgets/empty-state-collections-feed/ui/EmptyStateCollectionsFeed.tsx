@@ -15,6 +15,7 @@ const BACK_CARDS = [
 
 export const EmptyStateCollectionsFeed = ({ query, onClear }: Props) => {
   const t = useTranslations("home.emptySearch");
+  const hasQuery = query.length > 0;
 
   return (
     <section
@@ -58,7 +59,7 @@ export const EmptyStateCollectionsFeed = ({ query, onClear }: Props) => {
       </h2>
 
       <p className="mt-2 max-w-md text-center text-sm leading-6 wrap-break-word text-zinc-muted sm:text-base">
-        {t("text", { query })}
+        {hasQuery ? t("text", { query }) : t("filters")}
       </p>
 
       <Button
@@ -67,7 +68,7 @@ export const EmptyStateCollectionsFeed = ({ query, onClear }: Props) => {
         onClick={onClear}
         className="mt-6 h-9 rounded-full px-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        {t("clear")}
+        {hasQuery ? t("clear") : t("clearFilters")}
       </Button>
     </section>
   );
