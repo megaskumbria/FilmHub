@@ -26,7 +26,7 @@ export const FeedGenreSelect = () => {
           </SelectValue>
         </SelectTrigger>
 
-        <SelectContent variant="neutral" position="popper" sideOffset={8}>
+        <SelectContent variant="neutral" position="popper" sideOffset={8} nativeScroll>
           {genresData?.map((genre) => (
             <SelectItem
               hideCheckIcon

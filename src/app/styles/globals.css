@@ -213,6 +213,31 @@
   }
 }
 
+[data-radix-select-viewport].scrollbar-minimal {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  -ms-overflow-style: auto;
+}
+
+[data-radix-select-viewport].scrollbar-minimal::-webkit-scrollbar {
+  display: block;
+  width: 8px;
+  height: 8px;
+}
+
+[data-radix-select-viewport].scrollbar-minimal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-radix-select-viewport].scrollbar-minimal::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+}
+
+[data-radix-select-viewport].scrollbar-minimal::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+
 @utility text-shadow-flag {
   text-shadow:
     0 1px 2px rgba(0, 0, 0, 0.9),

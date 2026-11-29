@@ -117,9 +117,12 @@ function SelectContent({
   variant = "default",
   position = "item-aligned",
   align = "center",
+  nativeScroll = false,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>
-  & VariantProps<typeof selectContentVariants>) {
+  & VariantProps<typeof selectContentVariants> & {
+    nativeScroll?: boolean;
+  }) {
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
@@ -130,23 +133,27 @@ function SelectContent({
           position === "popper"
             && "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
           selectContentVariants({ variant }),
+          nativeScroll && "flex min-h-0 flex-col overflow-hidden!",
           className,
         )}
         position={position}
         align={align}
         {...props}
       >
-        <SelectScrollUpButton />
+        {!nativeScroll && <SelectScrollUpButton />}
         <SelectPrimitive.Viewport
           className={cn(
             "p-1",
             position === "popper"
               && "h-(--radix-select-trigger-height) w-full min-w-(--radix-select-trigger-width) scroll-my-1",
+            nativeScroll
+              && "scrollbar-minimal h-auto max-h-none min-h-0 w-full shrink overscroll-contain",
           )}
+          style={nativeScroll ? { flex: "0 1 auto", minHeight: 0 } : undefined}
         >
           {children}
         </SelectPrimitive.Viewport>
-        <SelectScrollDownButton />
+        {!nativeScroll && <SelectScrollDownButton />}
       </SelectPrimitive.Content>
     </SelectPrimitive.Portal>
   );

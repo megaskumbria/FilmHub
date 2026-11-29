@@ -78,13 +78,13 @@ export const CountrySelect = () => {
 
           <ComboboxContent
             anchor={countryAnchorRef}
-            className="z-70 max-h-72 rounded-xl border border-border/60 bg-graphite p-1.5 shadow-2xl ring-0"
+            className="z-70 flex max-h-72 flex-col overflow-hidden rounded-xl border border-border/60 bg-graphite p-1.5 shadow-2xl ring-0"
           >
             <ComboboxEmpty>
               <div className="p-4 text-sm text-muted">{t("countryEmpty")}</div>
             </ComboboxEmpty>
 
-            <ComboboxList>
+            <ComboboxList className="max-h-none min-h-0 shrink overscroll-contain scrollbar-minimal">
               {isLoading ?
                 <div className="space-y-1">
                   {Array.from({ length: 12 }).map((_, i) => (
