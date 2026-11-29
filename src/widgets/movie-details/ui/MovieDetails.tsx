@@ -5,8 +5,9 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { IconExternalLink } from "@tabler/icons-react";
 import { Button } from "@/shared/ui";
 import { MediaDetails } from "@/shared/hooks/useMedia";
-import { getMediaTitles } from "@/shared/lib";
+import { getMediaTitles, getReleaseYears } from "@/shared/lib";
 import { ActorsCarousel } from "@/widgets/actors-carousel";
+import { PosterPlaceholder } from "@/widgets/movie-card/ui/PosterPlaceholder";
 import { getMovieFacts } from "../lib/getMovieFacts";
 
 interface Props {
@@ -21,12 +22,16 @@ const splitParagraphs = (text: string) =>
 
 export const MovieDetails = ({ movie }: Props) => {
   const t = useTranslations("movie");
+  const tCard = useTranslations("movie.card");
   const format = useFormatter();
   const locale = useLocale();
 
   const { overview, tagline, posterUrl, backdropUrl, imdbId, homepage, credits } = movie;
 
   const { localized } = getMediaTitles(movie);
+  const releaseYear = getReleaseYears(movie);
+  const yearOfRelease = releaseYear ? Number(releaseYear) : undefined;
+  const atmosphereUrl = backdropUrl || posterUrl;
   const facts = getMovieFacts(movie, { t, format, locale });
 
   const links = [
@@ -38,10 +43,10 @@ export const MovieDetails = ({ movie }: Props) => {
 
   return (
     <section aria-labelledby="movie-story" className="relative isolate overflow-hidden">
-      {backdropUrl && (
+      {atmosphereUrl && (
         <div aria-hidden className="absolute inset-0 -z-10">
           <Image
-            src={backdropUrl}
+            src={atmosphereUrl}
             alt=""
             fill
             sizes="50vw"
@@ -54,8 +59,8 @@ export const MovieDetails = ({ movie }: Props) => {
       <div className="mx-auto grid max-w-350 gap-x-14 gap-y-16 px-6 pt-4 sm:pt-10 pb-24 md:grid-cols-[12rem_minmax(0,1fr)] lg:px-14 xl:grid-cols-[15rem_minmax(0,1fr)_17rem]">
         <aside className="hidden md:row-span-2 md:block xl:row-span-1">
           <div className="sticky top-0 flex flex-col gap-4">
-            {posterUrl && (
-              <div className="relative aspect-2/3 overflow-hidden rounded-lg shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10">
+            <div className="relative aspect-2/3 overflow-hidden rounded-lg shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10">
+              {posterUrl ?
                 <Image
                   src={posterUrl}
                   alt={localized}
@@ -63,8 +68,8 @@ export const MovieDetails = ({ movie }: Props) => {
                   sizes="240px"
                   className="object-cover"
                 />
-              </div>
-            )}
+              : <PosterPlaceholder title={localized || tCard("untitled")} year={yearOfRelease} />}
+            </div>
 
             {links.map(({ label, href }) => (
               <Button
