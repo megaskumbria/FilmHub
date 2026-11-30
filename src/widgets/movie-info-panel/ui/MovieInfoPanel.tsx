@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useFormatter, useTranslations } from "next-intl";
-import { IconPlus, IconStarFilled } from "@tabler/icons-react";
+import { IconPlus } from "@tabler/icons-react";
 import { Button } from "@/shared/ui";
+import { ImdbIcon, TmdbIcon } from "@/shared/icons";
 import { MediaDetails } from "@/shared/hooks/useMedia";
 import { AddMovieCollectionMenu } from "@/features";
 import { useRequireAuth } from "@/features/auth";
-import { getMediaTitles, getReleaseYears } from "@/shared/lib";
+import { getMediaTitles, getReleaseYears, ratingColor } from "@/shared/lib";
 
 interface Props {
   movie: MediaDetails;
@@ -29,7 +30,9 @@ export const MovieInfoPanel = ({ movie, isUiHidden }: Props) => {
   const format = useFormatter();
   const ensureAuth = useRequireAuth();
 
-  const { genres, voteAverage, voteCount } = movie;
+  const { genres, voteAverage, ratingImdb, ageRating } = movie;
+  const imdbRating = ratingImdb != null && ratingImdb > 0 ? ratingImdb : null;
+  const hasTmdb = voteAverage > 0;
 
   const { localized, original } = getMediaTitles(movie);
   const years = getReleaseYears(movie);
@@ -75,20 +78,45 @@ export const MovieInfoPanel = ({ movie, isUiHidden }: Props) => {
         {...rise(1)}
         className="flex flex-wrap items-center gap-x-6 gap-y-3 font-manrope text-white/80"
       >
-        {voteCount > 0 && (
-          <p className="flex items-baseline gap-2">
-            <IconStarFilled className="size-5 self-center text-gold" aria-hidden />
-
-            <span className="font-unbounded text-2xl font-semibold text-white tabular-nums">
-              {format.number(voteAverage, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}
+        {imdbRating != null && (
+          <p className="flex items-center gap-2" title={t("card.imdb")}>
+            <span className="inline-flex h-7 items-center overflow-hidden rounded-md bg-[#F5C518] px-1">
+              <ImdbIcon className="h-11 w-11 shrink-0 text-black stroke-none" />
             </span>
 
-            <span className="text-sm text-white/50">{t("votes", { count: voteCount })}</span>
+            <span
+              className={`font-unbounded text-lg font-semibold leading-none tabular-nums ${ratingColor(imdbRating)}`}
+            >
+              {format.number(imdbRating, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}
+            </span>
+          </p>
+        )}
+
+        {hasTmdb && (
+          <p className="flex items-center gap-2" title={t("card.tmdb")}>
+            <span className="inline-flex h-7 items-center rounded-md bg-[#0d253f] px-1.5">
+              <TmdbIcon className="h-4 w-auto" />
+            </span>
+
+            <span
+              className={`font-unbounded text-lg font-semibold leading-none tabular-nums ${ratingColor(voteAverage)}`}
+            >
+              {format.number(voteAverage, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}
+            </span>
+          </p>
+        )}
+
+        {ageRating && (
+          <p
+            title={t("ageRating")}
+            className="inline-flex h-7 min-w-7 items-center justify-center rounded-md border border-white/40 px-1.5 font-unbounded text-xs font-semibold tracking-wide text-white"
+          >
+            {ageRating}
           </p>
         )}
 
         {genres.length > 0 && (
-          <ul className="flex flex-wrap gap-2" aria-label={t("genres")}>
+          <ul className="flex flex-wrap gap-2">
             {genres.map((genre) => (
               <li
                 key={genre.id}

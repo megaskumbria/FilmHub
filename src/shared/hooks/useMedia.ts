@@ -98,6 +98,8 @@ interface MediaDetailsBase {
   tagline: string;
   voteAverage: number;
   voteCount: number;
+  ratingImdb: number | null;
+  ageRating: string | null;
   mediaType: "movie" | "tv";
   stills: string[];
   stillsReady: boolean;

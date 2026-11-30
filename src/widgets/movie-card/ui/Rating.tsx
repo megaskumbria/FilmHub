@@ -1,8 +1,9 @@
 "use client";
 
-import { Star } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { ImdbIcon } from "@/shared/icons";
+import { ImdbIcon, TmdbIcon } from "@/shared/icons";
+import { ratingColor } from "@/shared/lib";
+import { cn } from "@/shared/lib/utils";
 
 interface Props {
   ratingImdb?: number | null;
@@ -11,36 +12,42 @@ interface Props {
 
 export const Rating = ({ ratingImdb, voteAverage }: Props) => {
   const t = useTranslations("movie.card");
+  const imdbRating = ratingImdb != null && ratingImdb > 0 ? ratingImdb : null;
+  const hasTmdb = voteAverage > 0;
 
   return (
-    <div className="absolute top-2.5 right-2.5 flex gap-2 z-20">
-      {Number(ratingImdb) > 0 && (
+    <div className="absolute top-2.5 right-2.5 z-20 flex gap-1.5">
+      {imdbRating != null && (
         <div
-          className="flex items-stretch overflow-hidden rounded-md text-xs font-bold shadow-md h-fit"
+          className="flex h-6 items-center gap-1 rounded-md bg-black/75 pr-1.5 shadow-md"
           title={t("imdb")}
         >
-          <div className="flex items-center bg-zinc-800 px-1.5 py-1">
-            <ImdbIcon className="size-4 shrink-0 text-yellow-400 stroke-none" />
-          </div>
+          <span className="inline-flex h-6 items-center overflow-hidden rounded-l-md bg-[#F5C518] px-0.5">
+            <ImdbIcon className="h-9 w-9 shrink-0 text-black stroke-none" />
+          </span>
 
-          <div className="flex items-center bg-yellow-500 px-1.5 py-1 text-black tabular-nums">
-            {ratingImdb}
-          </div>
+          <span
+            className={cn("text-xs font-bold tabular-nums leading-none", ratingColor(imdbRating))}
+          >
+            {imdbRating.toFixed(1)}
+          </span>
         </div>
       )}
 
-      {voteAverage > 0 && (
+      {hasTmdb && (
         <div
-          className="flex items-stretch overflow-hidden rounded-md text-xs font-bold shadow-md h-fit"
+          className="flex h-6 items-center gap-1 rounded-md bg-black/75 pr-1.5 shadow-md"
           title={t("tmdb")}
         >
-          <div className="flex items-center bg-zinc-800 px-1.5 py-1">
-            <Star className="size-3.5 shrink-0 fill-sky-400 text-sky-400 stroke-none" />
-          </div>
+          <span className="inline-flex h-6 items-center rounded-l-md bg-[#0d253f] px-1">
+            <TmdbIcon className="h-2.5 w-auto" />
+          </span>
 
-          <div className="flex items-center bg-sky-500 px-1.5 py-1 text-white tabular-nums">
-            {voteAverage?.toFixed(2)}
-          </div>
+          <span
+            className={cn("text-xs font-bold tabular-nums leading-none", ratingColor(voteAverage))}
+          >
+            {voteAverage.toFixed(1)}
+          </span>
         </div>
       )}
     </div>

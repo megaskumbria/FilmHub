@@ -8,3 +8,4 @@ export { getAvatarColor } from "./getAvatarColor";
 export { getGuestId } from "./getGuestId";
 export { capitalize } from "./capitalize";
 export { getMediaTitles, getReleaseYears } from "./mediaTitles";
+export { ratingColor } from "./ratingColor";
