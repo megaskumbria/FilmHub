@@ -670,6 +670,7 @@
     },
     "card": {
       "untitled": "Untitled",
+      "noDescription": "No description",
       "imdb": "IMDB Rating",
       "tmdb": "TMDB Rating"
     }

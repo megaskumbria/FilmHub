@@ -81,7 +81,7 @@ export const MediaCard = ({
   const isPosterLoaded = showPoster && loadedPosterUrl === posterUrl;
 
   const { localized } = getMediaTitles(media);
-  const titleToDisplay = localized || t("untitled");
+  const titleToDisplay = localized?.trim() || t("untitled");
   const releaseYear = getReleaseYears(media);
   const yearOfRelease = releaseYear ? Number(releaseYear) : Number.NaN;
 
@@ -200,7 +200,12 @@ export const MediaCard = ({
             })}
           </div>
 
-          <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div
+            className={cn(
+              "absolute inset-0 bg-linear-to-t to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100",
+              showPoster ? "from-black/90 via-black/60" : "from-black/40 via-black/15",
+            )}
+          >
             <div
               ref={hoverContentRef}
               className="flex flex-col gap-1.5 absolute bottom-0 left-0 right-0 p-3 pt-0 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 z-20"

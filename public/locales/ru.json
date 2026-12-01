@@ -670,6 +670,7 @@
     },
     "card": {
       "untitled": "Без названия",
+      "noDescription": "Нет описания",
       "imdb": "Рейтинг IMDB",
       "tmdb": "Рейтинг TMDB"
     }

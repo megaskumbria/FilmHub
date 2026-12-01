@@ -1,9 +1,10 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { BlockPlacement } from "../model/cardBlocksMap";
 
 interface DescriptionProps {
-  description: string;
+  description?: string | null;
   hoverHeight?: number;
   hasHover?: boolean;
   placement?: BlockPlacement;
@@ -15,14 +16,17 @@ export const Description = ({
   hasHover,
   placement = "poster",
 }: DescriptionProps) => {
+  const t = useTranslations("movie.card");
   const shouldLift = placement === "poster" && hasHover;
+  const text = description?.trim() ?? "";
+  const isEmpty = text.length === 0;
 
   return (
     <p
-      className="text-xs relative line-clamp-3 overflow-hidden max-h-15 translate-y-0 transition-transform text-justify duration-300 ease-out"
+      className="relative line-clamp-3 h-12 shrink-0 overflow-hidden text-xs text-justify translate-y-0 transition-transform duration-300 ease-out"
       style={{ transform: shouldLift ? `translateY(-${hoverHeight}px)` : undefined }}
     >
-      {description}
+      {isEmpty ? t("noDescription") : text}
     </p>
   );
 };

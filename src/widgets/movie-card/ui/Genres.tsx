@@ -15,16 +15,17 @@ export const Genres = ({
   hasHover,
   placement = "poster",
 }: GenresProps) => {
+  const items = genres?.filter((genre) => genre.trim()) ?? [];
   const shouldLift = placement === "poster" && hasHover;
 
   return (
     <div
-      className="flex gap-1 overflow-ellipsis overflow-hidden translate-y-0 transition-transform duration-300 ease-out"
+      className="flex h-7 shrink-0 flex-wrap gap-1 overflow-hidden translate-y-0 transition-transform duration-300 ease-out"
       style={{ transform: shouldLift ? `translateY(-${hoverHeight}px)` : undefined }}
     >
-      {genres.map((genre, index) => (
+      {items.map((genre, index) => (
         <span
-          className="bg-white/5 border border-white/5 inline-flex items-center whitespace-nowrap rounded-full px-2 py-1.5 text-xs font-medium leading-none tracking-wide text-muted"
+          className="inline-block max-w-full min-w-0 truncate rounded-full border border-white/5 bg-white/5 px-2 py-1.5 text-xs font-medium leading-none tracking-wide text-muted"
           key={index}
         >
           {genre}
