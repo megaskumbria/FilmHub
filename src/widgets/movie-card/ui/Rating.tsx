@@ -12,11 +12,12 @@ interface Props {
 
 export const Rating = ({ ratingImdb, voteAverage }: Props) => {
   const t = useTranslations("movie.card");
+
   const imdbRating = ratingImdb != null && ratingImdb > 0 ? ratingImdb : null;
   const hasTmdb = voteAverage > 0;
 
   return (
-    <div className="absolute top-2.5 right-2.5 z-20 flex gap-1.5">
+    <div className="absolute top-2.5 right-2.5 left-14 z-20 flex flex-wrap justify-end gap-1.5">
       {imdbRating != null && (
         <div
           className="flex h-6 items-center gap-1 rounded-md bg-black/75 pr-1.5 shadow-md"
