@@ -21,29 +21,29 @@ export const EmptyStateVisitorCollections = ({ userId }: Props) => {
   const nickname = profile?.nickname;
 
   return (
-    <section className="w-full flex flex-col items-center justify-center gap-8 h-80">
-      <div className="relative w-full max-w-2xl flex items-center">
-        <div className="absolute left-0 top-0 bottom-0 w-16 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 bg-linear-to-l from-background to-transparent z-10 pointer-events-none" />
+    <section className="flex h-64 w-full flex-col items-center justify-center gap-6 px-1 sm:h-80 sm:gap-8">
+      <div className="relative flex w-full max-w-2xl items-center">
+        <div className="pointer-events-none absolute top-0 bottom-0 left-0 z-10 w-8 bg-linear-to-r from-background to-transparent sm:w-16" />
+        <div className="pointer-events-none absolute top-0 right-0 bottom-0 z-10 w-8 bg-linear-to-l from-background to-transparent sm:w-16" />
 
-        <div className="w-full flex items-center h-16 bg-surface border-y border-border/50 overflow-hidden">
-          <div className="flex items-center gap-4 px-4 shrink-0">
+        <div className="flex h-14 w-full items-center overflow-hidden border-y border-border/50 bg-surface sm:h-16">
+          <div className="hidden shrink-0 items-center gap-4 px-4 md:flex">
             {Array.from({ length: 3 }).map((_, i) => (
               <MiniFolder key={`left-${i}`} />
             ))}
           </div>
 
-          <div className="flex-1 flex items-center justify-center gap-3">
-            <div className="h-px flex-1 bg-border/30" />
+          <div className="flex min-w-0 flex-1 items-center justify-center gap-3 px-3">
+            <div className="h-px min-w-4 flex-1 bg-border/30" />
 
-            <p className="text-sm text-muted/60 tracking-widest uppercase whitespace-nowrap select-none">
+            <p className="text-[11px] tracking-[0.14em] text-muted/60 uppercase select-none sm:text-sm sm:tracking-widest">
               {t("noneYet")}
             </p>
 
-            <div className="h-px flex-1 bg-border/30" />
+            <div className="h-px min-w-4 flex-1 bg-border/30" />
           </div>
 
-          <div className="flex items-center gap-4 px-4 shrink-0">
+          <div className="hidden shrink-0 items-center gap-4 px-4 md:flex">
             {Array.from({ length: 3 }).map((_, i) => (
               <MiniFolder key={`right-${i}`} />
             ))}
@@ -51,7 +51,7 @@ export const EmptyStateVisitorCollections = ({ userId }: Props) => {
         </div>
       </div>
 
-      <p className="text-sm text-muted text-center max-w-md">
+      <p className="max-w-md px-4 text-center text-sm text-muted">
         {nickname ? t("visitor", { name: nickname }) : t("visitorUnknown")}
       </p>
     </section>
