@@ -28,6 +28,13 @@
       "settings": "Settings",
       "about": "About",
       "logout": "Log out",
+      "logoutConfirm": {
+        "title": "Log out of your account?",
+        "body": "Do you really want to log out? This device will be signed out until you sign in again.",
+        "cancel": "Cancel",
+        "confirm": "Log out",
+        "pending": "Logging out..."
+      },
       "soon": "Soon",
       "language": "Language"
     }
