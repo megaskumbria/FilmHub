@@ -437,6 +437,8 @@
     "weakest": "Weakest",
     "strongest": "Strongest",
     "level": "Level {current} of {total}",
+    "moreFlags": "{count, plural, one {# more flag} other {# more flags}}",
+    "backToFlags": "Back to flags",
     "scales": {
       "title": "Flag scales",
       "namePlaceholder": "Scale name...",

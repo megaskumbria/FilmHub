@@ -34,6 +34,6 @@ export { ChangeEmailForm } from "./change-email";
 export { DeleteAccount } from "./delete-account";
 export { DeleteCover } from "./delete-cover";
 export { PrivacySettings } from "./privacy-settings";
-export { FlagScaleHoverCard } from "./show-flag-scale";
+export { FlagScaleHoverCard, FlagScaleContent, FlagOverflowMenu } from "./show-flag-scale";
 export { LogoutButton } from "./logout";
 export { SupportProject, SupportOptions } from "./support-project";

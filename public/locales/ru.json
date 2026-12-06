@@ -437,6 +437,8 @@
     "weakest": "Слабее",
     "strongest": "Сильнее",
     "level": "Уровень {current} из {total}",
+    "moreFlags": "{count, plural, one {Ещё # флаг} few {Ещё # флага} many {Ещё # флагов} other {Ещё # флага}}",
+    "backToFlags": "К списку флагов",
     "scales": {
       "title": "Шкалы флагов",
       "namePlaceholder": "Название шкалы...",
