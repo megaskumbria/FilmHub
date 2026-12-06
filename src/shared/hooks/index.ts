@@ -35,7 +35,6 @@ export {
   useToggleLikeCollection,
   useShareCollection,
 } from "./useCollection";
-export { useSkipDeleteConfirm, setSkipDeleteConfirm } from "./useSkipDeleteConfirm";
 export { useDeferredLoading } from "./useDeferredLoading";
 export { useScrollRestoration } from "./useScrollRestoration";
 export { useInfiniteIcons } from "./useInfiniteIcons";

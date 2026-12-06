@@ -268,7 +268,6 @@
       "title": "Delete collection?",
       "undo": "This cannot be undone.",
       "body": "The collection and all its contents will be permanently removed from your account.",
-      "skip": "Don't ask again",
       "cancel": "Cancel",
       "delete": "Delete",
       "deleting": "Deleting...",

@@ -8,7 +8,6 @@ import { Loader2, Settings, Trash2 } from "lucide-react";
 import { Collection, useDeleteCollection } from "@/shared/hooks";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
-import { useSkipDeleteConfirm } from "@/shared/hooks";
 
 interface Props {
   name: string;
@@ -34,8 +33,7 @@ export const FolderMetaBar = ({ collection, name, isHovered, isMyProfile }: Prop
     });
   };
 
-  const skipDeleteConfirm = useSkipDeleteConfirm();
-  const isForceDelete = posters.length === 0 || skipDeleteConfirm;
+  const isForceDelete = posters.length === 0;
 
   return (
     <div className="flex min-w-0 items-center justify-between gap-3 bg-surface px-3.5 py-2.5">
