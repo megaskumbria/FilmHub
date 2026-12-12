@@ -36,7 +36,7 @@ export const LangToggle = () => {
       <DropdownMenuTrigger asChild>
         <Button
           type="button"
-          className="group h-10 w-full justify-start gap-3 rounded-xl px-1 text-card-foreground transition-colors hover:bg-white/5 data-[state=open]:bg-white/6"
+          className="group h-10 w-full justify-start gap-3 rounded-xl px-1 text-card-foreground outline-none transition-colors hover:bg-white/5 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:bg-white/6"
         >
           <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/8 text-primary">
             <IconLanguage size={16} stroke={2} />
