@@ -17,7 +17,7 @@ export const useSwitchLocale = () => {
   const currentLocale = useLocale();
 
   return (nextLocale: Locale) => {
-    if (nextLocale === currentLocale) return false;
+    if (!locales.includes(nextLocale) || nextLocale === currentLocale) return false;
 
     const nextPath = pathname.replace(localePrefix, `/${nextLocale}`);
     const query = searchParams.toString();
