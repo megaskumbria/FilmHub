@@ -79,6 +79,7 @@ export function AuthModal() {
             <p className="font-unbounded text-base leading-snug font-semibold tracking-tight text-balance text-foreground sm:text-xl">
               {t(`deck.${deckMode}.title`)}
             </p>
+
             <p className="mt-2 text-xs leading-relaxed text-pretty text-zinc-muted sm:text-sm">
               {t(`deck.${deckMode}.text`)}
             </p>

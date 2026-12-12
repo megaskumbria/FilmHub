@@ -23,7 +23,6 @@ export default function SettingsPage() {
             <Button
               onClick={() => router.back()}
               size="icon-sm"
-              aria-label={t("back")}
               className="shrink-0 rounded-lg border border-border text-zinc-muted transition-colors hover:border-zinc-muted hover:text-foreground"
             >
               <ArrowLeft className="size-4" />

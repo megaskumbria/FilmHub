@@ -27,25 +27,15 @@ export const FollowersSheetHeader = ({ activeTab, followersCount, followsCount }
     <header className="relative shrink-0 overflow-hidden border-b border-border">
       <div className="pointer-events-none absolute -top-24 -left-16 size-64 rounded-full bg-accent/12 blur-3xl" />
 
-      <div className="relative flex items-center justify-between px-5 pt-4 sm:px-6 sm:pt-5">
-        <span className="text-[11px] font-semibold tracking-[0.2em] text-zinc-muted uppercase">
-          {t("people")}
-        </span>
-
-        <SheetClose asChild>
-          <Button
-            type="button"
-            aria-label={t("close")}
-            className="-mr-1.5 flex size-9 items-center justify-center rounded-full p-0 text-zinc-muted transition-colors hover:bg-white/6 hover:text-foreground"
-          >
-            <IconX className="size-4.5" stroke={1.75} />
-          </Button>
-        </SheetClose>
-      </div>
+      <SheetClose asChild>
+        <Button className="absolute top-1 right-2 z-10 size-9 items-center justify-center rounded-full p-0 text-zinc-muted transition-colors hover:bg-white/6 hover:text-foreground">
+          <IconX className="size-5" stroke={1.75} />
+        </Button>
+      </SheetClose>
 
       <TabsList
         variant="line"
-        className="relative grid h-auto w-full grid-cols-2 gap-0 p-0 px-2 sm:px-3"
+        className="relative grid h-auto w-full grid-cols-2 gap-0 p-0 px-2 sm:px-3 pt-4"
       >
         {TABS.map((tab) => {
           const isActive = activeTab === tab;
