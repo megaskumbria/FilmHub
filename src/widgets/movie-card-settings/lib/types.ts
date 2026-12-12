@@ -16,7 +16,15 @@ export interface Zones {
   key: ZoneKey;
   label: string;
   dotClass: string;
+  tone: ZoneTone;
   blocks: ZoneBlock[];
+}
+
+export interface ZoneTone {
+  text: string;
+  fill: string;
+  soft: string;
+  cellHover: string;
 }
 
 export type ZoneKey = "poster" | "hover" | "body";

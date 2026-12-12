@@ -38,6 +38,7 @@ const buttonVariants = cva(
         glyph:
           "rounded-lg border border-transparent text-zinc-muted transition-[color,background-color,border-color,scale] duration-150 hover:bg-white/5 hover:text-foreground active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--flag-color,var(--accent)) aria-pressed:border-(--flag-color,var(--accent)) aria-pressed:bg-[color-mix(in_srgb,var(--flag-color,var(--accent))_14%,transparent)] aria-pressed:text-(--flag-color,var(--accent)) motion-reduce:transition-none",
         tile: "relative w-full justify-start text-left overflow-hidden rounded-xl border border-white/6 bg-white/2 hover:border-white/15 hover:bg-white/4 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-45",
+        chip: "h-7 gap-1.5 rounded-full border border-dashed border-white/12 px-3 text-xs font-medium text-zinc-muted outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/60 aria-pressed:border-solid aria-pressed:border-white/15 aria-pressed:bg-white/6 aria-pressed:text-foreground",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

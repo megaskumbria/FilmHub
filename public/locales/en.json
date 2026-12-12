@@ -196,7 +196,12 @@
         "tagCharset": "Allowed characters: a-z, 0-9, _",
         "tagTaken": "This tag is already taken",
         "bioMax": "Bio can't be longer than 70 characters"
-      }
+      },
+      "close": "Close",
+      "newLink": "New link",
+      "removeLink": "Remove link",
+      "linksHint": "Sites and socials on your profile",
+      "linkAddress": "Link address"
     },
     "toolbar": {
       "search": "Search in collection...",
@@ -351,7 +356,18 @@
       "passwordIncorrect": "Current password is incorrect",
       "passwordSame": "New password must be different from the current one",
       "passwordChanged": "Password changed successfully",
-      "passwordFailed": "Failed to change password"
+      "passwordFailed": "Failed to change password",
+      "emailHint": "Used to sign in to your account",
+      "password": "Password",
+      "passwordHint": "At least 8 characters",
+      "change": "Change",
+      "cancel": "Cancel",
+      "strength": {
+        "weak": "Weak",
+        "fair": "Fair",
+        "good": "Good",
+        "strong": "Strong"
+      }
     },
     "privacy": {
       "title": "Privacy",
@@ -359,7 +375,8 @@
       "privateProfileHint": "Followers require approval; collections stay hidden from strangers",
       "publicStats": "Public statistics",
       "publicStatsHint": "Other users can see your viewing stats",
-      "soon": "Soon"
+      "soon": "Soon",
+      "description": "Who can see your profile and activity"
     },
     "deleteAccount": {
       "title": "Delete account",
@@ -379,9 +396,8 @@
       "zones": "Card zones",
       "resetHint": "Reset to defaults",
       "resetToast": "Settings reset to defaults",
-      "oneZone": "A block can only be active in one zone.",
+      "oneZone": "Choose where each block appears. A block lives in one zone only — moving it removes it from the previous one.",
       "preview": "Preview",
-      "previewHint": "Toggle blocks on or off for each card zone",
       "random": "Random poster",
       "rolling": "Rolling...",
       "reset": "Reset",
@@ -395,7 +411,32 @@
       "flags": "Flags",
       "scales": "Scales",
       "levels": "Levels",
-      "rating": "Rating"
+      "rating": "Rating",
+      "boardTitle": "Card layout",
+      "block": "Block",
+      "hidden": "Hidden",
+      "onlyPoster": "Poster only",
+      "short": {
+        "title": "Title",
+        "description": "About",
+        "genres": "Genre",
+        "flags": "Flags",
+        "rating": "Rate"
+      },
+      "openPreview": "Card preview",
+      "zoneHints": {
+        "poster": "Always shown over the poster",
+        "hover": "Appears when hovering the poster",
+        "body": "Below the poster, always visible",
+        "hidden": "The block is not shown on the card"
+      }
+    },
+    "back": "Back",
+    "accountSubtitle": "Sign-in details and profile visibility",
+    "dangerZone": "Danger zone",
+    "nav": {
+      "account": "Email, password, privacy",
+      "movie-card": "What the card shows"
     }
   },
   "home": {
@@ -541,7 +582,8 @@
       "adding": "Adding...",
       "proPack": "PRO pack",
       "close": "Close"
-    }
+    },
+    "allFlags": "All flags"
   },
   "auth": {
     "title": "Authentication",
@@ -680,7 +722,8 @@
       "untitled": "Untitled",
       "noDescription": "No description",
       "imdb": "IMDB Rating",
-      "tmdb": "TMDB Rating"
+      "tmdb": "TMDB Rating",
+      "addFlag": "Add flag"
     }
   },
   "catalog": {

@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { AnimatePresence, motion } from "framer-motion";
+import { AtSign } from "lucide-react";
 import {
   Button,
   Form,
@@ -43,50 +45,66 @@ export const ChangeEmailForm = () => {
     });
   };
 
-  const emailUnchanged = form.watch("email").trim() === storedEmail;
-  const shouldDisableButton = emailUnchanged || !form.formState.isValid || isChangingEmail;
+  const isEmailChanged = form.watch("email").trim() !== storedEmail;
+  const shouldDisableButton = !form.formState.isValid || isChangingEmail;
 
   return (
     <Form {...form}>
-      <form onSubmit={(e) => void form.handleSubmit(handleSubmitForm)(e)}>
+      <form
+        className="min-w-0 sm:w-80"
+        onSubmit={(e) => void form.handleSubmit(handleSubmitForm)(e)}
+      >
         <FormField
           control={form.control}
           name="email"
           render={({ field, fieldState }) => (
-            <FormItem className="flex items-center gap-4">
-              <FormLabel className="w-28 shrink-0 text-sm text-zinc-muted text-right">
-                {t("email")}
-              </FormLabel>
+            <FormItem className="gap-0">
+              <FormLabel className="sr-only">{t("email")}</FormLabel>
 
-              <div className="min-w-0 flex-1">
-                <div className="flex gap-2">
+              <div className="flex gap-2">
+                <div className="relative min-w-0 flex-1">
+                  <AtSign className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-zinc-muted" />
+
                   <FormControl>
                     <Input
                       variant="neutral"
                       type="email"
+                      autoComplete="email"
                       placeholder={t("emailPlaceholder")}
                       className={cn(
-                        "h-9 text-sm",
+                        "h-9 pl-8.5 text-sm",
                         fieldState.invalid
                           && "border-destructive/60 focus-visible:border-destructive/80",
                       )}
                       {...field}
                     />
                   </FormControl>
-
-                  <Button
-                    type="submit"
-                    variant="outline"
-                    size="sm"
-                    disabled={shouldDisableButton}
-                    className="shrink-0 rounded-lg border-border px-4 text-sm text-foreground transition-colors hover:border-accent/40 hover:bg-accent/5 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    <span>{isChangingEmail ? t("saving") : t("save")}</span>
-                  </Button>
                 </div>
 
-                <FormMessage className="mt-1.5" />
+                <AnimatePresence initial={false}>
+                  {isEmailChanged && (
+                    <motion.div
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: "auto" }}
+                      exit={{ opacity: 0, width: 0 }}
+                      transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
+                      className="shrink-0 overflow-hidden"
+                    >
+                      <Button
+                        type="submit"
+                        variant="accent"
+                        size="sm"
+                        disabled={shouldDisableButton}
+                        className="h-9 rounded-lg px-4 text-sm whitespace-nowrap text-white"
+                      >
+                        <span>{isChangingEmail ? t("saving") : t("save")}</span>
+                      </Button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
+
+              <FormMessage className="mt-1.5" />
             </FormItem>
           )}
         />

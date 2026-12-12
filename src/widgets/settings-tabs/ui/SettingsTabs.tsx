@@ -11,33 +11,38 @@ interface Props {
 export const SettingsTabs = ({ activeTab, setActiveTab }: Props) => {
   const t = useTranslations("settings.tabs");
   const handleTabChange = (tabKey: string): void => setActiveTab(tabKey as SettingsTab);
+  const activeIndex = SETTINGS_TABS.findIndex((tab) => tab.tabKey === activeTab);
 
   return (
-    <div className="sticky top-16 z-10 overflow-x-auto border-b border-border bg-background px-4 py-3 scrollbar-minimal">
-      <Tabs value={activeTab} onValueChange={handleTabChange}>
-        <TabsList className="relative h-11 w-max items-center justify-center gap-0.5 rounded-lg border border-border bg-graphite p-0.5">
-          {SETTINGS_TABS.map((tab) => (
-            <TabsTrigger
-              key={tab.tabKey}
-              value={tab.tabKey}
-              className="relative z-10 shrink-0 cursor-pointer rounded-md px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-colors duration-200 data-[state=active]:text-accent-foreground data-[state=inactive]:text-zinc-muted hover:text-foreground"
-            >
-              {activeTab === tab.tabKey && (
-                <motion.div
-                  layoutId="settingsPageActiveTab"
-                  className="absolute inset-0 rounded-md bg-linear-to-br from-accent to-accent/80 shadow-md shadow-accent/20"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
+    <Tabs value={activeTab} onValueChange={handleTabChange}>
+      <TabsList className="relative grid h-11 w-full grid-cols-2 gap-1 rounded-xl border border-white/8 bg-graphite p-1 sm:w-96">
+        <div aria-hidden className="pointer-events-none absolute inset-1">
+          <motion.div
+            className="h-full pr-1"
+            style={{ width: "calc((100% + 0.25rem) / 2)" }}
+            initial={false}
+            animate={{ x: activeIndex === 0 ? "0%" : "100%" }}
+            transition={{ type: "spring", stiffness: 420, damping: 34 }}
+          >
+            <div className="h-full rounded-lg border border-white/10 bg-white/8" />
+          </motion.div>
+        </div>
 
-              <span className="relative z-10 flex items-center justify-center gap-2">
+        {SETTINGS_TABS.map((tab) => (
+          <TabsTrigger
+            key={tab.tabKey}
+            value={tab.tabKey}
+            className="relative z-10 h-full min-w-0 cursor-pointer rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors duration-200 hover:text-foreground data-[state=active]:text-foreground data-[state=inactive]:text-zinc-muted"
+          >
+            <span className="relative z-10 flex min-w-0 items-center justify-center gap-2">
+              <span className={activeTab === tab.tabKey ? "text-accent" : undefined}>
                 {tab.icon}
-                {t(tab.tabKey)}
               </span>
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
-    </div>
+              <span className="truncate">{t(tab.tabKey)}</span>
+            </span>
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   );
 };

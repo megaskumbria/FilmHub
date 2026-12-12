@@ -14,7 +14,7 @@ interface Props {
   defaultMenu?: MenuKey;
 }
 
-export const SettingsModal = ({ children, defaultMenu = "account" }: Props) => {
+export const SettingsModal = ({ children, defaultMenu = "movie-card" }: Props) => {
   const [activeMenu, setActiveMenu] = useState<MenuKey>(defaultMenu);
   const isDesktop = useIsDesktop();
   const locale = useLocale();
@@ -26,18 +26,15 @@ export const SettingsModal = ({ children, defaultMenu = "account" }: Props) => {
       <DialogTrigger asChild>{children}</DialogTrigger>
 
       <DialogContent
-        className="w-full sm:max-w-240 max-w-240 h-170 p-0 gap-0 overflow-hidden bg-background border-border"
+        className="flex h-[min(44rem,calc(100dvh-2rem))] w-full max-w-[min(64rem,calc(100vw-2rem))] flex-col gap-0 overflow-hidden rounded-2xl border-border bg-background p-0 shadow-2xl shadow-black/60 sm:max-w-[min(64rem,calc(100vw-2rem))]"
         showCloseButton
         aria-describedby={undefined}
       >
-        <div className="flex h-full overflow-hidden">
+        <div className="flex h-full min-h-0 w-full overflow-hidden">
           <SidebarSettingsModal activeMenu={activeMenu} setActiveMenu={setActiveMenu} />
 
-          <main
-            className="flex-1 min-w-0 overflow-hidden h-full grid grid-rows-[100%]"
-            style={{ gridTemplateColumns: activeMenu === "movie-card" ? "18rem 1fr" : "1fr" }}
-          >
-            {activeMenu === "account" && <AccountSettings />}
+          <main className="h-full min-h-0 min-w-0 flex-1 overflow-hidden">
+            {activeMenu === "account" && <AccountSettings isModal />}
             {activeMenu === "movie-card" && <CardSettings />}
           </main>
         </div>

@@ -42,7 +42,7 @@ export const PosterPreviewActions = ({ onResetPreview, onGetRandomPoster, isLoad
           <Dice5 className="size-3.5 transition-transform duration-500 group-hover/btn:rotate-[-360deg]" />
         </motion.div>
 
-        <span className="text-xs font-medium tracking-wide">
+        <span className="text-xs font-medium tracking-wide whitespace-nowrap">
           {isLoading ? t("rolling") : t("random")}
         </span>
       </Button>
@@ -57,7 +57,7 @@ export const PosterPreviewActions = ({ onResetPreview, onGetRandomPoster, isLoad
         )}
       >
         <RotateCcw className="size-3 group-hover/reset:rotate-[-360deg] transition-transform duration-500" />
-        <span className="text-xs font-medium tracking-wide">{t("reset")}</span>
+        <span className="text-xs font-medium tracking-wide whitespace-nowrap">{t("reset")}</span>
       </Button>
     </>
   );

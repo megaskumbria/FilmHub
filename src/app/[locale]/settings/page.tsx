@@ -5,7 +5,8 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/shared/ui";
-import { AccountSettings, ZonesPanel, CardPreview, SettingsTabs } from "@/widgets";
+import { AccountSettings, CardSettings, SettingsTabs } from "@/widgets";
+import { AccountIdentity } from "@/widgets/account-settings";
 import { SETTINGS_TABS, type SettingsTab } from "@/widgets/settings-tabs";
 
 export default function SettingsPage() {
@@ -16,31 +17,41 @@ export default function SettingsPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-background pt-16">
-      <header className="flex items-center gap-3 border-b border-border px-4 py-3.5">
-        <Button
-          onClick={() => router.back()}
-          size="icon-sm"
-          className="shrink-0 rounded-lg border border-border text-zinc-muted transition-colors hover:border-zinc-muted hover:text-foreground"
-        >
-          <ArrowLeft className="size-4" />
-        </Button>
+      <header className="sticky top-16 z-10 border-b border-border bg-background/90 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <Button
+              onClick={() => router.back()}
+              size="icon-sm"
+              aria-label={t("back")}
+              className="shrink-0 rounded-lg border border-border text-zinc-muted transition-colors hover:border-zinc-muted hover:text-foreground"
+            >
+              <ArrowLeft className="size-4" />
+            </Button>
 
-        <h1 className="text-base font-semibold text-foreground">{t("title")}</h1>
+            <h1 className="truncate font-unbounded text-lg font-semibold tracking-tight text-foreground">
+              {t("title")}
+            </h1>
+          </div>
+
+          <SettingsTabs activeTab={activeTab} setActiveTab={setActiveTab} />
+        </div>
       </header>
 
-      <main className="flex-1">
-        <SettingsTabs activeTab={activeTab} setActiveTab={setActiveTab} />
-
+      <main className="mx-auto w-full max-w-5xl flex-1">
         {activeTab === "account" && (
-          <div className="w-full max-w-2xl">
-            <AccountSettings />
-          </div>
+          <>
+            <div className="mx-auto w-full max-w-170 px-4 pt-6 sm:px-8">
+              <AccountIdentity className="rounded-2xl border border-white/8 bg-surface/50 p-4" />
+            </div>
+
+            <AccountSettings showHeader={false} />
+          </>
         )}
 
         {activeTab === "movie-card" && (
-          <div className="flex flex-col md:grid md:grid-cols-[20rem_1fr] md:border-t md:border-border">
-            <ZonesPanel className="border-r-0 md:border-r" />
-            <CardPreview />
+          <div className="pb-24 md:border-x md:border-border md:pb-0">
+            <CardSettings variant="page" />
           </div>
         )}
       </main>

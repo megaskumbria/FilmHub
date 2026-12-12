@@ -2,9 +2,10 @@
 
 import { useId } from "react";
 import { useTranslations } from "next-intl";
-import { IconUsers, IconX } from "@tabler/icons-react";
+import { IconX } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import { Button, SheetClose, TabsList, TabsTrigger } from "@/shared/ui";
+import { cn } from "@/shared/lib/utils";
 import { TabValue, TABS } from "../model/followerSheetTabs";
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
 
 export const FollowersSheetHeader = ({ activeTab, followersCount, followsCount }: Props) => {
   const t = useTranslations("collections.profile");
-  const underlineId = useId();
+  const indicatorId = useId();
 
   const counts: Record<TabValue, number> = {
     followers: followersCount,
@@ -23,57 +24,72 @@ export const FollowersSheetHeader = ({ activeTab, followersCount, followsCount }
   };
 
   return (
-    <header className="flex shrink-0 flex-col gap-3 border-b border-border px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:px-5 sm:py-3.5">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2">
-          <IconUsers className="size-4 shrink-0 text-zinc-muted" stroke={1.75} />
-          <span className="truncate text-sm font-semibold text-foreground">{t("people")}</span>
-        </div>
+    <header className="relative shrink-0 overflow-hidden border-b border-border">
+      <div className="pointer-events-none absolute -top-24 -left-16 size-64 rounded-full bg-accent/12 blur-3xl" />
+
+      <div className="relative flex items-center justify-between px-5 pt-4 sm:px-6 sm:pt-5">
+        <span className="text-[11px] font-semibold tracking-[0.2em] text-zinc-muted uppercase">
+          {t("people")}
+        </span>
 
         <SheetClose asChild>
           <Button
             type="button"
-            className="flex size-9 items-center justify-center rounded-lg border border-border p-0 text-zinc-muted transition-colors hover:border-zinc-muted hover:text-foreground sm:hidden"
+            aria-label={t("close")}
+            className="-mr-1.5 flex size-9 items-center justify-center rounded-full p-0 text-zinc-muted transition-colors hover:bg-white/6 hover:text-foreground"
           >
-            <IconX className="size-4" stroke={1.75} />
+            <IconX className="size-4.5" stroke={1.75} />
           </Button>
         </SheetClose>
       </div>
 
-      <div className="flex min-w-0 items-center gap-2">
-        <TabsList className="relative h-9 w-full items-center justify-center gap-0.5 rounded-lg border border-border bg-graphite p-0.5 sm:w-auto">
-          {TABS.map((tab) => (
+      <TabsList
+        variant="line"
+        className="relative grid h-auto w-full grid-cols-2 gap-0 p-0 px-2 sm:px-3"
+      >
+        {TABS.map((tab) => {
+          const isActive = activeTab === tab;
+
+          return (
             <TabsTrigger
               key={tab}
               value={tab}
-              className="relative z-10 h-auto flex-1 cursor-pointer rounded-md border-0 bg-transparent px-3 py-1 text-sm font-medium text-zinc-muted shadow-none transition-colors duration-200 after:hidden hover:text-foreground focus-visible:ring-0 data-[state=active]:text-accent-foreground data-[state=inactive]:text-zinc-muted sm:flex-none sm:px-4 dark:text-zinc-muted dark:hover:text-foreground dark:data-[state=active]:text-accent-foreground"
+              className="group/tab relative h-auto cursor-pointer flex-col items-start gap-1 rounded-lg border-0 px-3 pt-2 pb-4 text-left after:hidden focus-visible:ring-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
             >
-              {activeTab === tab && (
+              <span
+                className={cn(
+                  "font-unbounded text-2xl leading-none font-semibold tabular-nums transition-colors sm:text-[28px]",
+                  isActive ? "text-foreground" : (
+                    "text-zinc-muted/45 group-hover/tab:text-zinc-muted"
+                  ),
+                )}
+              >
+                {counts[tab]}
+              </span>
+
+              <span
+                className={cn(
+                  "text-sm font-medium transition-colors",
+                  isActive ? "text-zinc-light" : (
+                    "text-zinc-muted/70 group-hover/tab:text-zinc-muted"
+                  ),
+                )}
+              >
+                {t(`tabs.${tab}`)}
+              </span>
+
+              {isActive && (
                 <motion.span
-                  layoutId={underlineId}
+                  layoutId={indicatorId}
                   aria-hidden
-                  className="absolute inset-0 rounded-md bg-linear-to-br from-accent to-accent/80 shadow-md shadow-accent/20"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-accent"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               )}
-
-              <span className="relative z-10 inline-flex items-center gap-1.5">
-                {t(`tabs.${tab}`)}
-                <span className="text-xs font-medium tabular-nums">{counts[tab]}</span>
-              </span>
             </TabsTrigger>
-          ))}
-        </TabsList>
-
-        <SheetClose asChild>
-          <Button
-            type="button"
-            className="hidden size-9 items-center justify-center rounded-lg border border-border p-0 text-zinc-muted transition-colors hover:border-zinc-muted hover:text-foreground sm:flex"
-          >
-            <IconX className="size-4" stroke={1.75} />
-          </Button>
-        </SheetClose>
-      </div>
+          );
+        })}
+      </TabsList>
     </header>
   );
 };

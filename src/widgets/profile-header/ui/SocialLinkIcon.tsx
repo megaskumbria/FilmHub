@@ -59,10 +59,10 @@ export const SocialLinkIcon = ({ url, className }: Props) => {
   }
 
   return (
-    <Avatar className={cn("size-8 rounded-full", className)}>
+    <Avatar className={cn("size-8 overflow-hidden rounded-full", className)}>
       {isReady && faviconUrl && <AvatarImage src={faviconUrl} alt="" />}
 
-      <AvatarFallback className="rounded-full bg-background text-sm font-medium text-zinc-muted">
+      <AvatarFallback className="rounded-none bg-background text-sm font-medium text-zinc-muted">
         {initials}
       </AvatarFallback>
     </Avatar>

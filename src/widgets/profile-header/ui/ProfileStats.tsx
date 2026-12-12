@@ -33,11 +33,7 @@ export const ProfileStats = ({ profile }: Props) => {
       </li>
 
       <li className="min-w-0">
-        <FollowersSheet
-          userId={userId}
-          followersCount={followersCount}
-          followsCount={followsCount}
-        >
+        <FollowersSheet userId={userId} followersCount={followersCount} followsCount={followsCount}>
           <SheetTrigger asChild>
             <Button
               type="button"

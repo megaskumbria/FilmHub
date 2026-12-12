@@ -31,3 +31,4 @@ export * from "./AddBookmarkButton";
 export * from "./SearchClearButton";
 export * from "./FilmPerforation";
 export * from "./card-shirt";
+export * from "./AddFlagButton";

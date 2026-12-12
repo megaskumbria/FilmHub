@@ -5,16 +5,11 @@ const FLAG_SUB_OPTIONS: ZoneBlockSubOption[] = [
   { id: "levels", label: "Levels", storeKey: "showLevelDots" },
 ];
 
-const BLOCKS: ZoneBlock[] = [
+const COMMON_BLOCKS: ZoneBlock[] = [
   { id: "title", label: "Title" },
   { id: "description", label: "Description" },
   { id: "genres", label: "Genres" },
-  {
-    id: "flags",
-    label: "Flags",
-    subOptions: FLAG_SUB_OPTIONS,
-  },
-  { id: "rating", label: "Rating" },
+  { id: "flags", label: "Flags", subOptions: FLAG_SUB_OPTIONS },
 ];
 
 export const ZONES: Zones[] = [
@@ -22,36 +17,38 @@ export const ZONES: Zones[] = [
     key: "poster",
     label: "POSTER",
     dotClass: "bg-blue-400",
-    blocks: BLOCKS,
+    tone: {
+      text: "text-blue-300",
+      fill: "bg-blue-400",
+      soft: "bg-blue-400/12 border-blue-400/40",
+      cellHover: "group-hover/cell:border-transparent group-hover/cell:bg-blue-400",
+    },
+    blocks: [...COMMON_BLOCKS, { id: "rating", label: "Rating" }],
   },
   {
     key: "hover",
     label: "HOVER",
     dotClass: "bg-accent",
-    blocks: [
-      { id: "title", label: "Title" },
-      { id: "description", label: "Description" },
-      { id: "genres", label: "Genres" },
-      {
-        id: "flags",
-        label: "Flags",
-        subOptions: FLAG_SUB_OPTIONS,
-      },
-    ],
+    tone: {
+      text: "text-violet-300",
+      fill: "bg-accent",
+      soft: "bg-accent/14 border-accent/45",
+      cellHover: "group-hover/cell:border-transparent group-hover/cell:bg-accent",
+    },
+    blocks: COMMON_BLOCKS,
   },
   {
     key: "body",
     label: "BODY",
     dotClass: "bg-emerald-accent",
-    blocks: [
-      { id: "title", label: "Title" },
-      { id: "description", label: "Description" },
-      { id: "genres", label: "Genres" },
-      {
-        id: "flags",
-        label: "Flags",
-        subOptions: FLAG_SUB_OPTIONS,
-      },
-    ],
+    tone: {
+      text: "text-emerald-300",
+      fill: "bg-emerald-accent",
+      soft: "bg-emerald-accent/12 border-emerald-accent/40",
+      cellHover: "group-hover/cell:border-transparent group-hover/cell:bg-emerald-accent",
+    },
+    blocks: COMMON_BLOCKS,
   },
 ];
+
+export const ALL_BLOCKS: ZoneBlock[] = [...COMMON_BLOCKS, { id: "rating", label: "Rating" }];

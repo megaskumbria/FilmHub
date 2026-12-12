@@ -1,162 +1,97 @@
 "use client";
 
-import {
-  Separator,
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-  Checkbox,
-  Label,
-  Switch,
-  Tooltip,
-  TooltipTrigger,
-  TooltipContent,
-  Button,
-} from "@/shared/ui";
-import { ZONES } from "../model/zones";
-import { ZoneKey } from "../lib/types";
-import { useMovieCardLayout, defaultLayout } from "@/shared/stores/movie-card-layout";
-import { MOVIE_CARD_LAYOUT_KEY } from "@/shared/storages/storage-keys";
-import { BlockKey } from "@/shared/types/movie-card-block-key";
 import { useTranslations } from "next-intl";
-import { HelpCircle, RotateCcw } from "lucide-react";
-import { toast } from "sonner";
+import {
+  BlockOptions,
+  BlockPlacementRow,
+  ResetCardLayout,
+  type PlacementColumn,
+} from "@/features/customize-movie-card";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui";
 import { cn } from "@/shared/lib/utils";
+import { ALL_BLOCKS, ZONES } from "../model/zones";
+import { ZoneGlyph } from "./ZoneGlyph";
 
 interface Props {
-  className?: string;
+  isModal: boolean;
 }
 
-export const ZonesPanel = ({ className }: Props) => {
+export const ZonesPanel = ({ isModal }: Props) => {
   const t = useTranslations("settings.card");
-  const { layout, setLayout, blockOptions, setBlockOption } = useMovieCardLayout();
 
-  const handleChecked = (zone: ZoneKey, blockId: string, checked: boolean) => {
-    const newLayout = { ...layout };
-
-    Object.keys(newLayout).forEach((zone) => {
-      newLayout[zone as ZoneKey] = newLayout[zone as ZoneKey].filter((id) => id !== blockId);
-    });
-
-    if (checked) {
-      newLayout[zone] = [...newLayout[zone], blockId as BlockKey];
-    }
-
-    localStorage.setItem(MOVIE_CARD_LAYOUT_KEY, JSON.stringify(newLayout));
-    setLayout(newLayout);
-  };
-
-  const handleReset = () => {
-    setLayout(defaultLayout);
-    toast.success(t("resetToast"), { position: "bottom-left" });
-  };
+  const columns: PlacementColumn[] = [
+    ...ZONES.map(({ key, tone }) => ({ key, label: t(key), hint: t(`zoneHints.${key}`), tone })),
+    { key: "hidden", label: t("hidden"), hint: t("zoneHints.hidden") },
+  ];
 
   return (
-    <section className={cn("flex flex-col border-r border-border bg-surface min-h-0", className)}>
-      <div className="flex items-center justify-between px-5 pt-5 pb-4">
-        <h3 className="text-xs font-semibold text-zinc-muted tracking-widest uppercase">
-          {t("zones")}
-        </h3>
+    <section
+      className={cn(
+        "flex min-h-0 flex-col bg-surface/60",
+        isModal ? "border-r border-border" : "md:border-r md:border-border",
+      )}
+    >
+      <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 px-5 pt-6 pb-5 sm:px-7">
+        <div className="min-w-0 max-w-sm">
+          <p className="text-[11px] font-semibold tracking-[0.2em] text-zinc-muted uppercase">
+            {t("zones")}
+          </p>
 
-        <div className="flex items-center gap-1.5 max-h-3">
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                onClick={handleReset}
-                size="icon-xs"
-                className="text-zinc-muted hover:text-accent p-0 transition-colors flex justify-center items-center"
-              >
-                <RotateCcw className="size-3.5" />
-              </Button>
-            </TooltipTrigger>
+          <h2 className="mt-2 font-unbounded text-lg font-semibold leading-tight tracking-tight text-foreground sm:text-xl">
+            {t("boardTitle")}
+          </h2>
 
-            <TooltipContent>
-              <p className="text-sm">{t("resetHint")}</p>
-            </TooltipContent>
-          </Tooltip>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-muted">{t("oneZone")}</p>
+        </div>
 
-          <Tooltip>
-            <TooltipTrigger className="w-6! flex justify-center p-0 items-center text-zinc-muted hover:text-accent transition-colors shrink-0">
-              <HelpCircle className="size-4" />
-            </TooltipTrigger>
+        <ResetCardLayout />
+      </header>
 
-            <TooltipContent>
-              <p className="text-sm">{t("oneZone")}</p>
-            </TooltipContent>
-          </Tooltip>
+      <div
+        className={cn(
+          "flex-1 overflow-y-auto px-3 pb-6 sm:px-5",
+          isModal ? "scrollbar-none" : "drawer-scroll",
+        )}
+      >
+        <div className="rounded-2xl border border-white/6 bg-background/50">
+          <div className="grid grid-cols-[minmax(6.5rem,1fr)_repeat(4,minmax(3.25rem,4.75rem))] items-center sticky top-0 z-1 rounded-t-2xl border-b border-white/6 bg-background/95 px-2 py-3 backdrop-blur">
+            <span className="pl-2 text-[11px] font-semibold tracking-[0.16em] text-zinc-muted/70 uppercase">
+              {t("block")}
+            </span>
+
+            {columns.map(({ key, label, hint }) => (
+              <Tooltip key={key}>
+                <TooltipTrigger asChild>
+                  <span className="flex cursor-help flex-col items-center gap-1.5 text-center">
+                    <ZoneGlyph zone={key} />
+                    <span className="max-w-full truncate text-[11px] font-medium text-zinc-muted">
+                      {label}
+                    </span>
+                  </span>
+                </TooltipTrigger>
+
+                <TooltipContent>
+                  <p className="text-sm">{hint}</p>
+                </TooltipContent>
+              </Tooltip>
+            ))}
+          </div>
+
+          {ALL_BLOCKS.map((block, index) => (
+            <div
+              key={block.id}
+              className={cn(index < ALL_BLOCKS.length - 1 && "border-b border-white/5")}
+            >
+              <BlockPlacementRow
+                block={block}
+                columns={columns}
+                isLast={index === ALL_BLOCKS.length - 1}
+              />
+              <BlockOptions block={block} />
+            </div>
+          ))}
         </div>
       </div>
-
-      <Separator />
-
-      <Accordion
-        type="multiple"
-        defaultValue={ZONES.map((z) => z.key)}
-        className="px-4 py-1 overflow-y-auto drawer-scroll"
-      >
-        {ZONES.map(({ key, dotClass, blocks }) => {
-          return (
-            <AccordionItem key={key} value={key} className="border-border">
-              <AccordionTrigger className="cursor-pointer text-xs font-bold tracking-widest text-zinc-muted hover:no-underline hover:text-foreground px-1 py-3.5 [&>svg]:size-3 [&>svg]:text-zinc-muted/50 [&>svg]:translate-y-0 hover:[&>svg]:text-foreground [&>svg]:transition-colors">
-                <div className="flex items-center gap-2 flex-1 min-w-0">
-                  <span className={`size-1.5 rounded-full shrink-0 ${dotClass}`} />
-                  <span>{t(key)}</span>
-                </div>
-              </AccordionTrigger>
-
-              <AccordionContent>
-                <div className="flex flex-col gap-2.5">
-                  {blocks.map((block) => {
-                    const isChecked = layout[key].includes(block.id);
-
-                    return (
-                      <div key={block.id} className="flex flex-col">
-                        <Label
-                          htmlFor={`${key}-${block.id}`}
-                          className="flex items-center gap-3 px-2 py-1.5 rounded-md cursor-pointer hover:bg-surface-subtle transition-colors group/row text-sm text-zinc-muted group-hover/row:text-foreground font-normal"
-                        >
-                          <Checkbox
-                            id={`${key}-${block.id}`}
-                            checked={isChecked}
-                            onCheckedChange={(checked) => handleChecked(key, block.id, !!checked)}
-                          />
-                          {t(block.id)}
-                        </Label>
-
-                        {isChecked && block.subOptions && (
-                          <div className="ml-9 mt-1 mb-1.5 border-l border-border pl-2.5 flex flex-col gap-0.5">
-                            {block.subOptions.map((opt) => (
-                              <Label
-                                key={opt.id}
-                                htmlFor={`${key}-${block.id}-${opt.id}`}
-                                className="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-surface-subtle transition-colors group/sub cursor-pointer"
-                              >
-                                <span className="text-xs text-zinc-muted/60 group-hover/sub:text-zinc-muted transition-colors">
-                                  {t(opt.id)}
-                                </span>
-
-                                <Switch
-                                  id={`${key}-${block.id}-${opt.id}`}
-                                  size="sm"
-                                  checked={blockOptions?.[key]?.[block.id]?.[opt.storeKey] ?? true}
-                                  onCheckedChange={(checked) =>
-                                    setBlockOption(key, block.id, opt.storeKey, checked)
-                                  }
-                                />
-                              </Label>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          );
-        })}
-      </Accordion>
     </section>
   );
 };

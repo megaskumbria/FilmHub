@@ -1,7 +1,7 @@
 const FAVICON_SIZE = 64;
 const TELEGRAM_HOSTS = ["t.me", "telegram.me", "telegram.org"];
 
-const parseHostname = (url: string): string | null => {
+export const parseHostname = (url: string): string | null => {
   const trimmed = url.trim();
   if (!trimmed) return null;
 

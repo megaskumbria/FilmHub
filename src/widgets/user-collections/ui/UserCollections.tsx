@@ -64,9 +64,6 @@ export const UserCollections = ({
     setIsEnd(swiper.isEnd);
   };
 
-  const collectionsCount = collections?.length ?? 0;
-  const isLoop = collectionsCount > 10;
-
   useEffect(() => {
     const swiper = swiperRef.current;
     if (!swiper) return;
@@ -106,9 +103,7 @@ export const UserCollections = ({
               onMouseLeave={() => setIsNavigationVisible(false)}
             >
               <Swiper
-                key={isLoop ? "loop" : "no-loop"}
                 modules={[Navigation]}
-                loop={isLoop}
                 watchOverflow
                 slidesPerView="auto"
                 spaceBetween={10}

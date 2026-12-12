@@ -7,6 +7,7 @@ import {
   SheetContent,
   SheetTrigger,
   AddBookmarkButton,
+  AddFlagButton,
   CardShirt,
 } from "@/shared/ui";
 import Link from "next/link";
@@ -226,7 +227,7 @@ export const MediaCard = ({
       {shouldShowFlagSheet && (
         <Sheet open={isAddActionOpen} onOpenChange={handleOpenChange}>
           <SheetTrigger asChild>
-            <AddBookmarkButton />
+            <AddFlagButton label={t("addFlag")} />
           </SheetTrigger>
 
           <SheetContent

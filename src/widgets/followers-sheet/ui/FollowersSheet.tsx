@@ -61,7 +61,7 @@ export const FollowersSheet = ({ children, userId, followersCount, followsCount 
         aria-describedby={undefined}
         side="right"
         showCloseButton={false}
-        className="flex h-full w-full max-w-105 flex-col gap-0 overflow-hidden border-l border-border bg-popover p-0 shadow-2xl sm:w-120 sm:max-w-120"
+        className="flex h-full w-full max-w-105 flex-col gap-0 overflow-hidden border-l border-border bg-popover p-0 shadow-2xl sm:w-110 sm:max-w-110"
       >
         <SheetTitle className="sr-only">{t(`tabs.${activeTab}`)}</SheetTitle>
 
@@ -76,22 +76,22 @@ export const FollowersSheet = ({ children, userId, followersCount, followsCount 
             followsCount={followsCount}
           />
 
-          <div className="shrink-0 px-4 py-3 sm:px-5">
+          <div className="shrink-0 px-4 pt-4 pb-2 sm:px-5">
             <div className="relative">
               <IconSearch
-                className="pointer-events-none absolute top-1/2 left-0 size-4 -translate-y-1/2 text-zinc-muted"
+                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-zinc-muted"
                 stroke={1.75}
               />
 
               <Input
-                variant="underline"
+                variant="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder={t("searchPeople")}
                 autoComplete="off"
                 autoCorrect="off"
                 spellCheck={false}
-                className="h-11 pr-12 pl-7 text-sm"
+                className="h-10 rounded-xl border-white/6 bg-white/4 pr-12 pl-10 text-sm"
               />
 
               <SearchClearButton show={search.length > 0} onClear={() => setSearch("")} size={6} />
@@ -104,13 +104,13 @@ export const FollowersSheet = ({ children, userId, followersCount, followsCount 
           >
             <div
               ref={listRef}
-              className="drawer-scroll flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pt-2 pb-8 sm:px-4"
+              className="drawer-scroll flex min-h-0 flex-1 flex-col overflow-y-auto px-2 pt-1 pb-8 sm:px-3"
             >
               {isPending ?
                 <PeopleSkeleton />
               : users.length === 0 ?
                 <div className="flex flex-1 flex-col items-center justify-center px-8 pb-16 text-center">
-                  <div className="flex size-14 items-center justify-center rounded-2xl bg-foreground/12 text-zinc-muted">
+                  <div className="flex size-16 items-center justify-center rounded-full border border-dashed border-white/15 bg-white/3 text-zinc-muted">
                     {debouncedSearch ?
                       <IconSearch className="size-6" stroke={1.75} />
                     : <IconUsers className="size-6" stroke={1.75} />}
@@ -120,7 +120,7 @@ export const FollowersSheet = ({ children, userId, followersCount, followsCount 
                     {t(`empty.${debouncedSearch ? "search" : activeTab}`)}
                   </p>
                 </div>
-              : <ul>
+              : <ul className="flex flex-col gap-0.5">
                   {users.map((user) => (
                     <UserRow key={user.userId} user={user} />
                   ))}

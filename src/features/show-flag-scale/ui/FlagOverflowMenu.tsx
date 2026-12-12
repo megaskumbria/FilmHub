@@ -30,6 +30,8 @@ export const FlagOverflowMenu = ({ flagsData, hiddenCount }: Props) => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<OpenScale | null>(null);
 
+  const totalFlags = flagsData.reduce((sum, scale) => sum + scale.flags.length, 0);
+
   const prefetchScale = (scaleId: string) => {
     void queryClient.prefetchQuery(flagScaleQueryOptions(scaleId));
   };
@@ -74,7 +76,7 @@ export const FlagOverflowMenu = ({ flagsData, hiddenCount }: Props) => {
           event.preventDefault();
           setActive(null);
         }}
-        className="max-h-[min(24rem,70vh)] w-80 max-w-[min(20rem,calc(100vw-1.5rem))] overflow-y-auto rounded-xl border-border bg-surface-elevated p-0 shadow-popover"
+        className="max-h-[min(24rem,70vh)] w-76 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-2xl drawer-scroll border-border bg-surface-elevated p-0 shadow-popover"
       >
         {active ?
           <FlagScaleContent
@@ -83,39 +85,48 @@ export const FlagOverflowMenu = ({ flagsData, hiddenCount }: Props) => {
             currentFlagId={active.flagId}
             onBack={() => setActive(null)}
           />
-        : <div className="flex flex-col gap-2 p-2">
-            {flagsData.map((scale) => {
-              if (scale.flags.length === 0) return null;
+        : <div className="flex flex-col">
+            <header className="sticky top-0 z-1 flex items-center justify-between gap-3 border-b border-white/6 bg-surface-elevated/95 px-4 py-3 backdrop-blur">
+              <span className="text-sm font-semibold text-foreground">{t("allFlags")}</span>
+              <span className="rounded-full bg-white/6 px-2 py-0.5 font-unbounded text-[11px] leading-none text-zinc-muted tabular-nums">
+                {totalFlags}
+              </span>
+            </header>
 
-              const scaleName = scale.scaleName || t("scaleName");
+            <div className="flex flex-col gap-1 p-1.5">
+              {flagsData.map((scale) => {
+                if (scale.flags.length === 0) return null;
 
-              return (
-                <section key={scale.id} className="rounded-lg bg-white/4 px-1 pt-2.5 pb-1">
-                  <h4 className="px-2 pb-1.5 text-[10px] leading-none font-extrabold tracking-widest text-white uppercase">
-                    {scaleName}
-                  </h4>
+                const scaleName = scale.scaleName || t("scaleName");
 
-                  <ul className="flex flex-col pt-2">
-                    {scale.flags.map((flag) => (
-                      <li key={flag.id}>
-                        <FlagOverflowRow
-                          flag={flag}
-                          total={scale.flagsCount}
-                          onPrefetch={() => prefetchScale(scale.id)}
-                          onOpen={() => {
-                            setActive({
-                              scaleId: scale.id,
-                              scaleName,
-                              flagId: flag.id,
-                            });
-                          }}
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              );
-            })}
+                return (
+                  <section key={scale.id} className="flex flex-col">
+                    <h4 className="truncate px-2.5 pt-2 pb-0.5 text-[10px] leading-4 font-bold tracking-[0.14em] text-zinc-muted uppercase">
+                      {scaleName}
+                    </h4>
+
+                    <ul className="flex flex-col">
+                      {scale.flags.map((flag) => (
+                        <li key={flag.id}>
+                          <FlagOverflowRow
+                            flag={flag}
+                            total={scale.flagsCount}
+                            onPrefetch={() => prefetchScale(scale.id)}
+                            onOpen={() => {
+                              setActive({
+                                scaleId: scale.id,
+                                scaleName,
+                                flagId: flag.id,
+                              });
+                            }}
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
           </div>
         }
       </PopoverContent>

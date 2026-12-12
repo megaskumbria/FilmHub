@@ -1,10 +1,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Button, Separator, DialogHeader, DialogTitle } from "@/shared/ui";
+import { motion } from "framer-motion";
+import { Button, DialogHeader, DialogTitle } from "@/shared/ui";
+import { cn } from "@/shared/lib/utils";
+import { AccountIdentity } from "@/widgets/account-settings";
 import { type MenuKey } from "../lib/types";
 import { MENU_ITEMS } from "../model/menu-items";
-import { cn } from "@/shared/lib/utils";
 
 interface Props {
   activeMenu: MenuKey;
@@ -15,34 +17,67 @@ export const SidebarSettingsModal = ({ activeMenu, setActiveMenu }: Props) => {
   const t = useTranslations("settings");
 
   return (
-    <aside className="w-56 shrink-0 flex flex-col border-r border-border bg-surface-subtle">
-      <DialogHeader className="px-5 pt-5 pb-4">
-        <DialogTitle className="text-xs font-semibold text-zinc-muted tracking-widest uppercase">
+    <aside className="flex w-60 shrink-0 flex-col border-r border-border bg-surface-subtle">
+      <DialogHeader className="px-6 pt-7 pb-6">
+        <DialogTitle className="font-unbounded text-xl font-semibold tracking-tight text-foreground">
           {t("title")}
         </DialogTitle>
       </DialogHeader>
 
-      <Separator />
+      <nav className="flex flex-col gap-1 px-3">
+        {MENU_ITEMS.map(({ key, icon }) => {
+          const isActive = activeMenu === key;
 
-      <nav className="flex flex-col gap-1 p-3">
-        {MENU_ITEMS.map(({ key, icon }) => (
-          <Button
-            key={key}
-            onClick={() => setActiveMenu(key)}
-            className={cn(
-              "relative flex items-center justify-start gap-3 w-full px-3 py-2.5 rounded-lg transition-colors overflow-hidden",
-              activeMenu === key ?
-                "bg-accent/10 text-accent border border-accent/20 hover:bg-accent/10"
-              : "text-zinc-muted hover:bg-border/50 hover:text-zinc-light border border-transparent",
-            )}
-          >
-            {activeMenu === key && (
-              <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-accent rounded-r-full" />
-            )}
-            {icon} <span className="text-sm font-medium">{t(`tabs.${key}`)}</span>
-          </Button>
-        ))}
+          return (
+            <Button
+              key={key}
+              variant="transparent"
+              onClick={() => setActiveMenu(key)}
+              className="group/nav relative flex w-full items-center justify-start gap-3 rounded-xl px-3 py-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="settingsModalNav"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  className="absolute inset-0 rounded-xl border border-white/8 bg-white/5"
+                >
+                  <span className="absolute top-1/2 -left-3 h-6 w-1 -translate-y-1/2 rounded-r-full bg-accent" />
+                </motion.span>
+              )}
+
+              <span
+                className={cn(
+                  "relative flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors",
+                  isActive ?
+                    "border-accent/30 bg-accent/15 text-accent"
+                  : "border-white/6 text-zinc-muted group-hover/nav:text-foreground",
+                )}
+              >
+                {icon}
+              </span>
+
+              <span className="relative min-w-0 flex-1">
+                <span
+                  className={cn(
+                    "block truncate text-sm font-medium transition-colors",
+                    isActive ? "text-foreground" : (
+                      "text-zinc-muted group-hover/nav:text-foreground"
+                    ),
+                  )}
+                >
+                  {t(`tabs.${key}`)}
+                </span>
+
+                <span className="block truncate text-xs text-zinc-muted/70">{t(`nav.${key}`)}</span>
+              </span>
+            </Button>
+          );
+        })}
       </nav>
+
+      <div className="mt-auto border-t border-white/6 px-4 py-4">
+        <AccountIdentity />
+      </div>
     </aside>
   );
 };
