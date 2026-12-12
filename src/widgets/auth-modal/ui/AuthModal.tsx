@@ -91,9 +91,9 @@ export function AuthModal() {
               type="button"
               size="none"
               aria-label={tCommon("close")}
-              className="absolute top-4 right-4 size-8 rounded-md text-zinc-muted transition-colors hover:bg-white/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent sm:top-5 sm:right-5"
+              className="absolute top-0 right-0 size-10 rounded-lg text-zinc-muted transition-colors hover:bg-white/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent sm:rounded-md"
             >
-              <X className="size-4" />
+              <X className="size-5" strokeWidth={2} />
             </Button>
           </DialogClose>
 
