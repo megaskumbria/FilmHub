@@ -1,4 +1,27 @@
 {
+  "seo": {
+    "description": "Collect movies into lists, share them with friends, and mark how a film felt with flags.",
+    "home": {
+      "title": "What others are collecting",
+      "description": "Browse collections other people have made and keep your own movie lists on FilmHub."
+    },
+    "catalog": {
+      "title": "Catalog",
+      "description": "Search movies and series, then add them to a collection."
+    },
+    "about": {
+      "title": "About",
+      "description": "FilmHub is movie collections and flags that describe a film without writing a review."
+    },
+    "flags": {
+      "title": "Create a flag",
+      "description": "Build a scale of flags to show how a movie felt, from the weakest mark to the strongest."
+    },
+    "collections": {
+      "title": "Collections",
+      "description": "Movie lists shared by a FilmHub user."
+    }
+  },
   "action-menu": {
     "share": "Share",
     "edit": "Rename",

@@ -2,6 +2,12 @@ import { MovieCatalogToolbar, MovieGrid } from "@/widgets";
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { infiniteMediaQueryOptions } from "@/shared/hooks";
 import { getAccessToken } from "@/shared/lib/getAccessToken";
+import { pageMetadata } from "@/shared/config/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageMetadata(locale, "catalog", "/catalog");
+}
 
 export default async function MovieCatalogPage() {
   const token = await getAccessToken();

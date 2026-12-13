@@ -4,6 +4,7 @@ import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query
 import { collectionQueryOptions, collectionMediaQueryOptions } from "@/shared/hooks";
 import { profileQueryOptions } from "@/shared/hooks";
 import { getAccessToken } from "@/shared/lib/getAccessToken";
+import { pageMetadata } from "@/shared/config/seo";
 
 interface SearchParams {
   collectionId: string;
@@ -17,6 +18,11 @@ interface Params {
 interface Props {
   params: Promise<Params>;
   searchParams: Promise<SearchParams>;
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { locale, id } = await params;
+  return pageMetadata(locale, "collections", `/collections/${id}`);
 }
 
 export default async function MyCollectionsPage({ params, searchParams }: Props) {

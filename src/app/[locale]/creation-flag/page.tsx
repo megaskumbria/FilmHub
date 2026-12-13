@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Separator } from "@/shared/ui";
+import { pageMetadata } from "@/shared/config/seo";
 import {
   FlagScalesSidebar,
   FlagNameFontForm,
@@ -8,6 +9,11 @@ import {
   PosterUploadSection,
 } from "@/widgets";
 import { FlagColorPicker, FloatingCreationFlagBar } from "@/features";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageMetadata(locale, "flags", "/creation-flag");
+}
 
 export default async function CreationFlagPage() {
   const t = await getTranslations("flags");
