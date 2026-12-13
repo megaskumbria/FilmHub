@@ -95,6 +95,17 @@ export const FloatingCreationFlagBar = () => {
 
   const shouldDisabled = hasEnoughData && hasChanges;
 
+  useEffect(() => {
+    if (!isVisible || isPending || !shouldDisabled) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Enter") handleSaveFlag();
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isVisible, isPending, shouldDisabled, handleSaveFlag]);
+
   return (
     <div
       className={cn(
