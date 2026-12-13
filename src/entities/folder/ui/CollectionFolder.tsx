@@ -56,7 +56,11 @@ export const CollectionFolder = ({
     <div
       key={id}
       className="relative min-w-0 pt-3"
-      onMouseEnter={() => setHoveredFolderId(id)}
+      onPointerDown={() => setHoveredFolderId(null)}
+      onMouseEnter={(event) => {
+        if (event.buttons !== 0) return;
+        setHoveredFolderId(id);
+      }}
       onMouseLeave={() => setHoveredFolderId(null)}
     >
       <div

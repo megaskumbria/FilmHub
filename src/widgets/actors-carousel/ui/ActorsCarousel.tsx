@@ -5,10 +5,12 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { FreeMode } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import { Button } from "@/shared/ui";
 import { CastMember } from "@/shared/hooks/useMedia";
 import "swiper/css";
+import "swiper/css/free-mode";
 
 interface Props {
   actors: CastMember[];
@@ -66,6 +68,8 @@ export const ActorsCarousel = ({ actors }: Props) => {
       </div>
 
       <Swiper
+        modules={[FreeMode]}
+        freeMode={{ enabled: true, momentum: true, sticky: true }}
         slidesPerView="auto"
         slidesPerGroupAuto
         spaceBetween={16}
@@ -75,7 +79,9 @@ export const ActorsCarousel = ({ actors }: Props) => {
           swiperRef.current = swiper;
           updateEdges(swiper);
         }}
-        onSlideChange={updateEdges}
+        onSliderFirstMove={(swiper) => swiper.el.classList.add("is-grabbing")}
+        onTouchEnd={(swiper) => swiper.el.classList.remove("is-grabbing")}
+        onProgress={updateEdges}
         onResize={updateEdges}
         onUpdate={updateEdges}
       >

@@ -11,7 +11,7 @@ import { Button } from "@/shared/ui";
 import { sliderNavigationButton } from "@/shared/lib";
 import { useRef, useState, useEffect } from "react";
 import type { Swiper as SwiperType } from "swiper";
-import { Navigation, Pagination } from "swiper/modules";
+import { FreeMode, Navigation, Pagination } from "swiper/modules";
 import { useTranslations } from "next-intl";
 
 const SKELETON_ITEMS = [
@@ -96,13 +96,16 @@ export const PopularFlagsCarousel = () => {
             ))}
           </div>
         : <Swiper
-            modules={[Navigation, Pagination]}
+            modules={[Navigation, Pagination, FreeMode]}
+            freeMode={{ enabled: true, momentum: true, sticky: true }}
             pagination={{ clickable: true }}
             onSwiper={(swiper) => {
               swiperRef.current = swiper;
               updateEdges(swiper);
             }}
-            onSlideChange={updateEdges}
+            onSliderFirstMove={(swiper) => swiper.el.classList.add("is-grabbing")}
+            onTouchEnd={(swiper) => swiper.el.classList.remove("is-grabbing")}
+            onProgress={updateEdges}
             spaceBetween={12}
             breakpoints={SWIPER_BREAKPOINTS}
             className="relative pt-5! pb-9! [--swiper-pagination-bottom:0px] [--swiper-pagination-color:#9b56f0] [--swiper-pagination-bullet-inactive-color:#8a8a94] [--swiper-pagination-bullet-inactive-opacity:1]"

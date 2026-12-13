@@ -8,10 +8,11 @@ import { CollectionFolder, FolderSkeleton } from "@/entities";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useEffect, useRef, useState } from "react";
 import type { Swiper as SwiperType } from "swiper";
-import { Navigation } from "swiper/modules";
+import { FreeMode, Navigation } from "swiper/modules";
 import { sliderNavigationButton } from "@/shared/lib";
 import { type Collection } from "@/shared/hooks";
 import "swiper/css";
+import "swiper/css/free-mode";
 
 const SWIPER_BREAKPOINTS = {
   1024: {
@@ -103,7 +104,8 @@ export const UserCollections = ({
               onMouseLeave={() => setIsNavigationVisible(false)}
             >
               <Swiper
-                modules={[Navigation]}
+                modules={[Navigation, FreeMode]}
+                freeMode={{ enabled: true, momentum: true }}
                 watchOverflow
                 slidesPerView="auto"
                 spaceBetween={10}
@@ -112,7 +114,9 @@ export const UserCollections = ({
                   swiperRef.current = swiper;
                   updateEdges(swiper);
                 }}
-                onSlideChange={updateEdges}
+                onSliderFirstMove={(swiper) => swiper.el.classList.add("is-grabbing")}
+                onTouchEnd={(swiper) => swiper.el.classList.remove("is-grabbing")}
+                onProgress={updateEdges}
                 onResize={updateEdges}
                 className="relative min-h-55 h-full"
               >

@@ -336,6 +336,11 @@
   }
 }
 
+.swiper.is-grabbing,
+.swiper.is-grabbing * {
+  cursor: grabbing;
+}
+
 .animate-shimmer {
   background: linear-gradient(
     90deg,

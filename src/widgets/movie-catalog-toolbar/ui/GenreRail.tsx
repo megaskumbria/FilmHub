@@ -72,8 +72,7 @@ export const GenreRail = () => {
 
           <Swiper
             modules={[FreeMode, Mousewheel]}
-            freeMode
-            grabCursor
+            freeMode={{ enabled: true, momentum: true, sticky: true }}
             mousewheel={{ forceToAxis: true }}
             spaceBetween={6}
             slidesPerView="auto"
@@ -84,6 +83,8 @@ export const GenreRail = () => {
               swiperRef.current = swiper;
               updateEdges(swiper);
             }}
+            onSliderFirstMove={(swiper) => swiper.el.classList.add("is-grabbing")}
+            onTouchEnd={(swiper) => swiper.el.classList.remove("is-grabbing")}
             onProgress={updateEdges}
             onResize={updateEdges}
             onUpdate={updateEdges}
