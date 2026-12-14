@@ -4,6 +4,7 @@ import { Button, Input, SearchClearButton } from "@/shared/ui";
 import { IconLoader2, IconPlus, IconSearch } from "@tabler/icons-react";
 import { CreateCollectionModal } from "@/widgets";
 import { useEffect, useState } from "react";
+import { stopWheelBubblingInScrollableList } from "../lib/stopWheelBubblingInScrollableList";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { useAddMediaToCollection, collectionQueryOptions } from "@/shared/hooks";
 import { useQuery } from "@tanstack/react-query";
@@ -102,7 +103,10 @@ export const AddMovieCollection = ({ mediaId, mediaType }: Props) => {
         </search>
       )}
 
-      <ul className="drawer-scroll flex max-h-[min(21rem,calc(80dvh-11rem))] min-h-0 flex-col gap-1.5 overflow-y-auto overscroll-contain px-3 pb-3">
+      <ul
+        className="drawer-scroll flex max-h-[min(21rem,calc(80dvh-11rem))] min-h-0 flex-col gap-1.5 overflow-y-auto overscroll-contain px-3 pb-3"
+        onWheel={stopWheelBubblingInScrollableList}
+      >
         {isLoading ?
           Array.from({ length: 3 }).map((_, i) => (
             <li key={i}>
