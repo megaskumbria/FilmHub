@@ -80,6 +80,10 @@ export const MediaCard = ({
   const posterFailed = Boolean(posterUrl) && failedPosterUrl === posterUrl;
   const showPoster = Boolean(posterUrl) && !posterFailed;
   const isPosterLoaded = showPoster && loadedPosterUrl === posterUrl;
+  const isCardReady = !showPoster || isPosterLoaded;
+
+  const withoutFlags = (keys: typeof poster) =>
+    isCardReady ? keys : keys.filter((key) => key !== "flags");
 
   const { localized } = getMediaTitles(media);
   const titleToDisplay = localized?.trim() || t("untitled");
@@ -107,7 +111,7 @@ export const MediaCard = ({
   const mediaHref = hasRoute ? "" : `/${locale}/catalog/${id}?mediaType=${mediaType}`;
 
   const bodyBlocks = renderBlocks({
-    keys: body,
+    keys: withoutFlags(body),
     media: mediaForBlocks,
     blockOptions,
     placement: "body",
@@ -192,7 +196,7 @@ export const MediaCard = ({
 
           <div className="absolute inset-0 flex flex-col gap-1.5 justify-end p-3 z-20">
             {renderBlocks({
-              keys: poster,
+              keys: withoutFlags(poster),
               media: mediaForBlocks,
               hoverHeight,
               hasHover,
@@ -212,7 +216,7 @@ export const MediaCard = ({
               className="flex flex-col gap-1.5 absolute bottom-0 left-0 right-0 p-3 pt-0 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 z-20"
             >
               {renderBlocks({
-                keys: hover,
+                keys: withoutFlags(hover),
                 media: mediaForBlocks,
                 hoverHeight,
                 hasHover,
