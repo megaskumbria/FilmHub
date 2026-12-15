@@ -3,6 +3,7 @@
 import { Button } from "@/shared/ui";
 import Image from "next/image";
 import { Eye, EyeOff } from "lucide-react";
+import { IconGripVertical } from "@tabler/icons-react";
 import { useState } from "react";
 import { FolderMetaBar } from "@/features";
 import { Collection } from "@/shared/hooks";
@@ -14,6 +15,8 @@ interface Props {
   collection: Collection;
   activeCollectionId: string;
   setActiveCollectionId: (collectionId: string) => void;
+  dragHandleRef?: (element: Element | null) => void;
+  isDragging?: boolean;
 }
 
 export const CollectionFolder = ({
@@ -21,6 +24,8 @@ export const CollectionFolder = ({
   collection,
   activeCollectionId,
   setActiveCollectionId,
+  dragHandleRef,
+  isDragging,
 }: Props) => {
   const [hoveredFolderId, setHoveredFolderId] = useState<string | null>(null);
   const [loadedPosters, setLoadedPosters] = useState<Record<string, true>>({});
@@ -148,6 +153,21 @@ export const CollectionFolder = ({
               </Button>
             )}
           </div>
+
+          {(dragHandleRef || isDragging) && (
+            <span
+              ref={dragHandleRef}
+              onPointerDown={(event) => event.stopPropagation()}
+              onClick={(event) => event.stopPropagation()}
+              className={`swiper-no-swiping absolute top-2.5 right-2.5 z-30 flex size-7 touch-none items-center justify-center rounded-lg ring-1 ring-white/10 ${
+                isDragging ?
+                  "cursor-grabbing bg-white/5"
+                : "cursor-grab bg-black/40 active:cursor-grabbing"
+              }`}
+            >
+              <IconGripVertical className="size-4" />
+            </span>
+          )}
         </div>
 
         <FolderMetaBar

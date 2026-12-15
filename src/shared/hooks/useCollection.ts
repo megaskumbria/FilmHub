@@ -27,6 +27,10 @@ export interface Collection {
   createdAt: string;
 }
 
+const byPosition = (a: Collection, b: Collection) => a.position - b.position;
+
+const sortByPosition = (collections: Collection[]) => [...collections].sort(byPosition);
+
 interface CollectionQueryOptions {
   userId: string;
   isMyCollection: boolean;
@@ -49,7 +53,7 @@ export const collectionQueryOptions = ({
         `${API_URL}/collection/${userId}?mediaId=${mediaId}&is-my-collection=${isMyCollection}`,
         token ? { headers: { Cookie: `accessToken=${token}` } } : {},
       );
-      return data;
+      return sortByPosition(data);
     },
     staleTime: 1000 * 60 * 5,
   });
@@ -95,7 +99,7 @@ export const useCreateCollection = () => {
     onSuccess: (newCollection) => {
       queryClient.setQueriesData<Collection[]>(
         { queryKey: ["collection", newCollection.userId] },
-        (old) => [{ ...newCollection, hasMedia: false }, ...(old ?? [])],
+        (old) => sortByPosition([...(old ?? []), { ...newCollection, hasMedia: false }]),
       );
       void queryClient.invalidateQueries({ queryKey: ["profile"] });
     },

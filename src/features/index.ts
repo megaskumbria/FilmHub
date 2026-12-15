@@ -30,6 +30,7 @@ export { AvatarCrop, canvasToFile } from "./avatar-crop";
 export { ShareCollectionButton } from "./share-collection";
 export { CollectionToolbarActions } from "./collection-toolbar-actions";
 export { LikeCollectionButton } from "./like-collection";
+export { ReorderCollections, SortableCollection } from "./reorder-collections";
 export { ChangePasswordForm } from "./change-password";
 export { ChangeEmailForm } from "./change-email";
 export { DeleteAccount } from "./delete-account";

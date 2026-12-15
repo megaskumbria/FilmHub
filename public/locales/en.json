@@ -242,7 +242,8 @@
     "list": {
       "mine": "My collections",
       "theirs": "Collections",
-      "create": "Create"
+      "create": "Create",
+      "reorderFailed": "Failed to reorder collections"
     },
     "editBar": {
       "selectAll": "Select all",
