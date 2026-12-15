@@ -30,7 +30,8 @@ export const ActiveFilters = () => {
 
   const resetCountry = () => setSelectedCountry({ iso31661: "", englishName: "", nativeName: "" });
 
-  const translatedYear = selectedYear === "before-1990" || selectedYear === "2020-today";
+  const translatedYear =
+    selectedYear === "before-1990" || selectedYear === "2020-today" || selectedYear === "upcoming";
 
   const yearLabel =
     translatedYear ?

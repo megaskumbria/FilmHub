@@ -14,4 +14,10 @@ export const DATA_YEARS = [
     label: "2020-Today",
     value: "2020-today",
   },
+  {
+    id: "Upcoming",
+    htmlFor: "Upcoming",
+    label: "Upcoming",
+    value: "upcoming",
+  },
 ];

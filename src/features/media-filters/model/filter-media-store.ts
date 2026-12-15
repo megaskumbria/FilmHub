@@ -8,6 +8,7 @@ export type FilterYearType =
   | "2000-2010"
   | "2010-2020"
   | "2020-today"
+  | "upcoming"
   | "";
 
 export interface SelectedGenre {
