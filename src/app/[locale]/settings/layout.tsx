@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import { redirect } from "next/navigation";
 import { privateMetadata } from "@/shared/config/seo";
+import { getCurrentUser } from "@/shared/lib/getCurrentUser";
 
 interface Props {
   children: ReactNode;
@@ -11,6 +13,12 @@ export async function generateMetadata({ params }: Props) {
   return privateMetadata(locale, "/settings");
 }
 
-export default function SettingsLayout({ children }: Props) {
+export default async function SettingsLayout({ children, params }: Props) {
+  const { locale } = await params;
+
+  if (!(await getCurrentUser())) {
+    redirect(`/${locale}`);
+  }
+
   return children;
 }

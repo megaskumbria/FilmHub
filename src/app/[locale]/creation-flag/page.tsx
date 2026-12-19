@@ -1,6 +1,8 @@
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Separator } from "@/shared/ui";
 import { pageMetadata } from "@/shared/config/seo";
+import { getCurrentUser } from "@/shared/lib/getCurrentUser";
 import {
   FlagScalesSidebar,
   FlagNameFontForm,
@@ -15,7 +17,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata(locale, "flags", "/creation-flag");
 }
 
-export default async function CreationFlagPage() {
+interface Props {
+  params: Promise<{ locale: string }>;
+}
+
+export default async function CreationFlagPage({ params }: Props) {
+  const { locale } = await params;
+
+  if (!(await getCurrentUser())) {
+    redirect(`/${locale}`);
+  }
+
   const t = await getTranslations("flags");
 
   return (
