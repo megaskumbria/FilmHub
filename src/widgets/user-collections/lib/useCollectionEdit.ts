@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 import { useState } from "react";
+import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { type Media } from "@/shared/stores/movie-catalog";
 import { useDeleteMediaFromCollection } from "@/shared/hooks";
 
@@ -12,8 +14,10 @@ interface Args {
 }
 
 export const useCollectionEdit = ({ mediaItems, activeCollectionId, isMyProfile }: Args) => {
+  const t = useTranslations("collections.editBar");
   const [isEditMode, setIsEditMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState(new Set<number>());
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
 
   const { mutate: deleteMedia, isPending: isDeleting } = useDeleteMediaFromCollection();
 
@@ -28,13 +32,17 @@ export const useCollectionEdit = ({ mediaItems, activeCollectionId, isMyProfile 
   const toggleEditMode = () => {
     setIsEditMode((prev) => {
       if (prev) {
+        setIsDeleteConfirmOpen(false);
         setTimeout(() => setSelectedIds(new Set()), 300);
       }
       return !prev;
     });
   };
 
-  useEffect(() => setSelectedIds(new Set()), [activeCollectionId]);
+  useEffect(() => {
+    setSelectedIds(new Set());
+    setIsDeleteConfirmOpen(false);
+  }, [activeCollectionId]);
 
   const handleCheckedChange = (id: number, checked: boolean) => {
     setSelectedIds((prev) => {
@@ -53,11 +61,26 @@ export const useCollectionEdit = ({ mediaItems, activeCollectionId, isMyProfile 
   };
 
   const handleDeleteMedia = () => {
-    deleteMedia({
-      mediaIds: [...selectedIds],
-      collectionId: activeCollectionId,
-    });
-    setSelectedIds(new Set());
+    if (selectedIds.size === 0) return;
+    setIsDeleteConfirmOpen(true);
+  };
+
+  const confirmDeleteMedia = () => {
+    deleteMedia(
+      {
+        mediaIds: [...selectedIds],
+        collectionId: activeCollectionId,
+      },
+      {
+        onSuccess: () => {
+          setSelectedIds(new Set());
+          setIsDeleteConfirmOpen(false);
+        },
+        onError: () => {
+          toast.error(t("removeFailed"), { position: "bottom-left" });
+        },
+      },
+    );
   };
 
   return {
@@ -66,10 +89,13 @@ export const useCollectionEdit = ({ mediaItems, activeCollectionId, isMyProfile 
     isAllSelected,
     totalCountsMedia,
     isDeleting,
+    isDeleteConfirmOpen,
+    setIsDeleteConfirmOpen,
     mode,
     toggleEditMode,
     handleCheckedChange,
     handleSelectAllMedia,
     handleDeleteMedia,
+    confirmDeleteMedia,
   };
 };

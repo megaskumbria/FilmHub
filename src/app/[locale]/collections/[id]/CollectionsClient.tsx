@@ -45,11 +45,14 @@ export const CollectionsClient = ({ userId, isMyCollection, collectionId }: Prop
     isAllSelected,
     totalCountsMedia,
     isDeleting,
+    isDeleteConfirmOpen,
+    setIsDeleteConfirmOpen,
     mode,
     toggleEditMode,
     handleCheckedChange,
     handleSelectAllMedia,
     handleDeleteMedia,
+    confirmDeleteMedia,
   } = useCollectionEdit({
     mediaItems,
     activeCollectionId,
@@ -116,7 +119,12 @@ export const CollectionsClient = ({ userId, isMyCollection, collectionId }: Prop
         totalCountsMedia={totalCountsMedia}
         isAllSelected={isAllSelected}
         onSelectAll={handleSelectAllMedia}
-        onDelete={handleDeleteMedia}
+        onConfirmDelete={confirmDeleteMedia}
+        isDeleteConfirmOpen={isDeleteConfirmOpen}
+        onDeleteConfirmOpenChange={(open) => {
+          if (open) handleDeleteMedia();
+          else if (!isDeleting) setIsDeleteConfirmOpen(false);
+        }}
         onClose={toggleEditMode}
         isDeleting={isDeleting}
       />

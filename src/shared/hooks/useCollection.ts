@@ -141,7 +141,10 @@ export const useDeleteCollection = () => {
     },
 
     onSuccess: (_, id: string) => {
-      queryClient.removeQueries({ queryKey: ["media-collection", id] });
+      queryClient.removeQueries({
+        queryKey: ["media-collection"],
+        predicate: (query) => query.queryKey[2] === id,
+      });
       void queryClient.invalidateQueries({ queryKey: ["collection"] });
       void queryClient.invalidateQueries({ queryKey: ["profile"] });
     },

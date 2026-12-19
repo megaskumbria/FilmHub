@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/lib/utils";
 import { Button, Checkbox, Label, Separator } from "@/shared/ui";
+import { RemoveCollectionMediaModal } from "@/features/remove-collection-media-modal";
 import { Trash2, X } from "lucide-react";
 
 interface Props {
@@ -11,7 +12,9 @@ interface Props {
   totalCountsMedia: number;
   isAllSelected: boolean;
   onSelectAll: () => void;
-  onDelete: () => void;
+  onConfirmDelete: () => void;
+  isDeleteConfirmOpen: boolean;
+  onDeleteConfirmOpenChange: (open: boolean) => void;
   onClose: () => void;
   isDeleting: boolean;
 }
@@ -22,7 +25,9 @@ export const FloatingEditBar = ({
   totalCountsMedia,
   isAllSelected,
   onSelectAll,
-  onDelete,
+  onConfirmDelete,
+  isDeleteConfirmOpen,
+  onDeleteConfirmOpenChange,
   onClose,
   isDeleting,
 }: Props) => {
@@ -78,19 +83,26 @@ export const FloatingEditBar = ({
 
         <Separator orientation="vertical" className="h-4 shrink-0 bg-border" />
 
-        <Button
-          onClick={onDelete}
-          disabled={selectedCountsMedia === 0}
-          className={cn(
-            "h-8 shrink-0 gap-1.5 rounded-lg border px-3 text-sm whitespace-nowrap transition-colors duration-200",
-            selectedCountsMedia > 0 ?
-              "border-destructive/30 bg-destructive/10 text-destructive hover:border-destructive/50 hover:bg-destructive/20"
-            : "cursor-not-allowed border-border bg-transparent text-zinc-muted opacity-40",
-          )}
+        <RemoveCollectionMediaModal
+          open={isDeleteConfirmOpen}
+          onOpenChange={onDeleteConfirmOpenChange}
+          selectedCount={selectedCountsMedia}
+          isDeleting={isDeleting}
+          onConfirm={onConfirmDelete}
         >
-          <Trash2 className="size-3.5 shrink-0" />
-          <span>{isDeleting ? t("removing") : t("remove")}</span>
-        </Button>
+          <Button
+            disabled={selectedCountsMedia === 0 || isDeleting}
+            className={cn(
+              "h-8 shrink-0 gap-1.5 rounded-lg border px-3 text-sm whitespace-nowrap transition-colors duration-200",
+              selectedCountsMedia > 0 ?
+                "border-destructive/30 bg-destructive/10 text-destructive hover:border-destructive/50 hover:bg-destructive/20"
+              : "cursor-not-allowed border-border bg-transparent text-zinc-muted opacity-40",
+            )}
+          >
+            <Trash2 className="size-3.5 shrink-0" />
+            <span>{isDeleting ? t("removing") : t("remove")}</span>
+          </Button>
+        </RemoveCollectionMediaModal>
 
         <Separator orientation="vertical" className="h-4 shrink-0 bg-border" />
 

@@ -250,6 +250,11 @@
       "deselectAll": "Снять выбор",
       "remove": "Убрать",
       "removing": "Убираем...",
+      "removeTitle": "Убрать из коллекции?",
+      "removeCount": "{count, plural, one {# фильм} few {# фильма} many {# фильмов} other {# фильма}}",
+      "removeBody": "Фильмы удалятся только из этой коллекции.",
+      "removeFailed": "Не удалось убрать фильмы",
+      "cancel": "Отмена",
       "close": "Закрыть"
     },
     "create": {

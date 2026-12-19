@@ -250,6 +250,11 @@
       "deselectAll": "Deselect all",
       "remove": "Remove",
       "removing": "Removing...",
+      "removeTitle": "Remove from collection?",
+      "removeCount": "{count, plural, one {# film} other {# films}}",
+      "removeBody": "These films will be removed only from this collection.",
+      "removeFailed": "Failed to remove films",
+      "cancel": "Cancel",
       "close": "Close"
     },
     "create": {
