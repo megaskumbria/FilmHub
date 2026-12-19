@@ -61,7 +61,10 @@ export const CollectionFolder = ({
     <div
       key={id}
       className="relative min-w-0 pt-3"
-      onPointerDown={() => setHoveredFolderId(null)}
+      onPointerDown={(event) => {
+        if (!event.currentTarget.contains(event.target as Node)) return;
+        setHoveredFolderId(null);
+      }}
       onMouseEnter={(event) => {
         if (event.buttons !== 0) return;
         setHoveredFolderId(id);
@@ -76,7 +79,10 @@ export const CollectionFolder = ({
       />
 
       <div
-        onClick={() => setActiveCollectionId(id)}
+        onClick={(event) => {
+          if (!event.currentTarget.contains(event.target as Node)) return;
+          setActiveCollectionId(id);
+        }}
         className="relative flex h-auto w-full min-w-0 cursor-pointer flex-col items-stretch gap-0 overflow-hidden rounded-b-xl rounded-tr-xl border p-0 shadow-lg transition-all duration-300"
         style={{
           borderColor: isActive ? `${colorHex}99` : `${colorHex}4D`,
@@ -175,6 +181,7 @@ export const CollectionFolder = ({
           name={collectionName}
           isHovered={isHovered}
           isMyProfile={isMyProfile}
+          onModalOpenChange={() => setHoveredFolderId(null)}
         />
       </div>
     </div>

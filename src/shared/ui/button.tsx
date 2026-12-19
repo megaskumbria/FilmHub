@@ -40,7 +40,7 @@ const buttonVariants = cva(
         tile: "relative w-full justify-start text-left overflow-hidden rounded-xl border border-white/6 bg-white/2 hover:border-white/15 hover:bg-white/4 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-45",
         chip: "h-7 gap-1.5 rounded-full border border-dashed border-white/12 px-3 text-xs font-medium text-zinc-muted outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/60 aria-pressed:border-solid aria-pressed:border-white/15 aria-pressed:bg-white/6 aria-pressed:text-foreground",
         modalCancel:
-          "h-9 px-4 rounded-xl text-sm font-medium border-border text-foreground hover:bg-white/5",
+          "h-9 px-4 rounded-xl border text-sm font-medium border-border text-foreground hover:bg-white/5",
         modalDanger:
           "h-9 px-4 rounded-xl text-sm font-semibold bg-red-500 text-white border-0 min-w-20 transition-colors hover:bg-red-600",
       },

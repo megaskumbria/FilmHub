@@ -307,7 +307,6 @@
     },
     "delete": {
       "title": "Delete collection?",
-      "undo": "This cannot be undone.",
       "body": "The collection and all its contents will be permanently removed from your account.",
       "cancel": "Cancel",
       "delete": "Delete",

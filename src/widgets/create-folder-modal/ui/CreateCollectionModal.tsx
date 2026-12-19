@@ -19,15 +19,22 @@ interface Props {
   children: ReactNode;
   isEditing: boolean;
   initialData?: Collection;
+  onOpenChange?: (open: boolean) => void;
 }
 
-export function CreateCollectionModal({ children, isEditing, initialData }: Props) {
+export function CreateCollectionModal({ children, isEditing, initialData, onOpenChange }: Props) {
   const t = useTranslations("collections.create");
 
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        setIsOpen(open);
+        onOpenChange?.(open);
+      }}
+    >
       <DialogTrigger asChild>{children}</DialogTrigger>
 
       <DialogContent
