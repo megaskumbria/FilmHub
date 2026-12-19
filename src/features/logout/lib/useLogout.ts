@@ -22,6 +22,9 @@ export const useLogout = () => {
     } finally {
       logout();
 
+      document.cookie = "accessToken=; path=/; SameSite=Lax; Max-Age=0";
+      document.cookie = "refreshToken=; path=/; SameSite=Lax; Max-Age=0";
+
       const browserLocale = navigator.language.toLowerCase().startsWith("ru") ? "ru" : "en";
       const onCreationFlag = /\/creation-flag\/?$/.test(pathname);
 
