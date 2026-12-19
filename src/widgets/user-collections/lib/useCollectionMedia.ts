@@ -45,14 +45,15 @@ export const useCollectionMedia = ({ userId, isMyProfile, collectionId }: Args) 
   }, [resolvedId]);
 
   const hasCollectionItems = collections.length > 0;
+  const isLoadingMedia = isLoadingMediaItems || isLoading;
 
   return {
     collections,
     mediaItems,
     isLoading,
-    isLoadingMedia: isLoadingMediaItems || isLoading,
+    isLoadingMedia,
     hasCollectionItems,
-    isMediaEmpty: mediaItems.length === 0 && hasCollectionItems,
+    isMediaEmpty: !isLoadingMedia && mediaItems.length === 0 && hasCollectionItems,
     activeCollectionId: resolvedId,
     setActiveCollectionId,
     searchTerm,

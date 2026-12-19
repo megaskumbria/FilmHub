@@ -6,8 +6,8 @@ import {
   UserCollections,
   ProfileHeader,
   EmptyStateCollectionFilms,
-  MediaCardSkeleton,
 } from "@/widgets";
+import { CardShirt } from "@/shared/ui";
 import { useMovieCardLayout } from "@/shared/stores/movie-card-layout";
 import { FloatingEditBar } from "@/features";
 import { useAuthStore } from "@/features/auth";
@@ -88,7 +88,11 @@ export const CollectionsClient = ({ userId, isMyCollection, collectionId }: Prop
         <EmptyStateCollectionFilms isMyProfile={isMyProfile} searchQuery={debouncedSearchTerm} />
       : <ul className="grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 min-[800px]:grid-cols-3 min-[1024px]:grid-cols-4 min-[1024px]:gap-4 min-[1290px]:grid-cols-5">
           {isLoadingMedia ?
-            Array.from({ length: 5 }).map((_, i) => <MediaCardSkeleton key={`skeleton-${i}`} />)
+            Array.from({ length: 5 }).map((_, i) => (
+              <li key={`card-shirt-${i}`}>
+                <CardShirt />
+              </li>
+            ))
           : mediaItems.map((media) => (
               <li key={media.id}>
                 <MediaCard
