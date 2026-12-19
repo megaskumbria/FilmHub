@@ -676,11 +676,11 @@ export default function StatisticsPage() {
             </div>
           </div>
 
-          <div className="flex-1 min-h-65 rounded-xl overflow-hidden bg-[#1a1a2e] border border-border relative flex items-center justify-center">
+          <div className="flex-1 min-h-65 rounded-xl overflow-hidden bg-surface-subtle border border-border relative flex items-center justify-center">
             <div
               className="absolute inset-0 opacity-20"
               style={{
-                backgroundImage: `radial-gradient(circle at 30% 40%, #9b56f0 0%, transparent 40%),
+                backgroundImage: `radial-gradient(circle at 30% 40%, var(--accent) 0%, transparent 40%),
                   radial-gradient(circle at 70% 60%, #10b981 0%, transparent 40%)`,
               }}
             />

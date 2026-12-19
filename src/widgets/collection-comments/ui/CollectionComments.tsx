@@ -155,7 +155,7 @@ export function CollectionComments() {
                         <Avatar className="size-6 shrink-0 mt-1">
                           <AvatarFallback
                             className="text-xs font-semibold text-white"
-                            style={{ backgroundColor: "#9b56f0" }}
+                            style={{ backgroundColor: "var(--accent)" }}
                           >
                             PI
                           </AvatarFallback>

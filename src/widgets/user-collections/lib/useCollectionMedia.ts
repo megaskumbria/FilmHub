@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDebounce } from "@/shared/hooks";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -16,16 +17,27 @@ interface Args {
 }
 
 export const useCollectionMedia = ({ userId, isMyProfile, collectionId }: Args) => {
-  const [activeCollectionId, setActiveCollectionId] = useState(collectionId);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const urlCollectionId = searchParams.get("collectionId") || collectionId;
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
+
+  const setActiveCollectionId = (nextId: string) => {
+    if (nextId === urlCollectionId) return;
+
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("collectionId", nextId);
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  };
 
   const { data: collections = [], isLoading } = useQuery(
     collectionQueryOptions({ userId, isMyCollection: isMyProfile }),
   );
 
   const resolvedId =
-    collections.some((c) => c.id === activeCollectionId) ? activeCollectionId : (
+    collections.some((c) => c.id === urlCollectionId) ? urlCollectionId : (
       (collections[0]?.id ?? "")
     );
 
