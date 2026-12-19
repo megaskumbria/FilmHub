@@ -796,6 +796,11 @@
       "upcoming": "Not yet released"
     }
   },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This movie or page does not exist.",
+    "catalog": "Go to catalog"
+  },
   "common": {
     "close": "Close",
     "sidebar": "Sidebar",

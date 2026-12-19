@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { MotionConfig } from "framer-motion";
 import { MovieDetails } from "@/widgets";
 import { MoviePageClient } from "./MoviePageClient";
@@ -84,12 +85,23 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
 export default async function MoviePage({ params, searchParams }: Props) {
   const { id, locale } = await params;
+
   const mediaType = resolveMediaType((await searchParams).mediaType);
+  const mediaId = Number(id);
+
+  if (!Number.isInteger(mediaId) || mediaId <= 0) notFound();
 
   const queryClient = new QueryClient();
-  const movie = await queryClient.fetchQuery(movieQueryOptions(Number(id), mediaType, locale));
 
-  if (!movie) return null;
+  let movie: MediaDetails | undefined;
+
+  try {
+    movie = await queryClient.fetchQuery(movieQueryOptions(mediaId, mediaType, locale));
+  } catch {
+    notFound();
+  }
+
+  if (!movie) notFound();
 
   return (
     <MotionConfig reducedMotion="user">
