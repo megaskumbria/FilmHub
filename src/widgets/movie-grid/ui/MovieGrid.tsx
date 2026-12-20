@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { MediaCard } from "@/widgets";
 import { CardShirt } from "@/shared/ui";
 import { useMediaCatalog } from "@/shared/stores/movie-catalog";
-import { infiniteMediaQueryOptions, useIntersectionObserver } from "@/shared/hooks";
+import { infiniteMediaQueryOptions, useDebounce, useIntersectionObserver } from "@/shared/hooks";
 import { useFilterMedia } from "@/features";
 import { extractUniqueMedia } from "@/shared/lib";
 import { useInfiniteQuery } from "@tanstack/react-query";
@@ -25,17 +25,18 @@ export const MovieGrid = () => {
   } = useFilterMedia();
   const { category } = useMediaCatalog();
   const { layout } = useMovieCardLayout();
+  const debouncedSearchQuery = useDebounce(searchQuery, 300);
 
-  useEffect(() => setFrozenFilterCountry(searchQuery.length > 0), [searchQuery]);
+  useEffect(() => setFrozenFilterCountry(debouncedSearchQuery.length > 0), [debouncedSearchQuery]);
 
   const { data, isLoading, isFetchingNextPage, fetchNextPage, hasNextPage } = useInfiniteQuery(
     infiniteMediaQueryOptions({
       category,
-      searchQuery,
+      searchQuery: debouncedSearchQuery,
       selectedGenre: String(selectedGenre.id),
       selectedSort,
       selectedYear,
-      selectedCountry: searchQuery.length > 0 ? "" : selectedCountry.iso31661,
+      selectedCountry: debouncedSearchQuery.length > 0 ? "" : selectedCountry.iso31661,
     }),
   );
 

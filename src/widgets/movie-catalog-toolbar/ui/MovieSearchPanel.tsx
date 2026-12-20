@@ -1,28 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { Search } from "lucide-react";
 import { Input, SearchClearButton } from "@/shared/ui";
 import { useFilterMedia } from "@/features";
-import { useDebounce } from "@/shared/hooks";
 import { useTranslations } from "next-intl";
 
 export const MovieSearchPanel = () => {
   const t = useTranslations("catalog");
 
   const inputRef = useRef<HTMLInputElement>(null);
-  const [input, setInput] = useState("");
-
-  const { setSearchQuery } = useFilterMedia();
-
-  const debouncedSearch = useDebounce(input, 300);
-
-  useEffect(() => {
-    setSearchQuery(debouncedSearch);
-  }, [debouncedSearch]);
+  const { searchQuery, setSearchQuery } = useFilterMedia();
 
   const handleClear = () => {
-    setInput("");
+    setSearchQuery("");
     inputRef.current?.focus();
   };
 
@@ -33,14 +24,14 @@ export const MovieSearchPanel = () => {
       <Input
         ref={inputRef}
         type="search"
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
         onKeyDown={(e) => e.key === "Escape" && e.currentTarget.blur()}
         placeholder={t("search")}
         variant="search"
       />
 
-      <SearchClearButton show={!!input} onClear={handleClear} size={6} />
+      <SearchClearButton show={!!searchQuery} onClear={handleClear} size={6} />
     </search>
   );
 };

@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { useFilterMedia } from "@/features";
+import { useDebounce } from "@/shared/hooks";
 
 const FRAME_CORNERS = [
   "top-3 left-3 border-t border-l",
@@ -14,8 +15,7 @@ const FRAME_CORNERS = [
 export const EmptyStateCatalog = () => {
   const t = useTranslations("catalog");
   const { selectedGenre, selectedYear, selectedCountry, searchQuery } = useFilterMedia();
-
-  const query = searchQuery.trim();
+  const query = useDebounce(searchQuery, 300);
   const hasSearch = query.length > 0;
 
   const hasFilters = Boolean(selectedGenre.id || selectedYear || selectedCountry.iso31661);
