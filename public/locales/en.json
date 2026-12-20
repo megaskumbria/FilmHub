@@ -772,7 +772,9 @@
       "search": "No titles for “<em>{query}</em>”.",
       "filters": "No titles match the selected filters.",
       "both": "No titles for “<em>{query}</em>” with these filters.",
-      "plain": "Nothing to show here."
+      "plain": "Nothing to show here.",
+      "clear": "Clear search",
+      "clearFilters": "Reset filters"
     },
     "filters": "Filters",
     "filterTitle": "Search filters",
@@ -796,6 +798,9 @@
     },
     "years": {
       "before-1990": "Before 1990",
+      "1990-2000": "1990-2000",
+      "2000-2010": "2000-2010",
+      "2010-2020": "2010-2020",
       "2020-today": "2020-Today",
       "upcoming": "Not yet released"
     }

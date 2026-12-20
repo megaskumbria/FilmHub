@@ -24,13 +24,7 @@ export const YearSelect = () => {
         <SelectContent variant="neutral" position="popper" sideOffset={8}>
           {DATA_YEARS.map((year) => (
             <SelectItem hideCheckIcon variant="neutral" key={year.value} value={year.value}>
-              {(
-                year.value === "before-1990"
-                || year.value === "2020-today"
-                || year.value === "upcoming"
-              ) ?
-                t(`years.${year.value}`)
-              : year.label}
+              {t(`years.${year.value}`)}
             </SelectItem>
           ))}
         </SelectContent>

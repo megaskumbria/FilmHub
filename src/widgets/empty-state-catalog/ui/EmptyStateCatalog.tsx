@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { useFilterMedia } from "@/features";
 import { useDebounce } from "@/shared/hooks";
+import { Button } from "@/shared/ui";
 
 const FRAME_CORNERS = [
   "top-3 left-3 border-t border-l",
@@ -14,13 +15,38 @@ const FRAME_CORNERS = [
 
 export const EmptyStateCatalog = () => {
   const t = useTranslations("catalog");
-  const { selectedGenre, selectedYear, selectedCountry, searchQuery } = useFilterMedia();
+  const {
+    selectedGenre,
+    setSelectedGenre,
+    selectedYear,
+    setSelectedYear,
+    selectedSort,
+    setSelectedSort,
+    selectedCountry,
+    setSelectedCountry,
+    searchQuery,
+    setSearchQuery,
+  } = useFilterMedia();
   const query = useDebounce(searchQuery, 300);
   const hasSearch = query.length > 0;
 
-  const hasFilters = Boolean(selectedGenre.id || selectedYear || selectedCountry.iso31661);
+  const hasFilters = Boolean(
+    selectedGenre.id || selectedYear || (!hasSearch && selectedCountry.iso31661),
+  );
+  const hasStoredFilters = Boolean(
+    selectedGenre.id || selectedYear || selectedSort || selectedCountry.iso31661,
+  );
+  const canReset = hasSearch || hasStoredFilters || searchQuery.length > 0;
 
   const highlight = (chunks: ReactNode) => <span className="text-zinc-light">{chunks}</span>;
+
+  const handleReset = () => {
+    setSearchQuery("");
+    setSelectedGenre({ id: "", name: "" });
+    setSelectedYear("");
+    setSelectedSort("");
+    setSelectedCountry({ iso31661: "", englishName: "", nativeName: "" });
+  };
 
   const description =
     hasSearch && hasFilters ? t.rich("emptyState.both", { query, em: highlight })
@@ -49,6 +75,17 @@ export const EmptyStateCatalog = () => {
       <p className="mt-2 max-w-sm text-center text-sm leading-6 wrap-break-word text-zinc-muted">
         {description}
       </p>
+
+      {canReset && (
+        <Button
+          type="button"
+          variant="subtle"
+          onClick={handleReset}
+          className="mt-6 h-9 rounded-full px-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {hasSearch ? t("emptyState.clear") : t("emptyState.clearFilters")}
+        </Button>
+      )}
     </section>
   );
 };

@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { IconArrowsSort, IconCalendar, IconWorld } from "@tabler/icons-react";
 import { Button } from "@/shared/ui";
-import { DATA_YEARS, useFilterMedia } from "@/features";
+import { useFilterMedia } from "@/features";
 import { useTranslations } from "next-intl";
 import type { ComponentType } from "react";
 
@@ -26,17 +26,12 @@ export const ActiveFilters = () => {
     setSelectedSort,
     selectedCountry,
     setSelectedCountry,
+    isFrozenFilterCountry,
   } = useFilterMedia();
 
   const resetCountry = () => setSelectedCountry({ iso31661: "", englishName: "", nativeName: "" });
 
-  const translatedYear =
-    selectedYear === "before-1990" || selectedYear === "2020-today" || selectedYear === "upcoming";
-
-  const yearLabel =
-    translatedYear ?
-      t(`years.${selectedYear}`)
-    : DATA_YEARS.find((year) => year.value === selectedYear)?.label;
+  const yearLabel = selectedYear ? t(`years.${selectedYear}`) : undefined;
 
   const chips: FilterChip[] = [];
 
@@ -58,7 +53,7 @@ export const ActiveFilters = () => {
     });
   }
 
-  if (selectedCountry.iso31661) {
+  if (selectedCountry.iso31661 && !isFrozenFilterCountry) {
     chips.push({
       key: "country",
       icon: IconWorld,
