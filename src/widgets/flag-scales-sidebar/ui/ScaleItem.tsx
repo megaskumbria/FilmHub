@@ -7,7 +7,7 @@ import { Input, Button, AccordionItem, AccordionContent } from "@/shared/ui";
 import { cn } from "@/shared/lib/utils";
 import { type FlagItem, useRenameScale } from "@/shared/hooks";
 import { FlagBadge } from "@/entities";
-import { useCreationFlagStore } from "@/features/creation-flag";
+import { draftToBadgeProps, useCreationFlagStore } from "@/features/creation-flag";
 import { DEFAULT_FLAG_COLOR } from "@/features/flag-color-picker";
 import { type MouseEvent } from "react";
 import { useShallow } from "zustand/shallow";
@@ -33,7 +33,7 @@ export const ScaleItem = ({ flags, scaleId, scaleName }: Props) => {
     })),
   );
 
-  const { flagName, selectedColor, bgOpacity, selectedFont, selectedIcon, scale } = flag;
+  const { scale } = flag;
   const { isCreatingNew, editingFlagId } = ui;
 
   const {
@@ -47,13 +47,7 @@ export const ScaleItem = ({ flags, scaleId, scaleName }: Props) => {
     focusInputIfPending,
   } = useRenameScale();
 
-  const ghostFlag = {
-    flagName: flagName || t("newFlag"),
-    color: selectedColor,
-    bgOpacity,
-    fontFamily: selectedFont,
-    icon: selectedIcon,
-  };
+  const ghostFlag = draftToBadgeProps(flag, t("newFlag"));
 
   const isFlagLimitReached = flags.length >= MAX_FLAGS_PER_SCALE;
 

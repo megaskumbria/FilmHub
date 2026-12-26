@@ -2,7 +2,7 @@
 
 import { BlockPlacement } from "../model/cardBlocksMap";
 import { FlagWithScale } from "@/widgets/movie-card";
-import { useCreationFlagStore } from "@/features/creation-flag";
+import { draftToBadgeProps, useCreationFlagStore } from "@/features/creation-flag";
 import { useShallow } from "zustand/shallow";
 import { type FlagData } from "@/shared/hooks";
 import { cn } from "@/shared/lib/utils";
@@ -37,15 +37,8 @@ export const FlagGroup = ({
     })),
   );
 
-  const { flagName, selectedColor, selectedFont, selectedIcon, scale, bgOpacity } = flag;
-
-  const flagItem = {
-    flagName: flagName || t("newFlag"),
-    color: selectedColor,
-    fontFamily: selectedFont,
-    bgOpacity,
-    icon: selectedIcon,
-  };
+  const { scale } = flag;
+  const flagItem = draftToBadgeProps(flag, t("newFlag"));
 
   const shouldLift = placement === "poster" && hasHover;
 

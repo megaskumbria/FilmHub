@@ -4,3 +4,4 @@ export {
   type FlagDraft,
   type SelectedIcon,
 } from "./model/creation-flag-store";
+export { draftToBadgeProps } from "./lib/draftToBadgeProps";
