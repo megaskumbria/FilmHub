@@ -1,4 +1,7 @@
+export const DEFAULT_FLAG_COLOR = "rgba(255, 255, 255, 1)";
+
 export const PRESET_COLORS = [
+  DEFAULT_FLAG_COLOR,
   "rgba(224, 224, 224, 1)",
   "rgba(239, 68, 68, 1)",
   "rgba(249, 115, 22, 1)",

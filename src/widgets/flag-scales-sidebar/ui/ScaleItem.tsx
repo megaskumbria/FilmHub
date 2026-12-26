@@ -8,6 +8,7 @@ import { cn } from "@/shared/lib/utils";
 import { type FlagItem, useRenameScale } from "@/shared/hooks";
 import { FlagBadge } from "@/entities";
 import { useCreationFlagStore } from "@/features/creation-flag";
+import { DEFAULT_FLAG_COLOR } from "@/features/flag-color-picker";
 import { type MouseEvent } from "react";
 import { useShallow } from "zustand/shallow";
 import { useTranslations } from "next-intl";
@@ -22,17 +23,15 @@ interface Props {
 
 export const ScaleItem = ({ flags, scaleId, scaleName }: Props) => {
   const t = useTranslations("flags");
-  const { flag, ui, presetColors, updateStateFlag, updateStateUi, cancelCreationFlag } =
-    useCreationFlagStore(
-      useShallow((state) => ({
-        flag: state.flag,
-        ui: state.ui,
-        presetColors: state.presetColors,
-        updateStateFlag: state.updateStateFlag,
-        updateStateUi: state.updateStateUi,
-        cancelCreationFlag: state.cancelCreationFlag,
-      })),
-    );
+  const { flag, ui, updateStateFlag, updateStateUi, cancelCreationFlag } = useCreationFlagStore(
+    useShallow((state) => ({
+      flag: state.flag,
+      ui: state.ui,
+      updateStateFlag: state.updateStateFlag,
+      updateStateUi: state.updateStateUi,
+      cancelCreationFlag: state.cancelCreationFlag,
+    })),
+  );
 
   const { flagName, selectedColor, bgOpacity, selectedFont, selectedIcon, scale } = flag;
   const { isCreatingNew, editingFlagId } = ui;
@@ -77,7 +76,7 @@ export const ScaleItem = ({ flags, scaleId, scaleName }: Props) => {
 
     updateStateFlag({
       flagName: "",
-      selectedColor: presetColors[0],
+      selectedColor: DEFAULT_FLAG_COLOR,
       scale: { name: scale.name, id: scale.id },
     });
     updateStateUi({ isCreatingNew: true, editingFlagId: null });

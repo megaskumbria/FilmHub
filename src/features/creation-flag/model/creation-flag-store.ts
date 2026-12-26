@@ -1,4 +1,4 @@
-import { PRESET_COLORS } from "@/features/flag-color-picker";
+import { DEFAULT_FLAG_COLOR, PRESET_COLORS } from "@/features/flag-color-picker";
 import { create } from "zustand";
 
 interface Scale {
@@ -48,7 +48,7 @@ export const useCreationFlagStore = create<Store>((set) => {
 
     flag: {
       flagName: "",
-      selectedColor: "rgba(139, 92, 246, 1)",
+      selectedColor: DEFAULT_FLAG_COLOR,
       bgOpacity: 0.38,
       selectedFont: "Manrope",
       selectedIcon: null,
@@ -82,7 +82,7 @@ export const useCreationFlagStore = create<Store>((set) => {
 
           flag: {
             flagName: "",
-            selectedColor: PRESET_COLORS[0],
+            selectedColor: DEFAULT_FLAG_COLOR,
             bgOpacity: 0.38,
             selectedFont: "Manrope",
             selectedIcon: null,
