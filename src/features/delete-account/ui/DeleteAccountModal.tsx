@@ -22,7 +22,8 @@ import {
 } from "@/shared/ui";
 import { cn } from "@/shared/lib/utils";
 import { useDeleteAccountSchema, type DeleteAccountSchema } from "../model/delete-account-schema";
-import { isPasswordIncorrectError, useDeleteAccount } from "../lib/useDeleteAccount";
+import { useDeleteAccount } from "../lib/useDeleteAccount";
+import { isPasswordIncorrectError } from "@/shared/lib";
 
 interface Props {
   children: ReactNode;

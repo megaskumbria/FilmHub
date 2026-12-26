@@ -12,7 +12,10 @@ export const useFileSelect = () => {
     const nextFile = e.target.files?.[0];
     if (!nextFile) return;
     setFile(nextFile);
-    setPreviewUrl(URL.createObjectURL(nextFile));
+    setPreviewUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return URL.createObjectURL(nextFile);
+    });
   };
 
   const clearFile = (): void => {

@@ -21,11 +21,8 @@ import {
   type ChangePasswordSchema,
 } from "../model/change-password-schema";
 import { passwordFields } from "../model/password-fields";
-import {
-  isPasswordIncorrectError,
-  isSamePasswordError,
-  useChangePassword,
-} from "../lib/useChangePassword";
+import { isSamePasswordError, useChangePassword } from "../lib/useChangePassword";
+import { isPasswordIncorrectError } from "@/shared/lib";
 
 type PasswordField = keyof ChangePasswordSchema;
 

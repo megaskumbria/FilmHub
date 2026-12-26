@@ -174,7 +174,9 @@ export const SetMediaFlags = ({ mediaId, isOpen }: Props) => {
             <span className="flex size-10 items-center justify-center rounded-full bg-white/4 text-zinc-muted">
               <IconFlagOff className="size-5" />
             </span>
-            <p className="text-sm text-zinc-muted">{t("empty")}</p>
+            <p className="text-sm text-zinc-muted">
+              {debouncedSearch.trim() ? t("emptySearch") : t("empty")}
+            </p>
           </div>
         : <Accordion type="multiple" className="flex flex-col gap-2 pb-3">
             {flagsData.map(({ id, scaleName, flags }) => (

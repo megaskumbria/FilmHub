@@ -53,7 +53,9 @@ export const MovieGrid = () => {
     return (
       <ul className={mediaGridClassName}>
         {Array.from({ length: 10 }).map((_, i) => (
-          <CardShirt key={i} />
+          <li key={i}>
+            <CardShirt />
+          </li>
         ))}
       </ul>
     );
@@ -80,7 +82,11 @@ export const MovieGrid = () => {
           ))}
 
           {isFetchingNextPage
-            && Array.from({ length: 10 }).map((_, i) => <CardShirt key={`card-shirt-${i}`} />)}
+            && Array.from({ length: 10 }).map((_, i) => (
+              <li key={`card-shirt-${i}`}>
+                <CardShirt />
+              </li>
+            ))}
         </ul>
       }
 

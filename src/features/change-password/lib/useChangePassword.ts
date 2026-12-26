@@ -5,12 +5,7 @@ import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import axios from "axios";
 import { type ApiFieldError } from "@/shared/types/api-error-types";
-
-export const isPasswordIncorrectError = (error: unknown) => {
-  return (
-    axios.isAxiosError<ApiFieldError>(error) && error.response?.data.status === "INVALID_PASSWORD"
-  );
-};
+import { isPasswordIncorrectError } from "@/shared/lib";
 
 export const isSamePasswordError = (error: unknown) => {
   return (
