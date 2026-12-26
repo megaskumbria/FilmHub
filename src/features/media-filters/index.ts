@@ -1,4 +1,3 @@
-export { GenreSelect } from "./ui/GenreSelect";
 export { YearSelect } from "./ui/YearSelect";
 export { SortSelect } from "./ui/SortSelect";
 export { CountrySelect } from "./ui/CountrySelect";

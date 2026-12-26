@@ -7,7 +7,6 @@ export { FlagIconPicker } from "./flag-icon-picker";
 export { OpacitySlider } from "./opacity-slider";
 export { PosterUpload, useRandomPosterStore } from "./poster-upload";
 export {
-  GenreSelect,
   YearSelect,
   SortSelect,
   CountrySelect,
