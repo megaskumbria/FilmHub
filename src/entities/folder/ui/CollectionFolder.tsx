@@ -35,6 +35,7 @@ export const CollectionFolder = ({
   };
 
   const { id, iconName, collectionName, posters, isVisible, colorHex } = collection;
+  const visiblePosters = posters.slice(0, 3);
 
   const Icon = ICONS.find((i) => i.iconName === iconName)?.icon;
 
@@ -55,7 +56,7 @@ export const CollectionFolder = ({
 
   const posterTransforms = isHovered || isActive ? fanOut : stacked;
 
-  const shouldTransform = posters.length > 1;
+  const shouldTransform = visiblePosters.length > 1;
 
   return (
     <div
@@ -90,7 +91,7 @@ export const CollectionFolder = ({
         }}
       >
         <div className="relative h-36 bg-surface overflow-hidden">
-          {posters.map((src, i) => {
+          {visiblePosters.map((src, i) => {
             const { x, rot, scale } = posterTransforms[i];
 
             return (
