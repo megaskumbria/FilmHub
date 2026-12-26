@@ -37,8 +37,7 @@ export const FloatingCreationFlagBar = () => {
   const displaySelectedFont = isVisible ? selectedFont : lastSnapshotFlag?.flag.selectedFont;
 
   const hasEnoughData =
-    displayFlagName
-    && displayFlagName.length > 0
+    Boolean(displayFlagName?.trim())
     && Boolean(displaySelectedColor)
     && Boolean(displaySelectedFont);
 
@@ -47,10 +46,11 @@ export const FloatingCreationFlagBar = () => {
   const displayIsCreatingNew = isVisible ? isCreatingNew : lastSnapshotFlag?.ui.isCreatingNew;
 
   const handleSaveFlag = () => {
-    if (!scale.id) return;
+    const trimmedName = flagName.trim();
+    if (!scale.id || !trimmedName) return;
 
     const payload = {
-      flagName,
+      flagName: trimmedName,
       color: selectedColor,
       bgOpacity,
       fontFamily: selectedFont,

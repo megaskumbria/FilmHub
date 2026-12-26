@@ -28,13 +28,15 @@ export const FlagListItem = ({ flagItem, scale, isActive, index }: Props) => {
     accept: [scale.id],
   });
 
-  const { addPresetColor, updateStateFlag, updateStateUi } = useCreationFlagStore(
-    useShallow((state) => ({
-      addPresetColor: state.addPresetColor,
-      updateStateFlag: state.updateStateFlag,
-      updateStateUi: state.updateStateUi,
-    })),
-  );
+  const { addPresetColor, updateStateFlag, updateStateUi, cancelCreationFlag } =
+    useCreationFlagStore(
+      useShallow((state) => ({
+        addPresetColor: state.addPresetColor,
+        updateStateFlag: state.updateStateFlag,
+        updateStateUi: state.updateStateUi,
+        cancelCreationFlag: state.cancelCreationFlag,
+      })),
+    );
 
   const { mutate: deleteFlag, isPending: isDeleting } = useDeleteFlag();
 
@@ -54,6 +56,7 @@ export const FlagListItem = ({ flagItem, scale, isActive, index }: Props) => {
   const handleDeleteFlag = (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     deleteFlag({ flagId: id, scaleId: scale.id });
+    if (isActive) cancelCreationFlag();
   };
 
   return (
