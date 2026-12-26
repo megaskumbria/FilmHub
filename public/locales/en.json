@@ -739,7 +739,7 @@
       "onePerScale": "At most one flag per scale",
       "search": "Search scales...",
       "empty": "No flags yet",
-      "emptySearch": "Nothing found for this query",
+      "emptySearch": "Nothing found",
       "create": "Create flag",
       "limit": "Limit reached ({current}/{max})",
       "limitHint": "Remove a flag to pick another",

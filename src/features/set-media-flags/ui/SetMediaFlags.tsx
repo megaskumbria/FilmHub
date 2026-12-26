@@ -58,6 +58,8 @@ export const SetMediaFlags = ({ mediaId, isOpen }: Props) => {
     mediaId: number,
     scaleId: string,
   ) => {
+    const previousFlag = selectedFlags[scaleName];
+
     setSelectedFlags((prev) => {
       if (prev[scaleName]?.id === flag.id) {
         const next = { ...prev };
@@ -68,7 +70,20 @@ export const SetMediaFlags = ({ mediaId, isOpen }: Props) => {
       return { ...prev, [scaleName]: flag };
     });
 
-    setMediaFlags({ mediaId, flag, scaleId, scaleName });
+    setMediaFlags(
+      { mediaId, flag, scaleId, scaleName },
+      {
+        onError: () => {
+          setSelectedFlags((prev) => {
+            if (previousFlag) return { ...prev, [scaleName]: previousFlag };
+
+            const next = { ...prev };
+            delete next[scaleName];
+            return next;
+          });
+        },
+      },
+    );
   };
 
   const handleRemoveFlag = (scaleName: string, flag: FlagItem) => {
@@ -193,9 +208,9 @@ export const SetMediaFlags = ({ mediaId, isOpen }: Props) => {
             ))}
           </Accordion>
         }
-
-        {isLimitFlags && <FlagsLimitNotice />}
       </div>
+
+      {isLimitFlags && <FlagsLimitNotice />}
 
       <footer className="relative shrink-0 px-3 py-3 border-t border-border/40">
         <Button

@@ -26,8 +26,7 @@ export const FlagScaleItem = ({
 }: Props) => {
   const t = useTranslations("movie.flags");
 
-  const isUsedFlag = flags.find((flag) => flag.isUsed);
-  const displayFlag = selectedFlags[scaleName] ?? isUsedFlag;
+  const displayFlag = selectedFlags[scaleName];
 
   const isScaleSelected = Boolean(displayFlag);
   const isScaleBlocked = isLimitFlags && !isScaleSelected;
@@ -77,7 +76,7 @@ export const FlagScaleItem = ({
       <AccordionContent className="px-3 pt-1 pb-3">
         <div className="flex flex-wrap gap-2 border-t border-dashed border-border/50 pt-3">
           {flags.map((flag) => {
-            const isChecked = selectedFlags[scaleName]?.id === flag.id || Boolean(flag.isUsed);
+            const isChecked = selectedFlags[scaleName]?.id === flag.id;
             const isDimmed = isScaleSelected && !isChecked;
 
             return (
