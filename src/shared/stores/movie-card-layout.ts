@@ -7,6 +7,7 @@ import { BlockKey } from "@/shared/types/movie-card-block-key";
 interface MovieCardLayoutStore {
   layout: Layout;
   setLayout: (layout: Layout) => void;
+  resetLayout: () => void;
   hydrated: boolean;
   setHydrated: () => void;
   blockOptions: BlockOptions;
@@ -25,7 +26,11 @@ export const defaultLayout: Layout = {
   body: [],
 };
 
-const defaultBlockOptions: BlockOptions = {};
+export const defaultBlockOptions: BlockOptions = {
+  poster: { flags: { showScales: true, showLevelDots: true } },
+  hover: { flags: { showScales: true, showLevelDots: true } },
+  body: { flags: { showScales: true, showLevelDots: true } },
+};
 
 export const useMovieCardLayout = create<MovieCardLayoutStore>()(
   persist(
@@ -36,6 +41,8 @@ export const useMovieCardLayout = create<MovieCardLayoutStore>()(
       hydrated: false,
 
       setLayout: (layout) => set({ layout }),
+
+      resetLayout: () => set({ layout: defaultLayout, blockOptions: defaultBlockOptions }),
 
       setBlockOption: (zone, blockId, optionKey, value) =>
         set((state) => ({

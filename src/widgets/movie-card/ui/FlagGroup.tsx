@@ -5,9 +5,9 @@ import { FlagWithScale } from "@/widgets/movie-card";
 import { useCreationFlagStore } from "@/features/creation-flag";
 import { useShallow } from "zustand/shallow";
 import { type FlagData } from "@/shared/hooks";
-import { FlagBadge } from "@/entities";
 import { cn } from "@/shared/lib/utils";
 import { FlagLine } from "./FlagLine";
+import { PreviewFlagBadge } from "./PreviewFlagBadge";
 import { useTranslations } from "next-intl";
 
 interface Props {
@@ -59,7 +59,7 @@ export const FlagGroup = ({
     >
       {isPreview ?
         <FlagWithScale scaleName={scale.name.trim() || t("scaleName")} showScale={showScales}>
-          <FlagBadge flagItem={flagItem} level={3} total={5} showLevelDots={showLevelDots} />
+          <PreviewFlagBadge flagItem={flagItem} showLevelDots={showLevelDots} />
         </FlagWithScale>
       : <FlagLine flagsData={flagsData} showScales={showScales} showLevelDots={showLevelDots} />}
     </div>

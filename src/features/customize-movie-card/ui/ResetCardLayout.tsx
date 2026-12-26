@@ -4,14 +4,14 @@ import { useTranslations } from "next-intl";
 import { RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/shared/ui";
-import { defaultLayout, useMovieCardLayout } from "@/shared/stores/movie-card-layout";
+import { useMovieCardLayout } from "@/shared/stores/movie-card-layout";
 
 export const ResetCardLayout = () => {
   const t = useTranslations("settings.card");
-  const setLayout = useMovieCardLayout((state) => state.setLayout);
+  const resetLayout = useMovieCardLayout((state) => state.resetLayout);
 
   const handleReset = () => {
-    setLayout(defaultLayout);
+    resetLayout();
     toast.success(t("resetToast"), { position: "bottom-left" });
   };
 
