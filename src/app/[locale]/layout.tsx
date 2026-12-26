@@ -4,7 +4,7 @@ import { preload } from "react-dom";
 import type { Metadata } from "next";
 import { getMessages, getTranslations } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
-import { Inter, Manrope, Unbounded } from "next/font/google";
+import { Geologica, Inter, Manrope } from "next/font/google";
 import { Header, AuthModal } from "@/widgets";
 import { Toaster, TooltipProvider } from "@/shared/ui";
 import { ReactQueryProvider, AuthProvider } from "@/shared/providers";
@@ -18,10 +18,10 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const unbounded = Unbounded({
+const geologica = Geologica({
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-unbounded",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-geologica",
   display: "swap",
 });
 
@@ -92,7 +92,7 @@ export default async function RootLayout({ children, params }: Props) {
   return (
     <html
       lang={locale}
-      className={`${manrope.variable} ${unbounded.variable} ${inter.variable}`}
+      className={`${manrope.variable} ${geologica.variable} ${inter.variable}`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >

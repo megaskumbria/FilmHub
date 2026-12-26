@@ -42,7 +42,7 @@ export const AboutRoadmap = async () => {
       <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
         <h2
           id="about-roadmap"
-          className="font-unbounded text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+          className="font-geologica text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
         >
           {t("title")}
         </h2>
@@ -82,7 +82,7 @@ export const AboutRoadmap = async () => {
                 </span>
 
                 <div className="flex flex-col gap-2">
-                  <h3 className="font-unbounded text-base font-semibold leading-snug text-foreground sm:text-lg">
+                  <h3 className="font-geologica text-base font-semibold leading-snug text-foreground sm:text-lg">
                     {t(`items.${key}.title`)}
                   </h3>
                   <p className="text-sm leading-relaxed text-zinc-muted sm:text-base">

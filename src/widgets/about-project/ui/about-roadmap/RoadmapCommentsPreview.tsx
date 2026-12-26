@@ -29,7 +29,7 @@ export const RoadmapCommentsPreview = async () => {
         <div key={key} className={cn("flex max-w-[85%] items-start gap-3", rowClass)}>
           <span
             className={cn(
-              "flex size-9 shrink-0 items-center justify-center rounded-full font-unbounded text-sm font-semibold",
+              "flex size-9 shrink-0 items-center justify-center rounded-full font-geologica text-sm font-semibold",
               avatarClass,
             )}
           >

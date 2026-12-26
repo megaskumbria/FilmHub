@@ -28,7 +28,7 @@ export const RoadmapAchievementsPreview = async () => {
           <span
             key={value}
             className={cn(
-              "flex items-center justify-center rounded-full border font-unbounded text-lg font-semibold",
+              "flex items-center justify-center rounded-full border font-geologica text-lg font-semibold",
               MEDAL_STYLES[state],
             )}
           >

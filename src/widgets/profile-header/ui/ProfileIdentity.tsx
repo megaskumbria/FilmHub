@@ -48,7 +48,7 @@ export const ProfileIdentity = ({ isEditing, form, handleSubmitUpdate, profile }
                       inputSize="none"
                       maxLength={NICKNAME_MAX_LENGTH}
                       {...field}
-                      className="pb-1 font-unbounded text-2xl sm:text-3xl font-bold tracking-tight text-foreground"
+                      className="pb-1 font-geologica text-2xl sm:text-3xl font-bold tracking-tight text-foreground"
                     />
                   </FormControl>
 
@@ -107,7 +107,7 @@ export const ProfileIdentity = ({ isEditing, form, handleSubmitUpdate, profile }
           </form>
         </Form>
       : <>
-          <h1 className="truncate font-unbounded text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-foreground">
+          <h1 className="truncate font-geologica text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-foreground">
             {nickname}
           </h1>
 

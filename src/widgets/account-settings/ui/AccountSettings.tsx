@@ -27,7 +27,7 @@ export const AccountSettings = ({ showHeader = true, isModal = false }: Props) =
       <div className="mx-auto flex w-full max-w-170 flex-col gap-9 px-4 py-6 sm:px-8 sm:py-8">
         {showHeader && (
           <header>
-            <h2 className="font-unbounded text-2xl font-semibold tracking-tight text-foreground">
+            <h2 className="font-geologica text-2xl font-semibold tracking-tight text-foreground">
               {t("tabs.account")}
             </h2>
 

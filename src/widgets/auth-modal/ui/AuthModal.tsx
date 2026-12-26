@@ -76,7 +76,7 @@ export function AuthModal() {
           </div>
 
           <div className="relative order-1 flex-1 sm:order-0 sm:flex-none">
-            <p className="font-unbounded text-base leading-snug font-semibold tracking-tight text-balance text-foreground sm:text-xl">
+            <p className="font-geologica text-base leading-snug font-semibold tracking-tight text-balance text-foreground sm:text-xl">
               {t(`deck.${deckMode}.title`)}
             </p>
 
@@ -108,7 +108,7 @@ export function AuthModal() {
                   <TabsTrigger
                     key={value}
                     value={value}
-                    className="h-auto flex-none cursor-pointer px-0 py-1 font-unbounded text-base font-semibold tracking-tight text-zinc-muted/70 after:bg-accent hover:text-foreground/90 data-[state=active]:text-foreground sm:text-lg dark:text-zinc-muted/70"
+                    className="h-auto flex-none cursor-pointer px-0 py-1 font-geologica text-base font-semibold tracking-tight text-zinc-muted/70 after:bg-accent hover:text-foreground/90 data-[state=active]:text-foreground sm:text-lg dark:text-zinc-muted/70"
                   >
                     <span>{value === "signin" ? t("signIn") : t("signUp")}</span>
                   </TabsTrigger>

@@ -136,14 +136,6 @@ export const CollectionDeck = ({ collection, priority = false, eager = false }: 
             }}
             transition={{ duration: 0.35 }}
           />
-
-          <motion.div
-            aria-hidden
-            className="absolute left-1/2 -translate-x-1/2 rounded-full bg-accent blur-3xl pointer-events-none"
-            style={{ top: "30%", width: CARD_W * 0.9, height: CARD_H * 0.4, zIndex: 0 }}
-            animate={{ opacity: hovered ? 0.18 : 0 }}
-            transition={{ duration: 0.4 }}
-          />
         </div>
 
         <CollectionDeckFooter collection={collection} hovered={hovered} />

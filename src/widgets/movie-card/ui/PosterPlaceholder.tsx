@@ -28,11 +28,11 @@ export const PosterPlaceholder = ({
             : "flex max-w-full flex-col items-center gap-2 text-center"
           }
         >
-          <p className="line-clamp-3 font-unbounded text-sm font-semibold leading-snug text-balance text-foreground">
+          <p className="line-clamp-3 font-geologica text-sm font-semibold leading-snug text-balance text-foreground">
             {title}
           </p>
 
-          {hasYear && <p className="font-unbounded text-xs tabular-nums text-muted">{year}</p>}
+          {hasYear && <p className="font-geologica text-xs tabular-nums text-muted">{year}</p>}
         </div>
       )}
     </div>

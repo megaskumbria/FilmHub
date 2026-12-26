@@ -48,7 +48,7 @@ export const FollowersSheetHeader = ({ activeTab, followersCount, followsCount }
             >
               <span
                 className={cn(
-                  "font-unbounded text-2xl leading-none font-semibold tabular-nums transition-colors sm:text-[28px]",
+                  "font-geologica text-2xl leading-none font-semibold tabular-nums transition-colors sm:text-[28px]",
                   isActive ? "text-foreground" : (
                     "text-zinc-muted/45 group-hover/tab:text-zinc-muted"
                   ),

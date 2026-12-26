@@ -11,7 +11,7 @@ export const AboutCall = async () => {
     >
       <h2
         id="about-call"
-        className="font-unbounded text-2xl font-semibold leading-[1.3] tracking-tight text-zinc-light sm:text-4xl lg:text-[2.75rem]"
+        className="font-geologica text-2xl font-semibold leading-[1.3] tracking-tight text-zinc-light sm:text-4xl lg:text-[2.75rem]"
       >
         {t.rich("call", {
           accent: (chunks) => (

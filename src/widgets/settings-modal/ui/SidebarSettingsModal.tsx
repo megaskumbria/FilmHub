@@ -19,7 +19,7 @@ export const SidebarSettingsModal = ({ activeMenu, setActiveMenu }: Props) => {
   return (
     <aside className="flex w-60 shrink-0 flex-col border-r border-border bg-surface-subtle">
       <DialogHeader className="px-6 pt-7 pb-6">
-        <DialogTitle className="font-unbounded text-xl font-semibold tracking-tight text-foreground">
+        <DialogTitle className="font-geologica text-xl font-semibold tracking-tight text-foreground">
           {t("title")}
         </DialogTitle>
       </DialogHeader>

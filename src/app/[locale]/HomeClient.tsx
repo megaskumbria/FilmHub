@@ -81,7 +81,7 @@ export const HomeClient = () => {
 
             <div className="flex items-center justify-between gap-3 sm:contents">
               <p className="flex shrink-0 items-end gap-2 sm:gap-2.5">
-                <span className="font-unbounded text-2xl font-semibold tabular-nums leading-none tracking-tight text-foreground sm:text-3xl">
+                <span className="font-geologica text-2xl font-semibold tabular-nums leading-none tracking-tight text-foreground sm:text-3xl">
                   {collectionsCount}
                 </span>
 

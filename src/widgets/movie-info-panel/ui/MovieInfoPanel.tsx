@@ -63,7 +63,7 @@ export const MovieInfoPanel = ({ movie, isUiHidden }: Props) => {
       inert={isUiHidden}
     >
       <motion.hgroup {...rise(0)}>
-        <h1 className="text-4xl sm:text-5xl xl:text-6xl  font-unbounded font-semibold text-white leading-[0.95] tracking-[-0.035em] text-balance">
+        <h1 className="text-4xl sm:text-5xl xl:text-6xl  font-geologica font-semibold text-white leading-[0.95] tracking-[-0.035em] text-balance">
           {localized}
         </h1>
 
@@ -85,7 +85,7 @@ export const MovieInfoPanel = ({ movie, isUiHidden }: Props) => {
             </span>
 
             <span
-              className={`font-unbounded text-lg font-semibold leading-none tabular-nums ${ratingColor(imdbRating)}`}
+              className={`font-geologica text-lg font-semibold leading-none tabular-nums ${ratingColor(imdbRating)}`}
             >
               {format.number(imdbRating, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}
             </span>
@@ -99,7 +99,7 @@ export const MovieInfoPanel = ({ movie, isUiHidden }: Props) => {
             </span>
 
             <span
-              className={`font-unbounded text-lg font-semibold leading-none tabular-nums ${ratingColor(voteAverage)}`}
+              className={`font-geologica text-lg font-semibold leading-none tabular-nums ${ratingColor(voteAverage)}`}
             >
               {format.number(voteAverage, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}
             </span>
@@ -109,7 +109,7 @@ export const MovieInfoPanel = ({ movie, isUiHidden }: Props) => {
         {ageRating && (
           <p
             title={t("ageRating")}
-            className="inline-flex h-7 min-w-7 items-center justify-center rounded-md border border-white/40 px-1.5 font-unbounded text-xs font-semibold tracking-wide text-white"
+            className="inline-flex h-7 min-w-7 items-center justify-center rounded-md border border-white/40 px-1.5 font-geologica text-xs font-semibold tracking-wide text-white"
           >
             {ageRating}
           </p>

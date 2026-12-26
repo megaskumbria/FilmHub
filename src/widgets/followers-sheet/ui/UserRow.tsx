@@ -43,7 +43,7 @@ export const UserRow = ({ user }: Props) => {
               />
             )}
             <AvatarFallback
-              className="rounded-[14px] font-unbounded text-sm font-semibold text-white"
+              className="rounded-[14px] font-geologica text-sm font-semibold text-white"
               style={{ backgroundColor: getAvatarColor(userId) }}
             >
               {nickname.charAt(0).toUpperCase()}

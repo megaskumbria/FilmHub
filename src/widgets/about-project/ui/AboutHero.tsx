@@ -48,7 +48,7 @@ export const AboutHero = async () => {
           ))}
 
           <div className="flex flex-col items-start gap-7">
-            <h1 className="font-unbounded text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+            <h1 className="font-geologica text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
               {t("title")}
             </h1>
 

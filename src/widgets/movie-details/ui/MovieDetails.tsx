@@ -90,12 +90,12 @@ export const MovieDetails = ({ movie }: Props) => {
 
         <div className="flex min-w-0 flex-col gap-16">
           <article className="max-w-[64ch]">
-            <h2 id="movie-story" className="mb-6 font-unbounded text-lg font-medium text-white">
+            <h2 id="movie-story" className="mb-6 font-geologica text-lg font-medium text-white">
               {t("story")}
             </h2>
 
             {tagline && (
-              <p className="mb-8 font-unbounded text-2xl font-medium leading-tight text-white text-balance sm:text-3xl">
+              <p className="mb-8 font-geologica text-2xl font-medium leading-tight text-white text-balance sm:text-3xl">
                 {tagline}
               </p>
             )}
@@ -117,7 +117,7 @@ export const MovieDetails = ({ movie }: Props) => {
             aria-labelledby="movie-facts"
             className="md:col-start-2 xl:col-start-3 xl:row-start-1"
           >
-            <h2 id="movie-facts" className="mb-4 font-unbounded text-lg font-medium text-white">
+            <h2 id="movie-facts" className="mb-4 font-geologica text-lg font-medium text-white">
               {t("details")}
             </h2>
 

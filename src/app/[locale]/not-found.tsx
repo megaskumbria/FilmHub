@@ -8,7 +8,7 @@ export default async function NotFound() {
 
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center px-4 pt-16">
-      <h1 className="text-center font-unbounded text-2xl font-semibold tracking-tight text-foreground">
+      <h1 className="text-center font-geologica text-2xl font-semibold tracking-tight text-foreground">
         {t("title")}
       </h1>
 

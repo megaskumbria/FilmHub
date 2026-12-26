@@ -69,7 +69,7 @@ export const ProfileAvatar = ({
               className="size-full z-1 rounded-3xl object-cover"
             />
           : <AvatarFallback
-              className="z-1 rounded-3xl font-unbounded text-4xl font-bold text-white"
+              className="z-1 rounded-3xl font-geologica text-4xl font-bold text-white"
               style={{ backgroundColor: getAvatarColor(userId) }}
             >
               {firstAvatarLetter}

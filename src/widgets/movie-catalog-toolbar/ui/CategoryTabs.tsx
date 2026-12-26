@@ -24,7 +24,7 @@ export const CategoryTabs = () => {
           <TabsTrigger
             key={value}
             value={value}
-            className="group cursor-pointer relative h-auto flex-none rounded-none border-0 px-0 pb-3 pt-0 font-unbounded text-xl font-semibold tracking-tight transition-colors duration-300 sm:text-3xl data-[state=active]:text-foreground data-[state=inactive]:text-zinc-muted/50 hover:text-zinc-light focus-visible:ring-0 focus-visible:outline-none focus-visible:text-foreground"
+            className="group cursor-pointer relative h-auto flex-none rounded-none border-0 px-0 pb-3 pt-0 font-geologica text-xl font-semibold tracking-tight transition-colors duration-300 sm:text-3xl data-[state=active]:text-foreground data-[state=inactive]:text-zinc-muted/50 hover:text-zinc-light focus-visible:ring-0 focus-visible:outline-none focus-visible:text-foreground"
           >
             <span className="relative z-10">{t(value)}</span>
 

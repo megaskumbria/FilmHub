@@ -56,7 +56,7 @@ export const Header = ({ initialUser }: Props) => {
             aria-label="FilmHub"
             className="group flex shrink-0 items-center self-center rounded-lg"
           >
-            <span className="font-unbounded text-xl sm:text-2xl font-semibold tracking-tight whitespace-nowrap">
+            <span className="font-geologica text-xl sm:text-2xl font-semibold tracking-tight whitespace-nowrap">
               <span className="text-foreground">Film</span>
               <span className="text-accent">Hub</span>
             </span>

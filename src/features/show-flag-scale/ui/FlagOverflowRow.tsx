@@ -55,7 +55,7 @@ export const FlagOverflowRow = ({ flag, total, onOpen, onPrefetch }: Props) => {
         </span>
 
         {showLevel && (
-          <span className="shrink-0 font-unbounded text-xs leading-none tabular-nums">
+          <span className="shrink-0 font-geologica text-xs leading-none tabular-nums">
             <span className="sr-only">{t("level", { current: level, total })}</span>
             <span aria-hidden style={{ color: flag.color }}>
               {level}

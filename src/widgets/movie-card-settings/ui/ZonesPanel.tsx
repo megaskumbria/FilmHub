@@ -37,7 +37,7 @@ export const ZonesPanel = ({ isModal }: Props) => {
             {t("zones")}
           </p>
 
-          <h2 className="mt-2 font-unbounded text-lg font-semibold leading-tight tracking-tight text-foreground sm:text-xl">
+          <h2 className="mt-2 font-geologica text-lg font-semibold leading-tight tracking-tight text-foreground sm:text-xl">
             {t("boardTitle")}
           </h2>
 

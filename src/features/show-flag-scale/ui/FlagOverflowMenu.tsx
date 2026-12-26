@@ -88,7 +88,7 @@ export const FlagOverflowMenu = ({ flagsData, hiddenCount }: Props) => {
         : <div className="flex flex-col">
             <header className="sticky top-0 z-1 flex items-center justify-between gap-3 border-b border-white/6 bg-surface-elevated/95 px-4 py-3 backdrop-blur">
               <span className="text-sm font-semibold text-foreground">{t("allFlags")}</span>
-              <span className="rounded-full bg-white/6 px-2 py-0.5 font-unbounded text-[11px] leading-none text-zinc-muted tabular-nums">
+              <span className="rounded-full bg-white/6 px-2 py-0.5 font-geologica text-[11px] leading-none text-zinc-muted tabular-nums">
                 {totalFlags}
               </span>
             </header>

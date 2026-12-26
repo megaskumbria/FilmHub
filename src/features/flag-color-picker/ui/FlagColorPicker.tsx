@@ -91,7 +91,7 @@ export const FlagColorPicker = memo(() => {
                   </span>
                 </span>
 
-                <span className="font-unbounded text-2xl font-semibold leading-none tracking-tight">
+                <span className="font-geologica text-2xl font-semibold leading-none tracking-tight">
                   {toHex(frameColor)}
                 </span>
               </span>

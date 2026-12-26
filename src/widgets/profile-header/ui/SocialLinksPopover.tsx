@@ -62,7 +62,7 @@ export const SocialLinksPopover = ({ links, onChange }: Props) => {
           </div>
 
           <div className="flex shrink-0 flex-col items-end gap-1.5 pt-0.5">
-            <span className="font-unbounded text-sm leading-none text-zinc-muted tabular-nums">
+            <span className="font-geologica text-sm leading-none text-zinc-muted tabular-nums">
               <span className="text-foreground">{links.length}</span>/{MAX_SOCIAL_LINKS}
             </span>
           </div>

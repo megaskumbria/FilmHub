@@ -58,7 +58,7 @@ export const AboutCollectionsDeck = async () => {
       <div className="flex flex-col gap-2 px-1 pb-1">
         <h2
           id="about-collections"
-          className="font-unbounded text-base font-semibold leading-snug text-foreground sm:text-lg"
+          className="font-geologica text-base font-semibold leading-snug text-foreground sm:text-lg"
         >
           {t("title")}
         </h2>

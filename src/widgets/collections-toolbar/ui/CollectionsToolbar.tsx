@@ -83,7 +83,7 @@ export const CollectionsToolbar = ({
           <div className="min-w-0">
             <h2
               title={collectionName}
-              className="truncate font-unbounded text-lg sm:text-2xl font-semibold tracking-tight text-foreground"
+              className="truncate font-geologica text-lg sm:text-2xl font-semibold tracking-tight text-foreground"
             >
               {collectionName}
             </h2>

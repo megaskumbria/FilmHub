@@ -44,13 +44,13 @@ export const FlagScaleContent = ({ scaleId, scaleName, currentFlagId, onBack }: 
             </Button>
           )}
 
-          <h4 className="min-w-0 font-unbounded text-base leading-tight font-semibold text-foreground">
+          <h4 className="min-w-0 font-geologica text-base leading-tight font-semibold text-foreground">
             {scaleName}
           </h4>
         </div>
 
         {currentIndex >= 0 && (
-          <p className="flex items-baseline font-unbounded leading-none tabular-nums">
+          <p className="flex items-baseline font-geologica leading-none tabular-nums">
             <span className="sr-only">{t("level", { current: currentIndex + 1, total })}</span>
 
             <span aria-hidden className="text-2xl font-bold" style={{ color: currentColor }}>

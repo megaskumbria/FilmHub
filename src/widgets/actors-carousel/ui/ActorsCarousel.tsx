@@ -40,7 +40,7 @@ export const ActorsCarousel = ({ actors }: Props) => {
   return (
     <section aria-labelledby="movie-cast" className="min-w-0">
       <div className="mb-5 flex items-center justify-between gap-4">
-        <h2 id="movie-cast" className="font-unbounded text-lg font-medium text-white">
+        <h2 id="movie-cast" className="font-geologica text-lg font-medium text-white">
           {t("cast")}
         </h2>
 
@@ -103,7 +103,7 @@ export const ActorsCarousel = ({ actors }: Props) => {
                   />
                 : <span
                     aria-hidden
-                    className="absolute inset-0 grid place-items-center font-unbounded text-2xl text-white/25"
+                    className="absolute inset-0 grid place-items-center font-geologica text-2xl text-white/25"
                   >
                     {getInitials(actor.name)}
                   </span>

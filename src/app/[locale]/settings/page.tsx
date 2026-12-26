@@ -28,7 +28,7 @@ export default function SettingsPage() {
               <ArrowLeft className="size-4" />
             </Button>
 
-            <h1 className="truncate font-unbounded text-lg font-semibold tracking-tight text-foreground">
+            <h1 className="truncate font-geologica text-lg font-semibold tracking-tight text-foreground">
               {t("title")}
             </h1>
           </div>

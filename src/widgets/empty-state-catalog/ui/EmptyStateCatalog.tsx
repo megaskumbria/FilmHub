@@ -68,7 +68,7 @@ export const EmptyStateCatalog = () => {
         ))}
       </div>
 
-      <h2 className="text-center font-unbounded text-xl font-semibold tracking-tight text-balance text-foreground sm:text-2xl">
+      <h2 className="text-center font-geologica text-xl font-semibold tracking-tight text-balance text-foreground sm:text-2xl">
         {t("emptyState.title")}
       </h2>
 

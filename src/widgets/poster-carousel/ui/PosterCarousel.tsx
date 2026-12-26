@@ -74,7 +74,7 @@ export const PosterCarousel = ({ frames, activeIndex, onSelect, titleToDisplay }
   return (
     <nav className="flex min-h-0 flex-col gap-3 lg:flex-1">
       <div className="flex items-center justify-between gap-3">
-        <p className="font-unbounded text-xs tabular-nums text-shadow-flag select-none">
+        <p className="font-geologica text-xs tabular-nums text-shadow-flag select-none">
           <span className="text-white">{pad(activeIndex + 1)}</span>
           <span className="text-white/60"> / {pad(total)}</span>
         </p>

@@ -33,7 +33,7 @@ export const AboutSupport = async () => {
 
           <h2
             id="about-support"
-            className="font-unbounded text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+            className="font-geologica text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
           >
             {t("title")}
           </h2>
