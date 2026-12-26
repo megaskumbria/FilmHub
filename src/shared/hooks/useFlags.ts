@@ -168,31 +168,31 @@ export const useCreateFlag = () => {
     onMutate: async (newFlag) => {
       await queryClient.cancelQueries({ queryKey: ["flags"] });
 
-      const previousFlags = queryClient.getQueryData<FlagData[]>(["flags"]);
+      const previousFlags = queryClient.getQueriesData<FlagData[]>({ queryKey: ["flags"] });
 
-      queryClient.setQueryData<FlagData[]>(
-        ["flags"],
-        (old) =>
-          old?.map((scale) => {
-            if (scale.id !== newFlag.scaleId) return scale;
+      queryClient.setQueriesData<FlagData[]>({ queryKey: ["flags"] }, (old) =>
+        old?.map((scale) => {
+          if (scale.id !== newFlag.scaleId) return scale;
 
-            const optimisticFlag: FlagItem = {
-              ...newFlag,
-              id: "__optimistic__",
-              isUsed: null,
-              position: scale.flags.length,
-              userId: "",
-              icon: newFlag.icon ?? null,
-            };
+          const optimisticFlag: FlagItem = {
+            ...newFlag,
+            id: "__optimistic__",
+            isUsed: null,
+            position: scale.flags.length,
+            userId: "",
+            icon: newFlag.icon ?? null,
+          };
 
-            return { ...scale, flags: [...scale.flags, optimisticFlag] };
-          }) ?? [],
+          return { ...scale, flags: [...scale.flags, optimisticFlag] };
+        }),
       );
       return { previousFlags };
     },
 
     onError: (_err, _vars, context) => {
-      queryClient.setQueryData(["flags"], context?.previousFlags);
+      context?.previousFlags.forEach(([queryKey, data]) => {
+        queryClient.setQueryData(queryKey, data);
+      });
       toast.error(t("createFailed"), { position: "bottom-left" });
     },
 
@@ -226,9 +226,9 @@ export const useDeleteFlag = () => {
     onMutate: async ({ flagId }) => {
       await queryClient.cancelQueries({ queryKey: ["flags"] });
 
-      const previousFlags = queryClient.getQueryData<FlagData[]>(["flags"]);
+      const previousFlags = queryClient.getQueriesData<FlagData[]>({ queryKey: ["flags"] });
 
-      queryClient.setQueryData<FlagData[]>(["flags"], (old) =>
+      queryClient.setQueriesData<FlagData[]>({ queryKey: ["flags"] }, (old) =>
         old?.map((scale) => ({
           ...scale,
           flags: scale.flags.filter((flag) => flag.id !== flagId),
@@ -239,7 +239,9 @@ export const useDeleteFlag = () => {
     },
 
     onError: (_err, _vars, context) => {
-      queryClient.setQueryData(["flags"], context?.previousFlags);
+      context?.previousFlags.forEach(([queryKey, data]) => {
+        queryClient.setQueryData(queryKey, data);
+      });
       toast.error(t("deleteFailed"), { position: "bottom-left" });
     },
 
