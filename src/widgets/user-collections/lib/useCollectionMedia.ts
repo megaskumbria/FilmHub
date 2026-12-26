@@ -52,9 +52,9 @@ export const useCollectionMedia = ({ userId, isMyProfile, collectionId }: Args) 
   const { mutate: recordCollectionView } = useRecordCollectionView();
 
   useEffect(() => {
-    if (!resolvedId) return;
+    if (!resolvedId || isMyProfile) return;
     recordCollectionView(resolvedId);
-  }, [resolvedId]);
+  }, [resolvedId, isMyProfile]);
 
   const hasCollectionItems = collections.length > 0;
   const isLoadingMedia = isLoadingMediaItems || isLoading;
