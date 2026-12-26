@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import z from "zod";
+import { NICKNAME_MIN_LENGTH } from "@/shared/config";
 
 export const signUpFormSchema = z
   .object({
@@ -33,7 +34,7 @@ export const useSignUpSchema = () => {
 
   return z.object({
     email: z.string().email(t("email")),
-    nickname: z.string().min(5, t("nicknameMin")),
+    nickname: z.string().min(NICKNAME_MIN_LENGTH, t("nicknameMin")),
     password: z.string().min(8, t("passwordMin")),
   });
 };

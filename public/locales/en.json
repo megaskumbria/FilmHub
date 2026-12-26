@@ -212,7 +212,7 @@
         "following": "Not following anyone yet"
       },
       "validation": {
-        "nicknameMin": "Nickname must be at least 2 characters",
+        "nicknameMin": "Nickname must be at least 5 characters",
         "nicknameMax": "Nickname can't be longer than 16 characters",
         "tagMin": "Tag must be at least 3 characters",
         "tagMax": "Tag must be less than 16 characters",

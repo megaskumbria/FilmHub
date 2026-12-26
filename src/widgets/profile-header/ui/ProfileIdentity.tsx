@@ -3,6 +3,7 @@ import { Form, FormControl, FormField, FormItem, FormMessage, Input } from "@/sh
 import { UseFormReturn } from "react-hook-form";
 import { sanitizeTag, type ProfileEditSchema } from "../model/useProfileEditSchema";
 import { type UserProfile } from "@/shared/hooks";
+import { NICKNAME_MAX_LENGTH } from "@/shared/config";
 
 interface Props {
   isEditing: boolean;
@@ -45,7 +46,7 @@ export const ProfileIdentity = ({ isEditing, form, handleSubmitUpdate, profile }
                     <Input
                       variant="underline"
                       inputSize="none"
-                      maxLength={16}
+                      maxLength={NICKNAME_MAX_LENGTH}
                       {...field}
                       className="pb-1 font-unbounded text-2xl sm:text-3xl font-bold tracking-tight text-foreground"
                     />

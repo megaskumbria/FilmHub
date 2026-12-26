@@ -7,7 +7,7 @@ import { CardShirt } from "@/shared/ui";
 import { useMediaCatalog } from "@/shared/stores/movie-catalog";
 import { infiniteMediaQueryOptions, useDebounce, useIntersectionObserver } from "@/shared/hooks";
 import { useFilterMedia } from "@/features";
-import { extractUniqueMedia } from "@/shared/lib";
+import { extractUniqueMedia, getMediaKey } from "@/shared/lib";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { EmptyStateCatalog } from "@/widgets/empty-state-catalog";
 
@@ -65,7 +65,7 @@ export const MovieGrid = () => {
         <EmptyStateCatalog />
       : <ul className={mediaGridClassName}>
           {allMedia.map((media) => (
-            <li key={media.id}>
+            <li key={getMediaKey(media)}>
               <MediaCard
                 media={media}
                 layout={layout}

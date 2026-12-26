@@ -18,7 +18,7 @@ import { useState, useRef, useEffect } from "react";
 import { MediaCard } from "@/widgets/movie-card";
 import { useMovieCardLayout } from "@/shared/stores/movie-card-layout";
 import { useDebounce, useIntersectionObserver, infiniteMediaQueryOptions } from "@/shared/hooks";
-import { extractUniqueMedia } from "@/shared/lib";
+import { extractUniqueMedia, getMediaKey } from "@/shared/lib";
 import { usePathname } from "next/navigation";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
@@ -111,7 +111,7 @@ export const SearchMovieDrawer = () => {
 
                   {!isLoading
                     && allMedia.map((media) => (
-                      <li key={media.id}>
+                      <li key={getMediaKey(media)}>
                         <MediaCard
                           media={media}
                           layout={layout}
