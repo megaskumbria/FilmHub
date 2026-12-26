@@ -22,6 +22,8 @@ import { ProfileAvatar } from "./ProfileAvatar";
 import { ProfileIdentity } from "./ProfileIdentity";
 import { ProfileStats } from "./ProfileStats";
 import { ProfileActions } from "./ProfileActions";
+import { ProfileHeaderSkeleton } from "./ProfileHeaderSkeleton";
+import { ProfileHeaderNotFound } from "./ProfileHeaderNotFound";
 
 interface Props {
   isMyProfile: boolean;
@@ -42,7 +44,7 @@ export const ProfileHeader = ({ isMyProfile, userId }: Props) => {
   const { mutateAsync: updateCover, isPending: isUpdatingCover } = useUpdateProfileCover();
   const { mutateAsync: updateAvatar, isPending: isUpdatingAvatar } = useUpdateProfileAvatar();
 
-  const { data: profile } = useQuery(profileQueryOptions({ userId }));
+  const { data: profile, isPending, isError } = useQuery(profileQueryOptions({ userId }));
 
   const form = useForm<ProfileEditSchema>({
     resolver: zodResolver(profileEditSchema),
@@ -58,7 +60,9 @@ export const ProfileHeader = ({ isMyProfile, userId }: Props) => {
     if (!isMyProfile) setIsEditing(false);
   }, [isMyProfile]);
 
-  if (!profile) return null;
+  if (isPending) return <ProfileHeaderSkeleton />;
+
+  if (isError || !profile?.userId) return <ProfileHeaderNotFound />;
 
   const { tag, bio, socialUrls, coverUrl, nickname } = profile;
 

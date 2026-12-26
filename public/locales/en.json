@@ -224,7 +224,9 @@
       "newLink": "New link",
       "removeLink": "Remove link",
       "linksHint": "Sites and socials on your profile",
-      "linkAddress": "Link address"
+      "linkAddress": "Link address",
+      "notFound": "Profile not found",
+      "notFoundHint": "This user does not exist or the profile is unavailable."
     },
     "toolbar": {
       "search": "Search in collection...",
