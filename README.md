@@ -1,60 +1,60 @@
 # FilmHub
 
-FilmHub — фронтенд для коллекций фильмов и сериалов. Можно собирать тайтлы в папки, смотреть чужие подборки и отмечать впечатление флагами.
+FilmHub is the frontend for movie and TV collections. You can save titles into folders, browse other people's lists, and mark how a title felt with flags.
 
-Интерфейс на русском и английском: `/ru` и `/en`.
+The UI is available in Russian and English: `/ru` and `/en`.
 
-Бэкенд в этом репозитории нет. Каталог, аккаунты, коллекции и флаги работают только если API доступен по адресу из `NEXT_PUBLIC_BASE_API_URL`.
+The backend is not in this repository. Catalog, accounts, collections, and flags work only when the API is reachable at `NEXT_PUBLIC_BASE_API_URL`.
 
-## Что нужно
+## Requirements
 
 - Node.js 20+
 - npm
-- запущенный API FilmHub
+- a running FilmHub API
 
-Локально API обычно слушает `http://localhost:3000`. Картинки профиля в dev могут приходить с `http://localhost:3001`.
+Locally the API usually listens on `http://localhost:3000`. Profile images in development may come from `http://localhost:3001`.
 
-## Запуск
+## Setup
 
-1. Скопируйте пример окружения и подставьте свои значения:
+1. Copy the environment example and fill in your values:
 
 ```bash
 cp .env.example .env
 ```
 
-На Windows:
+On Windows:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-2. Установите зависимости и запустите фронтенд:
+2. Install dependencies and start the frontend:
 
 ```bash
 npm install
 npm run dev
 ```
 
-3. Откройте [http://localhost:5175](http://localhost:5175). Корень уйдёт на локаль по умолчанию.
+3. Open [http://localhost:5175](http://localhost:5175). The root path redirects to the default locale.
 
-Без API страницы откроются, но каталог, вход и коллекции не загрузятся.
+Without the API the pages still open, but catalog, sign-in, and collections will not load.
 
-## Переменные окружения
+## Environment variables
 
-| Переменная | Обязательная | Назначение |
-| ---------- | ------------ | ---------- |
-| `NEXT_PUBLIC_BASE_API_URL` | да | Базовый URL API, например `http://localhost:3000` |
-| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | для входа через Google | Client ID OAuth-приложения Google |
-| `NEXT_PUBLIC_GOOGLE_FONTS_API_KEY` | для выбора шрифта флага | Ключ Google Fonts API |
-| `NEXT_PUBLIC_SITE_URL` | нет | Публичный адрес сайта для SEO. Если пусто, локально используется `http://localhost:5175` |
+| Variable | Required | Purpose |
+| -------- | -------- | ------- |
+| `NEXT_PUBLIC_BASE_API_URL` | yes | API base URL, for example `http://localhost:3000` |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | for Google sign-in | Google OAuth client ID |
+| `NEXT_PUBLIC_GOOGLE_FONTS_API_KEY` | for flag font picker | Google Fonts API key |
+| `NEXT_PUBLIC_SITE_URL` | no | Public site URL for SEO. If empty, local default is `http://localhost:5175` |
 
-Файл `.env` в git не коммитится.
+`.env` is not committed to git.
 
-## Скрипты
+## Scripts
 
-| Команда | Что делает |
-| ------- | ---------- |
-| `npm run dev` | Dev-сервер на порту 5175 |
-| `npm run build` | Продакшен-сборка |
-| `npm run start` | Запуск собранного приложения |
+| Command | What it does |
+| ------- | ------------ |
+| `npm run dev` | Dev server on port 5175 |
+| `npm run build` | Production build |
+| `npm run start` | Start the built app |
 | `npm run lint` | ESLint |
