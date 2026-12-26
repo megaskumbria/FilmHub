@@ -17,7 +17,6 @@ export { FilterPopover } from "./movie-catalog-toolbar/ui/FilterPopover";
 export { UserCollections } from "./user-collections";
 export { ProfileHeader } from "./profile-header";
 export { CreateCollectionModal } from "./create-folder-modal";
-export { AddMovieModal } from "./add-movie-modal";
 export { FlagScalesSidebar } from "./flag-scales-sidebar";
 export { PosterUploadSection } from "./poster-upload-section";
 export { FlagPreview } from "./flag-preview";

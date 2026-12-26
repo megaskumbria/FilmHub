@@ -32,7 +32,6 @@ export const UserCollections = ({
 }: Props) => {
   const t = useTranslations("collections.list");
 
-  const orderedCollections = [...collections].sort((a, b) => a.position - b.position);
   const swiperRef = useRef<SwiperType | null>(null);
 
   return (
@@ -64,14 +63,14 @@ export const UserCollections = ({
           : isMyProfile ?
             <ReorderCollections
               userId={userId}
-              collections={orderedCollections}
+              collections={collections}
               activeCollectionId={activeCollectionId}
               setActiveCollectionId={setActiveCollectionId}
               swiperRef={swiperRef}
             >
               <CollectionsCarousel
                 swiperRef={swiperRef}
-                collections={orderedCollections}
+                collections={collections}
                 isMyProfile={isMyProfile}
                 userId={userId}
                 activeCollectionId={activeCollectionId}
@@ -80,7 +79,7 @@ export const UserCollections = ({
             </ReorderCollections>
           : <CollectionsCarousel
               swiperRef={swiperRef}
-              collections={orderedCollections}
+              collections={collections}
               isMyProfile={isMyProfile}
               userId={userId}
               activeCollectionId={activeCollectionId}

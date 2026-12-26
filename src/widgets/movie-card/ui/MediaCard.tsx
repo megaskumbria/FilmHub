@@ -134,9 +134,9 @@ export const MediaCard = ({
     >
       {isEditMode && (
         <Checkbox
-          onCheckedChange={() => onCheckedChange?.(id, isChecked)}
+          onCheckedChange={(checked) => onCheckedChange?.(id, checked === true)}
           checked={isChecked}
-          className="absolute size-5 top-2 left-2 z-10 border-border bg-surface transition-all duration-200 cursor-pointer"
+          className="absolute size-5 top-2 left-2 z-30 border-border bg-surface transition-all duration-200 cursor-pointer"
         />
       )}
 

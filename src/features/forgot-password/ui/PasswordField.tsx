@@ -46,6 +46,7 @@ export const PasswordField = ({ form, name, label, visible, onToggle }: Props) =
             </FormControl>
 
             <Button
+              type="button"
               size="none"
               className="absolute right-3 top-1/2 -translate-y-1/2 p-0 text-zinc-muted transition-colors hover:text-accent"
               onClick={onToggle}

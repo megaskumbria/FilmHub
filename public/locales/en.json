@@ -224,7 +224,6 @@
       "newLink": "New link",
       "removeLink": "Remove link",
       "linksHint": "Sites and socials on your profile",
-      "linkAddress": "Link address",
       "notFound": "Profile not found",
       "notFoundHint": "This user does not exist or the profile is unavailable."
     },
@@ -752,7 +751,7 @@
     "card": {
       "untitled": "Untitled",
       "noDescription": "No description",
-      "imdb": "IMDB Rating",
+      "imdb": "IMDb Rating",
       "tmdb": "TMDB Rating",
       "addFlag": "Add flag"
     }
