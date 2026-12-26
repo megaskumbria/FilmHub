@@ -73,12 +73,6 @@ export const AddMovieCollection = ({ mediaId, mediaType }: Props) => {
     <section className="flex w-full min-w-0 flex-col">
       <header className="flex items-baseline justify-between gap-3 px-4 pt-4 pb-3">
         <h2 className="min-w-0 text-[15px] font-semibold text-foreground">{t("title")}</h2>
-
-        {selectedCollections.size > 0 && (
-          <span className="shrink-0 text-xs text-zinc-muted tabular-nums">
-            {t("selected", { count: selectedCollections.size })}
-          </span>
-        )}
       </header>
 
       {isSearchVisible && (

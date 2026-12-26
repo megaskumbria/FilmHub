@@ -57,7 +57,7 @@ export const GenreRail = () => {
             <Skeleton key={i} className="h-9 w-24 shrink-0 rounded-lg" />
           ))}
         </div>
-      : <div className="relative">
+      : <div className="relative px-3">
           <Button
             variant="rounded"
             tabIndex={isBeginning ? -1 : 0}
@@ -77,7 +77,7 @@ export const GenreRail = () => {
             spaceBetween={6}
             slidesPerView="auto"
             slidesPerGroupAuto
-            className="px-3 py-2"
+            className="py-2"
             style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
             onSwiper={(swiper) => {
               swiperRef.current = swiper;

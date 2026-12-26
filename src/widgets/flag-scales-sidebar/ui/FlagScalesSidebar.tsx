@@ -42,10 +42,7 @@ export const FlagScalesSidebar = memo(() => {
             size="none"
             className="flex w-full items-center justify-between gap-3 rounded-xl border border-border/60 bg-surface-subtle px-4 py-3 text-left lg:hidden"
           >
-            <span className="flex min-w-0 items-center gap-2">
-              <span className="h-4 w-0.5 shrink-0 rounded-full bg-accent shadow-[0_0_6px_rgba(155,86,240,0.8)]" />
-              <span className="text-sm font-semibold text-foreground">{t("scales.title")}</span>
-            </span>
+            <span className="text-sm font-semibold text-foreground">{t("scales.title")}</span>
 
             <span className="flex min-w-0 items-center gap-1 text-sm text-zinc-muted">
               <span className="truncate">{scaleName || t("preview.notSelected")}</span>

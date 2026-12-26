@@ -21,10 +21,7 @@ export const FlagNameFontForm = memo(() => {
 
   return (
     <section className="flex min-w-0 w-full flex-1 flex-col gap-4 rounded-xl border border-border/60 bg-surface-subtle p-4">
-      <div className="flex items-center gap-2">
-        <span className="h-4 w-0.5 shrink-0 rounded-full bg-accent shadow-[0_0_6px_rgba(155,86,240,0.8)]" />
-        <span className="text-sm font-semibold tracking-wide text-foreground">{t("title")}</span>
-      </div>
+      <span className="text-sm font-semibold tracking-wide text-foreground">{t("title")}</span>
 
       <div className="flex flex-col gap-1.5">
         <Label

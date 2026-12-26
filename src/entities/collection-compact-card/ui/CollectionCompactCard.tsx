@@ -90,13 +90,9 @@ export const CollectionCompactCard = ({ collection, isSelected, toggleCollection
 
       <div className="flex min-w-0 flex-1 items-center gap-3 px-3">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium text-foreground">{collectionName}</p>
+          <p className="truncate text-base font-medium text-foreground">{collectionName}</p>
 
-          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-zinc-muted">
-            <span
-              className="size-1.5 shrink-0 rounded-full"
-              style={{ backgroundColor: colorHex }}
-            />
+          <p className="mt-0.5 flex items-center gap-1.5 text-sm text-zinc-muted">
             {t("films", { count: moviesCount })}
           </p>
         </div>

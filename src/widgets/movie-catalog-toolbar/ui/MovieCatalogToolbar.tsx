@@ -14,10 +14,10 @@ export const MovieCatalogToolbar = () => {
         className="pointer-events-none absolute -top-20 -left-10 h-48 w-136 max-w-full rounded-full bg-accent/10 blur-3xl"
       />
 
-      <header className="relative mb-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between pt-4">
+      <header className="relative mb-6 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between pt-4">
         <CategoryTabs />
 
-        <div className="flex w-full items-center gap-2 lg:w-auto lg:pb-3">
+        <div className="flex w-full items-center gap-2 lg:w-auto">
           <MovieSearchPanel />
           <FilterPopover />
         </div>

@@ -26,13 +26,9 @@ export const FlagPreview = memo(() => {
 
   return (
     <section className="flex min-w-0 w-full flex-1 flex-col gap-3 rounded-xl border border-border/60 bg-surface-subtle p-4">
-      <div className="flex items-center gap-2">
-        <span className="w-0.5 h-4 rounded-full bg-accent shrink-0 shadow-[0_0_6px_rgba(155,86,240,0.8)]" />
-
-        <span className="text-sm font-semibold text-foreground tracking-wide">
-          {t("preview.title")}
-        </span>
-      </div>
+      <span className="text-base font-semibold text-foreground tracking-wide">
+        {t("preview.title")}
+      </span>
 
       <div className="relative flex h-full w-full min-w-0 flex-col items-center justify-center gap-4 overflow-x-clip rounded-lg border border-border/30 bg-obsidian/60 px-4 py-4">
         <DotGrid />
@@ -49,7 +45,9 @@ export const FlagPreview = memo(() => {
 
         <div ref={chipFit.containerRef} className="flex w-full min-w-0 justify-center">
           <PreviewFit fit={chipFit}>
-            <FlagBadge flagItem={flagItem} />
+            <span className="inline-flex [zoom:1.5]">
+              <FlagBadge flagItem={flagItem} />
+            </span>
           </PreviewFit>
         </div>
 

@@ -67,8 +67,7 @@ export const FlagColorPicker = memo(() => {
       />
 
       <div className="relative flex h-full flex-col">
-        <header className="mb-4 flex items-center gap-2">
-          <span className="w-0.5 h-4 rounded-full bg-accent shrink-0 shadow-[0_0_6px_rgba(155,86,240,0.8)]" />
+        <header className="mb-4">
           <Label className="text-sm font-semibold text-foreground">{t("background")}</Label>
         </header>
 
@@ -108,10 +107,7 @@ export const FlagColorPicker = memo(() => {
             className="w-auto p-3 rounded-xl border border-border/60 bg-surface shadow-popover"
           >
             <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <span className="w-0.5 h-3.5 rounded-full bg-accent shrink-0 shadow-[0_0_6px_rgba(155,86,240,0.8)]" />
-                <span className="text-sm font-semibold text-foreground">{t("pick")}</span>
-              </div>
+              <span className="text-sm font-semibold text-foreground">{t("pick")}</span>
 
               <HexColorPicker
                 className="flag-colorful"

@@ -24,10 +24,7 @@ export const OpacitySlider = () => {
   return (
     <footer className="mt-auto pt-4 border-t border-border/40 flex flex-col gap-2">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="w-0.5 h-3.5 rounded-full bg-accent shrink-0 shadow-[0_0_6px_rgba(155,86,240,0.8)]" />
-          <Label className="text-sm font-semibold text-foreground">{t("opacity")}</Label>
-        </div>
+        <Label className="text-sm font-semibold text-foreground">{t("opacity")}</Label>
 
         <div className="flex items-center gap-1.5">
           <Button
