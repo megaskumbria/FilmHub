@@ -174,7 +174,12 @@ export const useInfiniteFollows = ({ userId, type, limit, searchQuery }: GetFoll
     queryKey: ["follows", userId, type, searchQuery],
     queryFn: async ({ pageParam }) => {
       const { data } = await apiClient.get<FollowsResponse>(
-        `${API_URL}/profile/${userId}/follows?type=${type}&limit=${limit}&page=${pageParam}&search=${searchQuery}`,
+        `${API_URL}/profile/${userId}/follows?${new URLSearchParams({
+          type,
+          limit: String(limit),
+          page: String(pageParam),
+          search: searchQuery ?? "",
+        })}`,
       );
       return data;
     },

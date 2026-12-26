@@ -52,8 +52,16 @@ export const collectionsFeedQuery = ({
     queryFn: async ({ queryKey, signal }) => {
       const [, genreId, sort, quantity, searchQuery, page, limit] = queryKey;
 
+      const params = new URLSearchParams({
+        genreId: String(genreId),
+        sort: String(sort),
+        quantity: String(quantity),
+        searchQuery: String(searchQuery),
+        page: String(page),
+        limit: String(limit),
+      });
       const { data } = await apiClient.get<CollectionsFeedData>(
-        `${API_URL}/collections-feed?genreId=${genreId}&sort=${sort}&quantity=${quantity}&searchQuery=${searchQuery}&page=${page}&limit=${limit}`,
+        `${API_URL}/collections-feed?${params}`,
         {
           signal,
           ...(token ? { headers: { Cookie: `accessToken=${token}` } } : {}),
@@ -77,8 +85,16 @@ export const infiniteCollectionsFeedQuery = ({
   infiniteQueryOptions({
     queryKey: ["collections-feed", { genreId, sort, quantity, searchQuery, limit }],
     queryFn: async ({ pageParam, signal }) => {
+      const params = new URLSearchParams({
+        genreId,
+        sort,
+        quantity,
+        searchQuery,
+        page: String(pageParam),
+        limit: String(limit),
+      });
       const { data } = await apiClient.get<CollectionsFeedData>(
-        `${API_URL}/collections-feed?genreId=${genreId}&sort=${sort}&quantity=${quantity}&searchQuery=${searchQuery}&page=${pageParam}&limit=${limit}`,
+        `${API_URL}/collections-feed?${params}`,
         {
           signal,
           ...(token ? { headers: { Cookie: `accessToken=${token}` } } : {}),

@@ -45,13 +45,19 @@ export const infiniteMediaQueryOptions = ({
     ],
 
     queryFn: async ({ pageParam = 1, signal }) => {
-      const { data } = await apiClient.get<MediaPage>(
-        `${API_URL}/movies?media_type=${category}&page=${pageParam}&query=${searchQuery}&with_genres=${selectedGenre}&sort=${selectedSort}&year=${selectedYear}&country=${selectedCountry}`,
-        {
-          signal,
-          ...(token ? { headers: { Cookie: `accessToken=${token}` } } : {}),
-        },
-      );
+      const params = new URLSearchParams({
+        media_type: category,
+        page: String(pageParam),
+        query: searchQuery,
+        with_genres: selectedGenre,
+        sort: selectedSort,
+        year: selectedYear,
+        country: selectedCountry,
+      });
+      const { data } = await apiClient.get<MediaPage>(`${API_URL}/movies?${params}`, {
+        signal,
+        ...(token ? { headers: { Cookie: `accessToken=${token}` } } : {}),
+      });
       return data;
     },
 

@@ -25,7 +25,11 @@ export const useInfiniteIcons = (limit: number, searchQuery?: string, enabled = 
 
     queryFn: async ({ pageParam = 1, signal }) => {
       const { data } = await apiClient.get<DataIcons>(
-        `${API_URL}/icons?page=${pageParam}&limit=${limit}&search=${searchQuery}`,
+        `${API_URL}/icons?${new URLSearchParams({
+          page: String(pageParam),
+          limit: String(limit),
+          search: searchQuery ?? "",
+        })}`,
         { signal },
       );
       return data;

@@ -131,13 +131,15 @@ export const movieQueryOptions = (id: number, mediaType: "movie" | "tv", locale:
   queryOptions({
     queryKey: ["movie", id, mediaType, locale],
     queryFn: async () => {
-      console.log(`${API_URL}/movies/movie/${id}?media_type=${mediaType}&language=${locale}`);
+      const params = new URLSearchParams({ media_type: mediaType, language: locale });
 
-      const response = await fetch(
-        `${API_URL}/movies/movie/${id}?media_type=${mediaType}&language=${locale}`,
-        { headers: { "Accept-Language": locale }, next: { revalidate: 60 * 60 } },
-      );
+      const response = await fetch(`${API_URL}/movies/movie/${id}?${params}`, {
+        headers: { "Accept-Language": locale },
+        next: { revalidate: 60 * 60 },
+      });
+
       if (!response.ok) throw new Error("Failed to load movie");
+
       return response.json() as Promise<MediaDetails>;
     },
     staleTime: 1000 * 60 * 60,

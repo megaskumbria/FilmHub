@@ -49,10 +49,16 @@ export const collectionQueryOptions = ({
   queryOptions({
     queryKey: ["collection", userId, isMyCollection, collectionId, mediaId],
     queryFn: async () => {
+      const params = new URLSearchParams({
+        mediaId: String(mediaId ?? ""),
+        "is-my-collection": String(isMyCollection),
+      });
+
       const { data } = await apiClient.get<Collection[]>(
-        `${API_URL}/collection/${userId}?mediaId=${mediaId}&is-my-collection=${isMyCollection}`,
+        `${API_URL}/collection/${userId}?${params}`,
         token ? { headers: { Cookie: `accessToken=${token}` } } : {},
       );
+
       return sortByPosition(data);
     },
     staleTime: 1000 * 60 * 5,
@@ -75,7 +81,10 @@ export const collectionMediaQueryOptions = ({
     queryKey: ["media-collection", userId, collectionId, searchQuery],
     queryFn: async () => {
       const { data: response } = await apiClient.get<Media[]>(
-        `${API_URL}/collection/items/${userId}?collection-id=${collectionId}&search=${searchQuery}`,
+        `${API_URL}/collection/items/${userId}?${new URLSearchParams({
+          "collection-id": collectionId,
+          search: searchQuery ?? "",
+        })}`,
         token ? { headers: { Cookie: `accessToken=${token}` } } : {},
       );
       return response;

@@ -41,7 +41,9 @@ export async function fetchGoogleFonts(): Promise<GoogleFont[]> {
   }
 
   try {
-    const response = await fetch(`${API_URL}?key=${API_KEY}&sort=popularity`);
+    const response = await fetch(
+      `${API_URL}?${new URLSearchParams({ key: API_KEY, sort: "popularity" })}`,
+    );
     if (!response.ok) {
       throw new Error("Failed to fetch Google Fonts");
     }

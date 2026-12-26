@@ -49,7 +49,11 @@ export const useGetFlags = ({ searchQuery, sortBy = "default", mediaId }: GetFla
 
     queryFn: async () => {
       const { data } = await apiClient.get<FlagData[]>(
-        `${API_URL}/flags?search=${searchQuery}&sortBy=${sortBy}&mediaId=${mediaId}`,
+        `${API_URL}/flags?${new URLSearchParams({
+          search: searchQuery ?? "",
+          sortBy,
+          mediaId: String(mediaId ?? ""),
+        })}`,
       );
       return data;
     },
