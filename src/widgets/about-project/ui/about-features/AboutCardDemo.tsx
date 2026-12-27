@@ -2,15 +2,15 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 const DEMO_TOGGLES = [
-  { key: "title", delay: 0.4 },
-  { key: "description", delay: 1.2 },
-  { key: "genres", delay: 2.0 },
+  { key: "title", delay: 0.15 },
+  { key: "description", delay: 0.55 },
+  { key: "genres", delay: 0.95 },
 ] as const;
 
 const DEMO_GENRES = ["drama", "crime"] as const;
 
 const DEMO_REVEAL_CLASS =
-  "grid grid-rows-[0fr] opacity-0 animate-[card-settings-reveal_10s_ease-in-out_infinite] motion-reduce:animate-none motion-reduce:grid-rows-[1fr] motion-reduce:opacity-100";
+  "grid grid-rows-[0fr] opacity-0 animate-[card-settings-reveal_6s_ease-in-out_infinite] motion-reduce:animate-none motion-reduce:grid-rows-[1fr] motion-reduce:opacity-100";
 
 export const AboutCardDemo = async () => {
   const t = await getTranslations("about.cards");
@@ -29,7 +29,7 @@ export const AboutCardDemo = async () => {
           />
 
           <div
-            className="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-black from-30% via-black/90 via-55% to-transparent opacity-0 animate-[card-settings-scrim_10s_ease-in-out_infinite] motion-reduce:animate-none motion-reduce:opacity-100"
+            className="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-black from-30% via-black/90 via-55% to-transparent opacity-0 animate-[card-settings-scrim_6s_ease-in-out_infinite] motion-reduce:animate-none motion-reduce:opacity-100"
             style={{ animationDelay: `${DEMO_TOGGLES[0].delay}s` }}
           />
 
@@ -83,11 +83,11 @@ export const AboutCardDemo = async () => {
           {DEMO_TOGGLES.map(({ key, delay }) => (
             <li key={key} className="flex items-center gap-3">
               <span
-                className="relative h-6 w-11 shrink-0 rounded-full bg-slate-edge animate-[card-settings-track_10s_ease-in-out_infinite] motion-reduce:animate-none motion-reduce:bg-emerald-accent"
+                className="relative h-6 w-11 shrink-0 rounded-full bg-slate-edge animate-[card-settings-track_6s_ease-in-out_infinite] motion-reduce:animate-none motion-reduce:bg-emerald-accent"
                 style={{ animationDelay: `${delay}s` }}
               >
                 <span
-                  className="absolute left-0.5 top-0.5 size-5 rounded-full bg-foreground animate-[card-settings-thumb_10s_ease-in-out_infinite] motion-reduce:animate-none motion-reduce:translate-x-5"
+                  className="absolute left-0.5 top-0.5 size-5 rounded-full bg-foreground animate-[card-settings-thumb_6s_ease-in-out_infinite] motion-reduce:animate-none motion-reduce:translate-x-5"
                   style={{ animationDelay: `${delay}s` }}
                 />
               </span>

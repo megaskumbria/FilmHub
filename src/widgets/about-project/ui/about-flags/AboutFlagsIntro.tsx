@@ -21,16 +21,10 @@ export const AboutFlagsIntro = async () => {
       <ol className="relative flex flex-col gap-8 border-l border-border pl-8 sm:pl-10">
         {FLAG_STEPS.map((step, index) => (
           <li key={step} className="relative flex flex-col gap-2">
-            <span
-              aria-hidden
-              className="absolute -left-8 top-1 flex size-6 -translate-x-1/2 items-center justify-center rounded-full border border-accent/60 bg-obsidian font-geologica text-sm font-semibold text-accent sm:-left-10"
-            >
-              {index + 1}
-            </span>
-
             <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
               {t(`steps.${step}`)}
             </h3>
+
             <p
               className={cn(
                 "text-base leading-relaxed sm:text-lg",

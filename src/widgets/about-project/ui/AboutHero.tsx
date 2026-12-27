@@ -3,15 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { IconHeart } from "@tabler/icons-react";
 import { Button, FilmPerforation } from "@/shared/ui";
 import { TelegramIcon } from "@/shared/icons";
-import { cn } from "@/shared/lib/utils";
 import { SUPPORT_ANCHOR, TELEGRAM_URL } from "../model/about-config";
-
-const VIEWFINDER_CORNERS = [
-  "left-0 top-0 border-l-2 border-t-2 rounded-tl-2xl",
-  "right-0 top-0 border-r-2 border-t-2 rounded-tr-2xl",
-  "bottom-0 left-0 border-b-2 border-l-2 rounded-bl-2xl",
-  "bottom-0 right-0 border-b-2 border-r-2 rounded-br-2xl",
-];
 
 const RIBBON_FRAMES = Array.from(
   { length: 10 },
@@ -27,26 +19,23 @@ export const AboutHero = async () => {
     <header className="relative isolate flex flex-col gap-16 sm:gap-20">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-24 -z-10 h-176"
-        style={{
-          background:
-            "radial-gradient(55% 60% at 50% 0%, color-mix(in oklab, var(--accent) 32%, transparent), transparent 72%)",
-        }}
-      />
+        className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 -z-10 sm:-top-24"
+      >
+        <Image
+          src="/images/about-hero.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-right"
+        />
 
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="relative px-6 py-14 sm:px-14 sm:py-20">
-          {VIEWFINDER_CORNERS.map((position) => (
-            <span
-              key={position}
-              aria-hidden
-              className={cn(
-                "pointer-events-none absolute size-8 border-accent/70 sm:size-12",
-                position,
-              )}
-            />
-          ))}
+        <div className="absolute inset-0 bg-background/65 lg:bg-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent" />
+      </div>
 
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 lg:mx-0 lg:ml-20 xl:ml-28">
+        <div className="relative py-4 sm:py-20">
           <div className="flex flex-col items-start gap-7">
             <h1 className="font-geologica text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
               {t("title")}

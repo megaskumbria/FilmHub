@@ -84,7 +84,7 @@ export const StackPoster = ({
         <>
           <div className="pointer-events-none absolute -left-8 -top-8 size-28 rounded-full bg-white/10 blur-2xl" />
 
-          <div className="absolute left-2.5 top-2.5 flex items-center gap-1 rounded-full bg-black/55 px-2 py-1 ring-1 ring-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+          <div className="absolute left-2.5 top-2.5 flex items-center gap-1 rounded-full bg-black/80 px-2 py-1 ring-1 ring-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
             <IconStarFilled className="size-3 text-gold" />
 
             <span className="text-xs font-semibold leading-none text-foreground">
@@ -92,8 +92,8 @@ export const StackPoster = ({
             </span>
           </div>
 
-          <div className="absolute right-2.5 top-2.5 flex items-center gap-1 rounded-full bg-black/55 px-2 py-1 ring-1 ring-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
-            <IconStack2 className="size-3 text-accent" />
+          <div className="absolute right-2.5 top-2.5 flex items-center gap-1 rounded-full bg-black/80 px-2 py-1 ring-1 ring-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+            <IconStack2 className="size-3 text-foreground" />
             <span className="text-xs font-semibold leading-none text-foreground">{filmsCount}</span>
           </div>
 
