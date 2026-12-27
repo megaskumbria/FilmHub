@@ -172,9 +172,9 @@ export const FlagIconPicker = memo(({ selectedIcon }: Props) => {
           >
             <IconTryOnStage previewIcon={previewIcon} />
 
-            <search className="flex shrink-0 flex-col gap-2 px-4 pt-4 pb-3">
+            <search className="group/search flex shrink-0 flex-col gap-2 px-4 pt-4 pb-3">
               <div className="relative">
-                <IconSearch className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-zinc-muted" />
+                <IconSearch className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-zinc-muted transition-colors group-focus-within/search:text-accent" />
 
                 <Input
                   type="search"

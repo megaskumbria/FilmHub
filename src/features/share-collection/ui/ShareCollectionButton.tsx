@@ -69,7 +69,7 @@ export const ShareCollectionButton = ({ collectionId, userId, className }: Props
             readOnly
             variant="neutral"
             value={shareUrl}
-            className="h-9 text-sm rounded-lg border-border bg-background text-zinc-muted"
+            className="h-9 text-sm rounded-lg text-zinc-muted"
           />
 
           <Button

@@ -95,38 +95,38 @@ export const ForgotPasswordForm = ({ onCancel, onComplete }: Props) => {
   const currentStep = STEPS[stepIndex];
 
   return (
-    <div ref={rootRef}>
+    <div ref={rootRef} className="flex flex-1 flex-col">
       <Button
         type="button"
         size="none"
-        className="mb-4 inline-flex w-fit items-center gap-1 text-xs font-medium text-zinc-muted transition-colors hover:text-foreground"
+        className="mb-5 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-zinc-muted transition-colors hover:text-foreground"
         onClick={handleBack}
       >
-        <IconArrowLeft className="size-3.5" />
+        <IconArrowLeft className="size-4" />
         <span>{t("reset.back")}</span>
       </Button>
 
-      <h2 className="text-[15px] font-semibold tracking-tight text-foreground">
+      <h2 className="font-geologica text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
         {currentStep.title}
       </h2>
 
-      <p className="mt-1 text-sm text-zinc-muted">{currentStep.hint}</p>
+      <p className="mt-2 text-base wrap-break-word text-zinc-muted">{currentStep.hint}</p>
 
       <p className="sr-only">{t("reset.step", { current: stepIndex + 1, total: STEPS.length })}</p>
 
-      <div className="mt-4 flex gap-1.5" aria-hidden>
+      <div className="mt-5 flex gap-1.5" aria-hidden>
         {STEPS.map((item, index) => (
           <span
             key={item.id}
             className={cn(
-              "h-0.5 flex-1 rounded-full",
+              "h-1 flex-1 rounded-full",
               index <= stepIndex ? "bg-accent" : "bg-border",
             )}
           />
         ))}
       </div>
 
-      <div className="mt-5">
+      <div className="mt-6">
         {STEPS.map((item) => (
           <Fragment key={item.id}>{item.render()}</Fragment>
         ))}

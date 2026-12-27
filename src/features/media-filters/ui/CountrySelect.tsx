@@ -71,7 +71,7 @@ export const CountrySelect = () => {
         >
           <ComboboxInput
             placeholder={t("countryPlaceholder")}
-            className="h-11 w-full rounded-xl border-border/60 bg-background shadow-none transition-colors hover:border-accent/40 has-[[data-slot=input-group-control]:focus-visible]:border-accent has-[[data-slot=input-group-control]:focus-visible]:ring-0"
+            className="h-11 w-full rounded-xl"
             disabled={isFrozenFilterCountry}
             showClear={!!selectedCountry.iso31661 && !isFrozenFilterCountry}
           />

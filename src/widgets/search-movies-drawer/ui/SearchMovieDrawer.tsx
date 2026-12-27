@@ -90,7 +90,7 @@ export const SearchMovieDrawer = () => {
                 placeholder={t("placeholder")}
                 variant="neutral"
                 inputSize="lg"
-                className="pr-12 pl-11 text-sm shadow-none focus-visible:border-accent focus-visible:shadow-none [&::-webkit-search-cancel-button]:hidden"
+                className="pr-12 pl-11 text-sm"
               />
 
               <SearchClearButton show={!!searchQuery} onClear={() => setSearchQuery("")} size={6} />

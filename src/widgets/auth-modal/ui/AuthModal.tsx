@@ -25,7 +25,6 @@ type AuthView = "auth" | "reset";
 
 export function AuthModal() {
   const t = useTranslations("auth");
-  const tCommon = useTranslations("common");
 
   const [tab, setTab] = useState<Tab>("signin");
   const [view, setView] = useState<AuthView>("auth");
@@ -54,7 +53,7 @@ export function AuthModal() {
       <DialogContent
         aria-describedby={undefined}
         showCloseButton={false}
-        className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto rounded-2xl border border-border bg-surface p-0 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(155,86,240,0.06)] sm:max-w-190 sm:grid-cols-[300px_1fr]"
+        className="max-h-[calc(100dvh-2rem)] w-[min(47.5rem,calc(100%-2rem))] max-w-[min(47.5rem,calc(100%-2rem))] gap-0 overflow-y-auto rounded-2xl border border-border bg-surface p-0 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(155,86,240,0.06)] sm:max-w-[min(47.5rem,calc(100%-2rem))] sm:grid-cols-[300px_1fr]"
       >
         <DialogTitle className="sr-only">
           {view === "reset" ? t("reset.title") : t("title")}
@@ -90,11 +89,10 @@ export function AuthModal() {
           <DialogClose asChild>
             <Button
               type="button"
-              size="none"
-              aria-label={tCommon("close")}
-              className="absolute top-0 right-0 size-10 rounded-lg text-zinc-muted transition-colors hover:bg-white/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent sm:rounded-md"
+              variant="close"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4"
             >
-              <X className="size-5" strokeWidth={2} />
+              <X />
             </Button>
           </DialogClose>
 
@@ -129,14 +127,6 @@ export function AuthModal() {
             </Tabs>
           : <div className="flex flex-1 flex-col">
               <ForgotPasswordForm onCancel={returnToSignIn} onComplete={close} />
-
-              <Button
-                size="none"
-                className="mt-6 w-fit text-sm font-semibold text-accent transition-colors hover:text-accent/80"
-                onClick={returnToSignIn}
-              >
-                <span>{t("reset.backToSignIn")}</span>
-              </Button>
             </div>
           }
         </section>

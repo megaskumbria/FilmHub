@@ -43,6 +43,10 @@ const buttonVariants = cva(
           "h-9 px-4 rounded-xl border text-sm font-medium border-border text-foreground hover:bg-white/5",
         modalDanger:
           "h-9 px-4 rounded-xl text-sm font-semibold bg-red-500 text-white border-0 min-w-20 transition-colors hover:bg-red-600",
+        submit:
+          "mt-1 h-10 w-full justify-center rounded-lg bg-accent font-semibold text-accent-foreground shadow-md shadow-accent/20 transition-all hover:bg-accent/90 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed",
+        close:
+          "size-6 shrink-0 rounded-lg border border-border/40 bg-white/4 text-zinc-muted transition-colors hover:bg-white/8 hover:text-foreground md:size-7 [&_svg]:size-4 md:[&_svg]:size-5",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

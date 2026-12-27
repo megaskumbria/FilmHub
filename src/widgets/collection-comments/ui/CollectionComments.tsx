@@ -165,7 +165,7 @@ export function CollectionComments() {
                             value={replyText}
                             onChange={(e) => setReplyText(e.target.value)}
                             placeholder={t("replyTo", { handle: comment.author.handle })}
-                            className="min-h-17 text-sm bg-background border-border resize-none"
+                            className="min-h-17 text-sm resize-none"
                             autoFocus
                           />
                           <div className="flex justify-end gap-2">

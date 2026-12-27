@@ -18,7 +18,7 @@ export const MovieSearchPanel = () => {
   };
 
   return (
-    <search className="group/search relative w-full transition-[width] duration-500 ease-out lg:w-80 lg:focus-within:w-md">
+    <search className="group/search relative w-full lg:w-80">
       <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-zinc-muted transition-colors pointer-events-none group-focus-within/search:text-accent" />
 
       <Input

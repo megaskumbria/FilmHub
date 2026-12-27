@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, Input, SearchClearButton } from "@/shared/ui";
-import { IconLoader2, IconPlus, IconSearch } from "@tabler/icons-react";
+import { IconLoader2, IconPlus, IconSearch, IconX } from "@tabler/icons-react";
 import { CreateCollectionModal } from "@/widgets";
 import { useEffect, useState } from "react";
 import { stopWheelBubblingInScrollableList } from "../lib/stopWheelBubblingInScrollableList";
@@ -20,10 +20,12 @@ interface Props {
   mediaId: number;
   mediaType: MediaType;
   popoverOpen: boolean;
+  onClose: () => void;
 }
 
-export const AddMovieCollection = ({ mediaId, mediaType }: Props) => {
+export const AddMovieCollection = ({ mediaId, mediaType, onClose }: Props) => {
   const t = useTranslations("movie.collections");
+
   const [selectedCollections, setSelectedCollections] = useState<Set<string>>(new Set());
   const [collectionSearch, setCollectionSearch] = useState("");
 
@@ -71,14 +73,18 @@ export const AddMovieCollection = ({ mediaId, mediaType }: Props) => {
 
   return (
     <section className="flex w-full min-w-0 flex-col">
-      <header className="flex items-baseline justify-between gap-3 px-4 pt-4 pb-3">
+      <header className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
         <h2 className="min-w-0 text-[15px] font-semibold text-foreground">{t("title")}</h2>
+
+        <Button type="button" variant="close" onClick={onClose}>
+          <IconX />
+        </Button>
       </header>
 
       {isSearchVisible && (
-        <search className="px-3 pb-3">
+        <search className="group/search px-3 pb-3">
           <div className="relative">
-            <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-zinc-muted pointer-events-none" />
+            <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-zinc-muted transition-colors pointer-events-none group-focus-within/search:text-accent" />
             <Input
               type="search"
               variant="neutral"

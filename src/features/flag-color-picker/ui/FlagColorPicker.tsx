@@ -68,7 +68,7 @@ export const FlagColorPicker = memo(() => {
 
       <div className="relative flex h-full flex-col">
         <header className="mb-4">
-          <Label className="text-sm font-semibold text-foreground">{t("background")}</Label>
+          <Label className="text-base font-semibold text-foreground">{t("background")}</Label>
         </header>
 
         <Popover onOpenChange={(open) => open && setTempColor(selectedColor)}>
@@ -85,8 +85,8 @@ export const FlagColorPicker = memo(() => {
                     R{Math.round(r)} · G{Math.round(g)} · B{Math.round(b)}
                   </span>
 
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-current/10 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-12 motion-reduce:transition-none">
-                    <Pipette className="size-3.5" />
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-current/10">
+                    <Pipette className="size-4" />
                   </span>
                 </span>
 
@@ -104,7 +104,7 @@ export const FlagColorPicker = memo(() => {
             align="start"
             sideOffset={8}
             avoidCollisions={false}
-            className="w-auto p-3 rounded-xl border border-border/60 bg-surface shadow-popover"
+            className="w-(--radix-popover-trigger-width) p-3 rounded-xl border border-border/60 bg-surface shadow-popover"
           >
             <div className="flex flex-col gap-3">
               <span className="text-sm font-semibold text-foreground">{t("pick")}</span>

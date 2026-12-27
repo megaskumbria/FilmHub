@@ -113,11 +113,10 @@ export const CollectionsToolbar = ({
             ref={focusRef}
             type="search"
             value={searchTerm}
-            variant="neutral"
+            variant="search"
             onChange={(e) => setSearchTerm(e.target.value)}
             onKeyDown={(e) => e.key === "Escape" && e.currentTarget.blur()}
             placeholder={t("search")}
-            className="h-11 rounded-full pl-11 pr-12 text-sm shadow-none placeholder:text-zinc-muted [&::-webkit-search-cancel-button]:hidden focus-visible:shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_15%,transparent)]"
           />
 
           <SearchClearButton show={!!searchTerm} onClear={handleClearSearch} size={6} />

@@ -17,7 +17,6 @@ import {
 import { ApiFieldError } from "@/shared/types/api-error-types";
 import { useCodeSchema, type CodeSchema } from "../model/forgot-password-schema";
 import { useForgotPassword } from "../lib/useForgotPassword";
-import { fieldClassName, labelClassName, submitClassName } from "./field-classes";
 import { ChangeEvent } from "react";
 
 interface Props {
@@ -69,7 +68,7 @@ export const CodeStep = ({ active, email, onSubmit }: Props) => {
     <div data-step="code" hidden={!active}>
       <Form {...form}>
         <form
-          className="flex flex-col gap-4"
+          className="flex flex-col gap-5"
           onSubmit={(event) => void form.handleSubmit(handleSubmitForm)(event)}
         >
           <FormField
@@ -77,16 +76,17 @@ export const CodeStep = ({ active, email, onSubmit }: Props) => {
             name="code"
             render={({ field }) => (
               <FormItem className="gap-1.5">
-                <FormLabel className={labelClassName}>{t("reset.code")}</FormLabel>
+                <FormLabel variant="auth" className="text-base">
+                  {t("reset.code")}
+                </FormLabel>
                 <FormControl>
                   <Input
                     variant="neutral"
-                    inputSize="lg"
+                    inputSize="xl"
                     inputMode="numeric"
                     autoComplete="one-time-code"
                     placeholder={t("reset.codePlaceholder")}
                     maxLength={6}
-                    className={fieldClassName}
                     {...field}
                     onChange={handleChangeCode}
                   />
@@ -100,7 +100,7 @@ export const CodeStep = ({ active, email, onSubmit }: Props) => {
             <FormMessage className="text-sm">{form.formState.errors.root.message}</FormMessage>
           )}
 
-          <Button type="submit" disabled={isPending} className={submitClassName}>
+          <Button type="submit" variant="submit" disabled={isPending} className="h-12 text-base">
             <span>{isPending ? t("reset.checkingCode") : t("reset.continue")}</span>
           </Button>
         </form>

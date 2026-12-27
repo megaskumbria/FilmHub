@@ -36,7 +36,7 @@ export const CryptoDonation = () => {
         readOnly
         variant="neutral"
         value={USDT_TRC20_ADDRESS}
-        className="h-10 rounded-lg border-border select-none bg-background text-center font-mono text-sm text-foreground"
+        className="h-10 rounded-lg select-none text-center font-mono text-sm text-foreground"
       />
 
       <Button

@@ -33,7 +33,14 @@ export const AddMovieCollectionMenu = ({
   const t = useTranslations("movie.collections");
   const isMobile = useIsMobile();
 
-  const panel = <AddMovieCollection mediaId={mediaId} mediaType={mediaType} popoverOpen={open} />;
+  const panel = (
+    <AddMovieCollection
+      mediaId={mediaId}
+      mediaType={mediaType}
+      popoverOpen={open}
+      onClose={() => onOpenChange(false)}
+    />
+  );
 
   if (isMobile) {
     return (

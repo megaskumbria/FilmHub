@@ -25,7 +25,7 @@ export const CommentsSheetFooter = () => {
             value=""
             onChange={() => {}}
             placeholder={t("placeholder")}
-            className="placeholder:text-zinc-muted w-full min-h-18 text-sm bg-background border-border resize-none pr-16 pb-10"
+            className="w-full min-h-18 text-sm resize-none pr-16 pb-10"
           />
 
           <Button

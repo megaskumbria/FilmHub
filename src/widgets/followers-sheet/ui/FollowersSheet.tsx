@@ -77,9 +77,9 @@ export const FollowersSheet = ({ children, userId, followersCount, followsCount 
           />
 
           <div className="shrink-0 px-4 pt-4 pb-2 sm:px-5">
-            <div className="relative">
+            <div className="group/search relative">
               <IconSearch
-                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-zinc-muted"
+                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-zinc-muted transition-colors group-focus-within/search:text-accent"
                 stroke={1.75}
               />
 
@@ -91,7 +91,7 @@ export const FollowersSheet = ({ children, userId, followersCount, followsCount 
                 autoComplete="off"
                 autoCorrect="off"
                 spellCheck={false}
-                className="h-10 rounded-xl border-white/6 bg-white/4 pr-12 pl-10 text-sm"
+                className="h-10 rounded-xl pr-12 pl-10 text-sm"
               />
 
               <SearchClearButton show={search.length > 0} onClear={() => setSearch("")} size={6} />

@@ -2,8 +2,9 @@
 
 import { useState, ReactNode } from "react";
 import Link from "next/link";
-import { useLocale } from "next-intl";
-import { Dialog, DialogTrigger, DialogContent } from "@/shared/ui";
+import { useLocale, useTranslations } from "next-intl";
+import { Button, Dialog, DialogClose, DialogTrigger, DialogContent } from "@/shared/ui";
+import { X } from "lucide-react";
 import { SidebarSettingsModal } from "./SidebarSettingsModal";
 import { MenuKey } from "../lib/types";
 import { CardSettings, AccountSettings } from "@/widgets";
@@ -18,6 +19,7 @@ export const SettingsModal = ({ children, defaultMenu = "movie-card" }: Props) =
   const [activeMenu, setActiveMenu] = useState<MenuKey>(defaultMenu);
   const isDesktop = useIsDesktop();
   const locale = useLocale();
+  const t = useTranslations("common");
 
   if (!isDesktop) return <Link href={`/${locale}/settings`}>{children}</Link>;
 
@@ -27,7 +29,7 @@ export const SettingsModal = ({ children, defaultMenu = "movie-card" }: Props) =
 
       <DialogContent
         className="flex h-[min(44rem,calc(100dvh-2rem))] w-full max-w-[min(64rem,calc(100vw-2rem))] flex-col gap-0 overflow-hidden rounded-2xl border-border bg-background p-0 shadow-2xl shadow-black/60 sm:max-w-[min(64rem,calc(100vw-2rem))]"
-        showCloseButton
+        showCloseButton={false}
         aria-describedby={undefined}
       >
         <div className="flex h-full min-h-0 w-full overflow-hidden">
@@ -38,6 +40,17 @@ export const SettingsModal = ({ children, defaultMenu = "movie-card" }: Props) =
             {activeMenu === "movie-card" && <CardSettings />}
           </main>
         </div>
+
+        <DialogClose asChild>
+          <Button
+            type="button"
+            variant="close"
+            aria-label={t("close")}
+            className="absolute top-4 right-4"
+          >
+            <X />
+          </Button>
+        </DialogClose>
       </DialogContent>
     </Dialog>
   );

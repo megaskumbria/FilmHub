@@ -11,9 +11,7 @@ import {
   Input,
   Button,
 } from "@/shared/ui";
-import { cn } from "@/shared/lib/utils";
 import type { ForgotPasswordSchema } from "../model/forgot-password-schema";
-import { fieldClassName, labelClassName } from "./field-classes";
 
 interface Props {
   form: UseFormReturn<ForgotPasswordSchema>;
@@ -30,17 +28,19 @@ export const PasswordField = ({ form, name, label, visible, onToggle }: Props) =
       name={name}
       render={({ field }) => (
         <FormItem className="gap-1.5">
-          <FormLabel className={labelClassName}>{label}</FormLabel>
+          <FormLabel variant="auth" className="text-base">
+            {label}
+          </FormLabel>
 
           <div className="relative">
             <FormControl>
               <Input
                 variant="neutral"
-                inputSize="lg"
+                inputSize="xl"
                 type={visible ? "text" : "password"}
                 autoComplete="new-password"
                 placeholder="••••••••"
-                className={cn(fieldClassName, "pr-11")}
+                className="pr-11"
                 {...field}
               />
             </FormControl>

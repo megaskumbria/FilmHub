@@ -98,8 +98,9 @@ export const ScaleItem = ({ flags, scaleId, scaleName }: Props) => {
                 onKeyDown={(e) => handleRenameKeyDown(e, scaleId)}
                 onChange={(e) => setEditingScaleName(e.target.value)}
                 onClick={(e) => e.stopPropagation()}
+                variant="bare"
                 className={cn(
-                  "flex-1 min-w-0 bg-transparent border-0 pl-0 rounded-none outline-none text-sm h-8 text-foreground py-0 pr-1",
+                  "flex-1 min-w-0 pl-0 text-sm h-8 py-0 pr-1",
                   isEditing ? "block" : "hidden",
                 )}
                 maxLength={25}

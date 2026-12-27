@@ -65,16 +65,14 @@ export const SignUpForm = ({ onSuccess }: Props) => {
           name="email"
           render={({ field }) => (
             <FormItem className="gap-1.5">
-              <FormLabel className="block text-foreground/80 text-sm font-medium mb-0 tracking-tight">
-                {t("email")}
-              </FormLabel>
+              <FormLabel variant="auth">{t("email")}</FormLabel>
 
               <FormControl>
                 <Input
                   variant="neutral"
                   inputSize="lg"
                   placeholder={t("emailPlaceholder")}
-                  className="rounded-lg bg-input/60 border-border/80 focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                  className="rounded-lg"
                   {...field}
                 />
               </FormControl>
@@ -89,16 +87,14 @@ export const SignUpForm = ({ onSuccess }: Props) => {
           name="nickname"
           render={({ field }) => (
             <FormItem className="gap-1.5">
-              <FormLabel className="block text-foreground/80 text-sm font-medium mb-0 tracking-tight">
-                {t("nickname")}
-              </FormLabel>
+              <FormLabel variant="auth">{t("nickname")}</FormLabel>
 
               <FormControl>
                 <Input
                   variant="neutral"
                   inputSize="lg"
                   placeholder={t("nicknamePlaceholder")}
-                  className="rounded-lg bg-input/60 border-border/80 focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                  className="rounded-lg"
                   {...field}
                 />
               </FormControl>
@@ -113,9 +109,7 @@ export const SignUpForm = ({ onSuccess }: Props) => {
           name="password"
           render={({ field }) => (
             <FormItem className="gap-1.5">
-              <FormLabel className="block text-foreground/80 text-sm font-medium mb-0 tracking-tight">
-                {t("password")}
-              </FormLabel>
+              <FormLabel variant="auth">{t("password")}</FormLabel>
 
               <FormControl>
                 <div className="relative">
@@ -124,7 +118,7 @@ export const SignUpForm = ({ onSuccess }: Props) => {
                     inputSize="lg"
                     type={showPassword ? "text" : "password"}
                     placeholder="••••••••"
-                    className="rounded-lg pr-11 bg-input/60 border-border/80 focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                    className="rounded-lg pr-11"
                     {...field}
                   />
                   <Button
@@ -149,11 +143,7 @@ export const SignUpForm = ({ onSuccess }: Props) => {
           <FormMessage className="text-sm">{form.formState.errors.root.message}</FormMessage>
         )}
 
-        <Button
-          type="submit"
-          disabled={isLoading}
-          className="mt-1 h-10 w-full justify-center rounded-lg bg-accent font-semibold text-accent-foreground shadow-md shadow-accent/20 transition-all hover:bg-accent/90 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
-        >
+        <Button type="submit" variant="submit" disabled={isLoading}>
           <span>{isLoading ? t("signingUp") : t("createAccount")}</span>
         </Button>
       </form>

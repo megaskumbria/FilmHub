@@ -13,8 +13,22 @@ import {
   type FieldValues,
 } from "react-hook-form";
 
+import { cva, type VariantProps } from "class-variance-authority";
+
 import { cn } from "@/shared/lib/utils";
 import { Label } from "@/shared/ui/label";
+
+const formLabelVariants = cva("", {
+  variants: {
+    variant: {
+      default: "",
+      auth: "block text-foreground/80 text-sm font-medium mb-0 tracking-tight",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
 
 const Form = FormProvider;
 
@@ -79,14 +93,22 @@ function FormItem({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function FormLabel({ className, ...props }: React.ComponentProps<typeof LabelPrimitive.Root>) {
+function FormLabel({
+  className,
+  variant = "default",
+  ...props
+}: React.ComponentProps<typeof LabelPrimitive.Root> & VariantProps<typeof formLabelVariants>) {
   const { error, formItemId } = useFormField();
 
   return (
     <Label
       data-slot="form-label"
       data-error={!!error}
-      className={cn("data-[error=true]:text-destructive", className)}
+      className={cn(
+        "data-[error=true]:text-destructive",
+        formLabelVariants({ variant }),
+        className,
+      )}
       htmlFor={formItemId}
       {...props}
     />

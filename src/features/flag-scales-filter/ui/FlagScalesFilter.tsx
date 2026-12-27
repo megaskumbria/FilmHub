@@ -17,8 +17,8 @@ export const FlagScalesFilter = ({ onSearchChange, searchQuery, onSortChange, so
 
   return (
     <>
-      <div className="relative">
-        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-zinc-muted pointer-events-none" />
+      <div className="group/search relative">
+        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-zinc-muted transition-colors pointer-events-none group-focus-within/search:text-accent" />
 
         <Input
           variant="neutral"

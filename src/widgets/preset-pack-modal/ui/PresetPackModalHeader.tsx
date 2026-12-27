@@ -57,10 +57,7 @@ export const PresetPackModalHeader = ({ presetPack }: Props) => {
           <p className="mt-1 text-xs leading-relaxed text-zinc-muted md:text-sm">{description}</p>
         </div>
 
-        <DialogClose
-          className="mt-0.5 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border/40 bg-white/4 text-zinc-muted transition-colors hover:bg-white/8 hover:text-foreground md:size-7"
-          aria-label={t("close")}
-        >
+        <DialogClose className="mt-0.5 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border/40 bg-white/4 text-zinc-muted transition-colors hover:bg-white/8 hover:text-foreground md:size-7">
           <X className="size-4 md:size-5" />
         </DialogClose>
       </div>

@@ -172,8 +172,8 @@ export const SetMediaFlags = ({ mediaId, isOpen }: Props) => {
       <div className="relative flex shrink-0 flex-col gap-2.5 px-3 pb-3">
         <SelectedFlagsTray selectedFlags={selectedFlags} onRemove={handleRemoveFlag} />
 
-        <div role="search" className="relative">
-          <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-zinc-muted pointer-events-none" />
+        <div role="search" className="group/search relative">
+          <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-zinc-muted transition-colors pointer-events-none group-focus-within/search:text-accent" />
           <Input
             variant="neutral"
             placeholder={t("search")}

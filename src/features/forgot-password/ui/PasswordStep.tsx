@@ -13,7 +13,6 @@ import {
 } from "../model/forgot-password-schema";
 import { useForgotPassword } from "../lib/useForgotPassword";
 import { PasswordField } from "./PasswordField";
-import { submitClassName } from "./field-classes";
 
 interface Props {
   active: boolean;
@@ -62,7 +61,7 @@ export const PasswordStep = ({ active, resetToken, onSubmit }: Props) => {
     <div data-step="password" hidden={!active}>
       <Form {...form}>
         <form
-          className="flex flex-col gap-4"
+          className="flex flex-col gap-5"
           onSubmit={(event) => void form.handleSubmit(handleSubmitForm)(event)}
         >
           <PasswordField
@@ -85,7 +84,7 @@ export const PasswordStep = ({ active, resetToken, onSubmit }: Props) => {
             <FormMessage className="text-sm">{form.formState.errors.root.message}</FormMessage>
           )}
 
-          <Button type="submit" disabled={isPending} className={submitClassName}>
+          <Button type="submit" variant="submit" disabled={isPending} className="h-12 text-base">
             <span>{isPending ? t("reset.saving") : t("reset.saveAndSignIn")}</span>
           </Button>
         </form>

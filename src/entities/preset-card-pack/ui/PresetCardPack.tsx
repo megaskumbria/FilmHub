@@ -1,6 +1,6 @@
 import { Button } from "@/shared/ui";
 import { getPackAccentColor, getPackAccentRgb } from "@/widgets/popular-flags-carousel";
-import { ArrowRight, Check, Users } from "lucide-react";
+import { ArrowRight, Users } from "lucide-react";
 import { FlagBadge } from "@/entities";
 import { PresetPackModal } from "@/widgets";
 import { formatUsageCount } from "@/shared/lib";
@@ -39,8 +39,7 @@ export const PresetCardPack = ({ presetPack }: Props) => {
 
           {isAdded && (
             <span className="flex items-center gap-1 text-xs font-semibold px-1.5 py-0.5 rounded-lg bg-emerald-500/12 text-emerald-400 border border-emerald-500/25 shrink-0">
-              <Check className="size-3" />
-              <span>{t("added")}</span>
+              {t("added")}
             </span>
           )}
         </header>

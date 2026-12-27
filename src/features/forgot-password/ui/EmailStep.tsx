@@ -17,7 +17,6 @@ import {
 import { ApiErrorMessage } from "@/shared/types/api-error-types";
 import { useEmailSchema, type EmailSchema } from "../model/forgot-password-schema";
 import { useForgotPassword } from "../lib/useForgotPassword";
-import { fieldClassName, labelClassName, submitClassName } from "./field-classes";
 
 interface Props {
   active: boolean;
@@ -53,7 +52,7 @@ export const EmailStep = ({ active, onSubmit }: Props) => {
     <div data-step="email" hidden={!active}>
       <Form {...form}>
         <form
-          className="flex flex-col gap-4"
+          className="flex flex-col gap-5"
           onSubmit={(event) => void form.handleSubmit(handleSubmitForm)(event)}
         >
           <FormField
@@ -61,16 +60,17 @@ export const EmailStep = ({ active, onSubmit }: Props) => {
             name="email"
             render={({ field }) => (
               <FormItem className="gap-1.5">
-                <FormLabel className={labelClassName}>{t("email")}</FormLabel>
+                <FormLabel variant="auth" className="text-base">
+                  {t("email")}
+                </FormLabel>
 
                 <FormControl>
                   <Input
                     variant="neutral"
-                    inputSize="lg"
+                    inputSize="xl"
                     type="email"
                     autoComplete="email"
                     placeholder={t("emailPlaceholder")}
-                    className={fieldClassName}
                     {...field}
                   />
                 </FormControl>
@@ -83,7 +83,7 @@ export const EmailStep = ({ active, onSubmit }: Props) => {
             <FormMessage className="text-sm">{form.formState.errors.root.message}</FormMessage>
           )}
 
-          <Button type="submit" disabled={isPending} className={submitClassName}>
+          <Button type="submit" variant="submit" disabled={isPending} className="h-12 text-base">
             <span>{isPending ? t("reset.sendingCode") : t("reset.sendCode")}</span>
           </Button>
         </form>
