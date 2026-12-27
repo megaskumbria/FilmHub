@@ -3,7 +3,7 @@ import { AboutFeatures } from "./about-features/AboutFeatures";
 import { AboutFlags } from "./about-flags/AboutFlags";
 import { AboutCall } from "./AboutCall";
 // import { AboutRoadmap } from "./about-roadmap/AboutRoadmap";
-// import { AboutCommunity } from "./AboutCommunity";
+import { AboutCommunity } from "./AboutCommunity";
 // import { AboutSupport } from "./AboutSupport";
 
 export const AboutProject = () => {
@@ -14,7 +14,7 @@ export const AboutProject = () => {
       <AboutFlags />
       <AboutCall />
       {/* <AboutRoadmap /> */}
-      {/* <AboutCommunity /> */}
+      <AboutCommunity />
       {/* <AboutSupport /> */}
     </main>
   );
