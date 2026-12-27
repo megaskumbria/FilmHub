@@ -59,7 +59,7 @@ export const FilterPopoverShell = ({
         className="w-80 overflow-hidden rounded-2xl border border-border/50 bg-graphite p-0 shadow-2xl"
       >
         <div className="px-4 pt-4">
-          <h3 className="font-geologica text-sm font-semibold tracking-tight text-foreground">
+          <h3 className="font-geologica text-base font-semibold tracking-tight text-foreground">
             {title}
           </h3>
         </div>
