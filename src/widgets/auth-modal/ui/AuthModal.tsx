@@ -66,8 +66,11 @@ export function AuthModal() {
           />
 
           <div className="relative hidden items-center gap-2 sm:flex">
-            <Clapperboard className="size-4 text-accent" strokeWidth={1.75} aria-hidden />
-            <span className="text-sm font-semibold tracking-tight text-foreground/90">FilmHub</span>
+            <Clapperboard className="size-6 text-accent" strokeWidth={1.75} aria-hidden />
+
+            <span className="text-base font-semibold tracking-tight text-foreground/90">
+              FilmHub
+            </span>
           </div>
 
           <div className="relative order-2 sm:order-0">

@@ -58,6 +58,7 @@ export const SignUpForm = ({ onSuccess }: Props) => {
     <Form {...form}>
       <form
         className="flex flex-col gap-4"
+        autoComplete="off"
         onSubmit={(e) => void form.handleSubmit(handleSubmitForm)(e)}
       >
         <FormField
@@ -73,6 +74,7 @@ export const SignUpForm = ({ onSuccess }: Props) => {
                   inputSize="lg"
                   placeholder={t("emailPlaceholder")}
                   className="rounded-lg"
+                  autoComplete="off"
                   {...field}
                 />
               </FormControl>
@@ -95,6 +97,7 @@ export const SignUpForm = ({ onSuccess }: Props) => {
                   inputSize="lg"
                   placeholder={t("nicknamePlaceholder")}
                   className="rounded-lg"
+                  autoComplete="off"
                   {...field}
                 />
               </FormControl>
@@ -119,6 +122,7 @@ export const SignUpForm = ({ onSuccess }: Props) => {
                     type={showPassword ? "text" : "password"}
                     placeholder="••••••••"
                     className="rounded-lg pr-11"
+                    autoComplete="new-password"
                     {...field}
                   />
                   <Button

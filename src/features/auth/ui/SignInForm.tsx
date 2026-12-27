@@ -58,6 +58,7 @@ export const SignInForm = ({ onSuccess, onForgotPassword }: Props) => {
     <Form {...form}>
       <form
         className="flex flex-col gap-4"
+        autoComplete="off"
         onSubmit={(e) => void form.handleSubmit(handleSubmitForm)(e)}
       >
         <FormField
@@ -73,6 +74,7 @@ export const SignInForm = ({ onSuccess, onForgotPassword }: Props) => {
                   inputSize="lg"
                   placeholder={t("emailPlaceholder")}
                   className="rounded-lg"
+                  autoComplete="off"
                   {...field}
                 />
               </FormControl>
@@ -89,10 +91,11 @@ export const SignInForm = ({ onSuccess, onForgotPassword }: Props) => {
             <FormItem className="gap-1.5">
               <div className="flex items-center justify-between">
                 <FormLabel variant="auth">{t("password")}</FormLabel>
+
                 <Button
                   type="button"
                   size="none"
-                  className="text-accent/80 text-xs font-medium hover:text-accent transition-colors"
+                  className="text-foreground/80 text-sm font-medium hover:text-foreground transition-colors"
                   onClick={onForgotPassword}
                 >
                   {t("forgot")}
@@ -107,6 +110,7 @@ export const SignInForm = ({ onSuccess, onForgotPassword }: Props) => {
                     type={showPassword ? "text" : "password"}
                     placeholder="••••••••"
                     className="rounded-lg pr-11"
+                    autoComplete="new-password"
                     {...field}
                   />
 
