@@ -2,7 +2,7 @@ import { apiClient } from "../api/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { API_URL } from "../api/config";
 import { toast } from "sonner";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { SortBy } from "@/widgets/flag-scales-sidebar";
 
 const FLAG_SCALE_QUERY_KEY = "flag-scale";
@@ -44,8 +44,10 @@ interface GetFlagsArgs {
 }
 
 export const useGetFlags = ({ searchQuery, sortBy = "default", mediaId }: GetFlagsArgs) => {
+  const locale = useLocale();
+
   return useQuery({
-    queryKey: ["flags", searchQuery, sortBy, mediaId],
+    queryKey: ["flags", locale, searchQuery, sortBy, mediaId],
 
     queryFn: async () => {
       const { data } = await apiClient.get<FlagData[]>(

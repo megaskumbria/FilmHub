@@ -2,6 +2,7 @@ import { apiClient } from "../api/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { API_URL } from "../api/config";
 import type { FlagItem } from "./useFlags";
+import { useLocale } from "next-intl";
 
 export interface PresetPack {
   id: string;
@@ -18,8 +19,10 @@ export interface PresetPack {
 }
 
 export const useGetPresetPacks = () => {
+  const locale = useLocale();
+
   return useQuery({
-    queryKey: ["preset-packs"],
+    queryKey: ["preset-packs", locale],
     queryFn: async () => {
       const { data } = await apiClient.get<PresetPack[]>(`${API_URL}/flags/preset-packs`);
       return data;

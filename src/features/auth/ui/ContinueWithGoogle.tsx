@@ -63,7 +63,8 @@ export const ContinueWithGoogle = () => {
       </div>
 
       <div className="relative">
-        <div ref={hostRef} className="absolute inset-0 z-10 overflow-hidden opacity-0" />
+        {/* Google ignores clicks on a fully transparent button, so keep a trace of opacity. */}
+        <div ref={hostRef} className="absolute inset-0 z-10 overflow-hidden opacity-[0.001]" />
 
         <Button variant="social" tabIndex={-1} className="pointer-events-none">
           <GoogleIcon className="size-4.5 shrink-0" />
