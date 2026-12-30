@@ -10,6 +10,7 @@ import {
   SheetClose,
   SheetDescription,
   SheetTitle,
+  Skeleton,
 } from "@/shared/ui";
 import Link from "next/link";
 import {
@@ -44,7 +45,7 @@ export const SetMediaFlags = ({ mediaId, isOpen }: Props) => {
 
   const debouncedSearch = useDebounce(searchQuery, 300);
 
-  const { data: flagsData = [] } = useGetFlags({
+  const { data: flagsData = [], isLoading } = useGetFlags({
     searchQuery: debouncedSearch,
     sortBy: "default",
     mediaId,
@@ -184,7 +185,16 @@ export const SetMediaFlags = ({ mediaId, isOpen }: Props) => {
       </div>
 
       <div className="relative min-h-0 flex-1 overflow-y-auto px-3 drawer-scroll border-t border-border/40 pt-3">
-        {flagsData.length === 0 ?
+        {isLoading ?
+          <div className="flex flex-col gap-2 pb-3">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <Skeleton
+                key={index}
+                className="h-12 w-full rounded-xl border border-border/40 bg-card/70"
+              />
+            ))}
+          </div>
+        : flagsData.length === 0 ?
           <div className="flex flex-col items-center gap-2 py-8 text-center">
             <span className="flex size-10 items-center justify-center rounded-full bg-white/4 text-zinc-muted">
               <IconFlagOff className="size-5" />
