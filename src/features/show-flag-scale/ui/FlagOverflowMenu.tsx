@@ -2,6 +2,7 @@
 
 import { useState, type MouseEvent, type PointerEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { Button, Popover, PopoverContent, PopoverTrigger } from "@/shared/ui";
 import { type FlagData } from "@/shared/hooks";
@@ -29,8 +30,6 @@ export const FlagOverflowMenu = ({ flagsData, hiddenCount }: Props) => {
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<OpenScale | null>(null);
-
-  const totalFlags = flagsData.reduce((sum, scale) => sum + scale.flags.length, 0);
 
   const prefetchScale = (scaleId: string) => {
     void queryClient.prefetchQuery(flagScaleQueryOptions(scaleId));
@@ -87,10 +86,10 @@ export const FlagOverflowMenu = ({ flagsData, hiddenCount }: Props) => {
           />
         : <div className="flex flex-col">
             <header className="sticky top-0 z-1 flex items-center justify-between gap-3 border-b border-white/6 bg-surface-elevated/95 px-4 py-3 backdrop-blur">
-              <span className="text-sm font-semibold text-foreground">{t("allFlags")}</span>
-              <span className="rounded-full bg-white/6 px-2 py-0.5 font-geologica text-[11px] leading-none text-zinc-muted tabular-nums">
-                {totalFlags}
-              </span>
+              <span className="text-base font-semibold text-foreground">{t("allFlags")}</span>
+              <Button type="button" variant="close" onClick={() => handleOpenChange(false)}>
+                <IconX />
+              </Button>
             </header>
 
             <div className="flex flex-col gap-1 p-1.5">

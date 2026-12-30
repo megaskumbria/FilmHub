@@ -67,7 +67,6 @@ export const FlagIconPicker = memo(({ selectedIcon }: Props) => {
   );
 
   const dataIcons = data?.pages.flatMap((page) => page.data) ?? [];
-  const total = data?.pages[0]?.total;
   const isEmpty = !isPending && dataIcons.length === 0;
 
   const sentinelRef = useIntersectionObserver(
@@ -187,10 +186,6 @@ export const FlagIconPicker = memo(({ selectedIcon }: Props) => {
 
                 <SearchClearButton show={!!searchQuery} onClear={clearSearch} size={6} />
               </div>
-
-              <p className="h-4 px-4 text-xs text-zinc-muted tabular-nums">
-                {total && t("iconPicker.found", { count: total })}
-              </p>
             </search>
 
             <div

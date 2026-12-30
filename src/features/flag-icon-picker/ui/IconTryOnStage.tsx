@@ -3,7 +3,7 @@
 import { FlagBadge } from "@/entities/flag-badge";
 import { useCreationFlagStore } from "@/features/creation-flag/model/creation-flag-store";
 import { flagSoftBackground } from "@/shared/lib";
-import { Button, DotGrid, InlineSvg } from "@/shared/ui";
+import { Button, InlineSvg } from "@/shared/ui";
 import { IconX } from "@tabler/icons-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
@@ -44,8 +44,6 @@ export const IconTryOnStage = ({ previewIcon }: Props) => {
         background: `radial-gradient(120% 90% at 50% 38%, ${flagSoftBackground(selectedColor, 0.16)}, transparent 70%)`,
       }}
     >
-      <DotGrid />
-
       <div className="flex flex-1 flex-col items-center justify-center gap-4">
         <div
           className="relative flex size-18 items-center justify-center rounded-2xl border transition-[border-style,border-color] duration-200"
