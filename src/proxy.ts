@@ -6,6 +6,7 @@ import { jwtDecode } from "jwt-decode";
 const intlMiddleware = createMiddleware({
   locales,
   defaultLocale: "en",
+  localeCookie: { path: "/" },
 });
 
 function isAccessExpired(token?: string): boolean {
